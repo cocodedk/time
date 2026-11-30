@@ -9,6 +9,11 @@ tags: [era/prehistory, era/ancient, era/early-modern, era/modern, culture/egypti
 ---
 # Dating the past: tree rings, radiocarbon and historical chronology
 
+> [!summary] In brief
+> - Dating the past turns "before" and "after" into calendar years, using written records tied to astronomy or natural clocks like tree rings.
+> - Radiocarbon ages are not calendar years, since carbon-14 in the air has varied, so tree-ring curves correct them.
+> - Thera's eruption and Babylon's fall remain disputed in date, and mainstream historians reject claims that whole centuries of history never happened.
+
 ## Overview
 
 Chronology is the craft of turning "before" and "after" into calendar years. Relative dating (stratigraphy, pottery sequences) only orders events. Absolute dating ties them to a year count, either through written records anchored to astronomy or through natural clocks: annual tree rings, annual lake and ice layers, and the decay of radioactive carbon. No method stands alone. Confidence comes where independent lines agree, and the liveliest arguments sit where they do not.

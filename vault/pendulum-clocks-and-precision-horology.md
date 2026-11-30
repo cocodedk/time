@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, culture/dutch, culture/english, culture/dan
 ---
 # Pendulum clocks and precision horology
 
+> [!summary] In brief
+> - The pendulum clock, first built in 1656, stayed the world's most accurate timekeeper for roughly 270 to 300 years.
+> - A pendulum's swing time depends almost only on its length and gravity, so makers fought heat and disturbance from the clockwork.
+> - Historians call unproven the story that Galileo found big and small swings take equal time by watching a lamp in Pisa Cathedral.
+
 ## Overview
 
 The pendulum clock, first built in 1656 CE, was the most accurate timekeeper in the world for roughly 270 to 300 years, until quartz clocks overtook it in the 1930s (the first quartz clock dates from 1927). It replaced the foliot of [[medieval-mechanical-clocks-and-escapements]] with an oscillator whose period depends almost only on its length and on gravity. Daily error is conventionally said to have fallen from about 15 minutes to about 15 seconds; this is a round figure, and a NIST history gives Huygens's first clock as under 1 minute a day, refined to under 10 seconds a day. Later refinements brought the best pendulum clocks to about 1 second a year.

@@ -9,6 +9,11 @@ tags: [era/medieval, era/modern, era/contemporary, culture/igbo, culture/akan, c
 ---
 # African calendars and time reckoning
 
+> [!summary] In brief
+> - Africa has no single calendar. Besides written ones, many, like the Igbo, Akan and Borana calendars, were never written down.
+> - The Akan run a six-day and a seven-day week together, giving a 42-day cycle, and the Igbo use a four-day market week.
+> - Most critics reject the claim that the Dogon knew of Sirius's companion star, and the Berber year count is not ancient.
+
 ## Overview
 
 Africa has no single calendar. Alongside the written systems treated elsewhere ([[egyptian-calendar]], [[ethiopian-coptic-and-armenian-calendars]], [[islamic-hijri-calendar]]) there are many oral ones, built from market rotations, lunar months, star observations and farming seasons. This note covers the Igbo, Yoruba, Akan, Borana and Berber (Amazigh) systems, and the disputes over Dogon star lore and John Mbiti's account of African time.

@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, theme/timekeeping, theme/atomic-time, theme
 ---
 # UTC, leap seconds and network time
 
+> [!summary] In brief
+> - From 1972 to 2016, 27 extra "leap" seconds kept world time, UTC, within 0.9 seconds of the Earth's spin.
+> - Leap seconds repeatedly broke software, so big operators spread the extra second over many hours, a fix with no standard.
+> - From 20 May 2027 UTC may drift up to an hour from the Earth's spin, and what happens near that hour is open.
+
 ## Overview
 
 Coordinated Universal Time (UTC) is the world's civil time reference. It ticks in atomic seconds, and from 1972 CE it was kept within 0.9 seconds of the Earth's rotation by inserting occasional leap seconds. There have been 27 of them, all positive, the latest on 31 December 2016 CE. UTC is the base from which the zones described in [[railway-time-time-zones-and-dst]] are offset, and it is what satellite navigation, the internet and financial markets ultimately trace their clocks to. In 2022 CE the General Conference on Weights and Measures (CGPM) decided to raise the permitted UT1-UTC difference in or before 2035 CE, and in October 2026 CE it set the new limit at one hour, with "continuous UTC" taking effect on 20 May 2027 CE, so leap seconds end.

@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/greek, theme/lunisolar-calendars, the
 ---
 # Ancient Greek calendars
 
+> [!summary] In brief
+> - Greece had no single calendar. Each city set its own months and New Year, so one battle carried two different dates.
+> - Athenian months had 29 or 30 days, an ordinary year 354 or 355, and officials decided when to add a month.
+> - Most scholars now doubt Athens followed Meton's cycle, and where the geared Antikythera mechanism was made is still unsettled.
+
 ## Overview
 
 There was never one Greek calendar. Each city-state (polis) kept its own lunisolar calendar, with its own month names, its own New Year and its own officials deciding when to add a month. The best documented is the Attic calendar of Athens. Alongside them the Greeks used seasonal star lore, public star almanacs called parapegmata, and astronomers' cycles such as Meton's 19-year cycle. Years were not numbered but named after magistrates, and historians later counted in Olympiads. See [[moon-phases-and-the-lunar-month]] and [[year-length-and-intercalation]] for the underlying astronomy.

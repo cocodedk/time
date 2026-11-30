@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/medieval, culture/greek, culture/roman, c
 ---
 # Gods and personifications of time
 
+> [!summary] In brief
+> - Few cultures worshipped time as one god, but nearly all gave it faces: a first power, a devourer, a keeper of counts.
+> - Father Time is not ancient. He grew from the Greek and Roman god Kronos, or Saturn, and his sickle, with later additions.
+> - Many links stay disputed: Zurvan's myth is known mostly from hostile Christian reports, and critics call eastern roots for Greek Chronos speculative.
+
 ## Overview
 
 Few cultures worshipped "time" as a single god, but almost all gave it faces: a primordial power, a devourer, a keeper of counts, or a patron of one day, year or moment. This note surveys those figures and separates ancient evidence from later conflation. The best-known Western image, Father Time with scythe and hourglass, is not ancient at all: it grew from the Greek-Roman Kronos/Saturn, his sickle, and later Renaissance additions of wings and an hourglass. Erwin Panofsky's chapter on Father Time in *Studies in Iconology* is the standard art-historical account; it is said to trace the image through illustrations of Petrarch's *Triumph of Time* *(unverified)*.

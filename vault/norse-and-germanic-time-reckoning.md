@@ -9,6 +9,11 @@ tags: [era/medieval, era/early-modern, culture/norse, culture/anglo-saxon, cultu
 ---
 # Norse and Germanic time reckoning
 
+> [!summary] In brief
+> - They wrote down no calendar of their own before Christianity came, so we rely on Roman and Christian writers and later Icelandic texts.
+> - Iceland's year was 52 weeks, 364 days, and an extra week in some years kept it in step with the sun.
+> - Much rests on Bede, who wrote generations after the conversion to Christianity, and scholars still argue how far he can be trusted.
+
 ## Overview
 
 The Germanic-speaking peoples of northern Europe left no calendar of their own making in writing before conversion. What is known comes from Roman observers, Christian authors such as Bede and Ari Þorgilsson, Icelandic law and sagas written centuries later, and objects such as rune staffs. Three layers emerge: a year of two seasons counted in winters, lunar months adjusted to the sun, and, in Iceland, a calendar built on whole weeks. All were later folded into the Julian calendar and, from 1700 CE, the Gregorian one.

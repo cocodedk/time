@@ -9,6 +9,11 @@ tags: [era/prehistory, era/ancient, era/classical, era/modern, culture/greek, cu
 ---
 # Solstices and equinoxes
 
+> [!summary] In brief
+> - Four moments a year mark the Sun's farthest point north or south, and its crossing of the equator when day and night nearly match.
+> - Seasons come from Earth's tilt of about 23.44 degrees, not distance. Earth is in fact closest to the Sun in early January.
+> - Newgrange and Stonehenge line up with the solstices, but whether midsummer or midwinter mattered more at Stonehenge is still argued.
+
 ## Overview
 
 Solstices and equinoxes are the four turning points of the solar year. At the two solstices the Sun reaches its greatest distance north or south of the celestial equator and its noon height stops changing; at the two equinoxes it crosses the equator and day and night are nearly equal everywhere. They divide the year into four astronomical seasons, and many solar and lunisolar calendars are anchored to at least one of them.

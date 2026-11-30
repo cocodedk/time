@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/early-modern, culture/greek, culture/baby
 ---
 # The length of the year and intercalation
 
+> [!summary] In brief
+> - 12 lunar months fall about 10.88 days short of the year of the seasons, so a calendar must add time or drift.
+> - Babylon used a 19-year cycle of 235 months. Julius Caesar set a leap day every fourth year, starting in 45 BCE.
+> - Gregorian drift estimates run from about 1 day in 2,500 to 3,333 years. No fixed counting rule can stay exact forever.
+
 ## Overview
 
 A calendar counts whole days, but neither the Moon's month nor the Sun's year is a whole number of days, and the year is not a whole number of months. The mean synodic month is about 29.5306 days and the mean tropical year about 365.2422 days, so 12 lunar months (about 354.37 days, see [[moon-phases-and-the-lunar-month]]) fall about 10.88 days short of the year. Intercalation inserts an extra day or month to keep a calendar in step with the sky. A calendar either intercalates or drifts.

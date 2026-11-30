@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/medieval, culture/egyptian, culture/chine
 ---
 # Water clocks (clepsydrae)
 
+> [!summary] In brief
+> - A water clock tells time by steady water flow, so it works at night and indoors, unlike a sundial.
+> - Flow slows as a vessel empties and speeds up when warm, so makers worked to keep it steady.
+> - Mechanical clocks replaced them around 1300. Who made the first water clock, and whether Su Song's tower influenced Europe, are still disputed.
+
 ## Overview
 
 A water clock measures time by the steady flow of water into or out of a vessel. The Greek name *klepsydra* is usually glossed as "water thief". Unlike the sundial (see [[gnomons-shadow-clocks-and-sundials]]), it works at night, indoors and under cloud, which made it the main instrument for night hours, timed speeches, astronomical watches and irrigation shares for roughly 3,000 years, until mechanical clocks displaced it around 1300 CE (see [[medieval-mechanical-clocks-and-escapements]]). Ancient water clocks drifted noticeably with temperature, so they were probably checked against sundials and reset daily.

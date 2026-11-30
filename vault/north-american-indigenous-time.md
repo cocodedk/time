@@ -9,6 +9,11 @@ tags: [era/medieval, era/early-modern, era/modern, culture/lakota, culture/puebl
 ---
 # Indigenous time reckoning in North America
 
+> [!summary] In brief
+> - Hundreds of nations each kept their own time, usually naming it by events like ice forming or berries ripening, not numbers.
+> - A Lakota winter count is a row of pictures, usually one a year, each naming that year by an event.
+> - These ways of keeping time are still alive, but claims that medicine wheels were sky observatories are disputed.
+
 ## Overview
 
 North America north of Mesoamerica never had one calendar. It had hundreds of nations, each with its own way of ordering time: counts of winters, named moons, sunrise positions watched against a mountain skyline, star signals, and ceremonial cycles tied to ripening plants. Most were kept in memory, speech and ritual. They were tuned to local seasons and usually named time by what happened in it instead of numbering it. Seasonal names for the moon varied among peoples and regions and often referred to wildlife, plants or weather.

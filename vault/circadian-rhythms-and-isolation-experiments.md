@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, culture/western-science, theme/chronobiolog
 ---
 # Circadian rhythms, biological clocks and isolation
 
+> [!summary] In brief
+> - Almost every living thing studied has an inner clock of roughly 24 hours, reset each day mainly by light.
+> - Without sun or clocks in caves and bunkers, the rhythm went on, but people's count of days could drift from the calendar.
+> - Shift work is linked to heart disease, diabetes and accidents, but whether it causes cancer is still disputed.
+
 ## Overview
 
 Almost every organism studied carries an internal oscillator that runs at roughly, but not exactly, 24 hours and is reset each day by the environment, chiefly light. The word circadian was coined by Franz Halberg, who introduced it in 1959, from the Latin *circa* ("about") and *dies* ("day"). In mammals a master clock in the brain's suprachiasmatic nucleus (SCN) coordinates clocks in nearly every tissue, although some researchers argue the arrangement is a network rather than a strict hierarchy. Isolation experiments in caves and bunkers showed that the rhythm persists without sun, clocks or social cues, and that the subjective sense of elapsed days can drift far from the calendar. Interval timing over seconds and minutes is in [[psychology-of-time-perception]].

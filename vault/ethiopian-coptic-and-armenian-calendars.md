@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/contemporary, culture/ethiopian, culture/c
 ---
 # Ethiopian, Coptic and Armenian calendars
 
+> [!summary] In brief
+> - Coptic and Ethiopian calendars use 12 months of 30 days plus a short 13th month, inherited from ancient Egypt.
+> - Under Augustus a leap day tied Egypt's 365-day year to the Julian calendar, which Coptic and Ethiopian churches kept.
+> - Ethiopia uses it officially. Scholars trace its 7 to 8 year lag behind the Gregorian count to rival calculations of Christ's birth.
+
 ## Overview
 
 Egypt's Copts and the Ethiopian and Eritrean churches use a year of 12 months of 30 days plus a short 13th month, inherited from the [[egyptian-calendar]]. Armenians kept a similar 365-day year with its own era. Syriac Christians counted years from the Seleucid kings, and most Orthodox churches still fix feasts by the Julian calendar.

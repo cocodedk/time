@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/babylonian, culture/greek, culture/ch
 ---
 # Eclipses, the Saros and precession of the equinoxes
 
+> [!summary] In brief
+> - Generations of sky records revealed two slow cycles: eclipses return after about 18 years, and the equinox points drift against the stars.
+> - The Saros works because three Moon cycles nearly line up after about 6,585.3 days. Earth's axis wobbles round once in about 25,772 years.
+> - Ancient eclipse records are still used to measure how Earth's spin has slowed. Whether Thales foretold the 585 BCE eclipse is disputed.
+
 ## Overview
 
 Ancient astronomers found two slow sky cycles by keeping records over generations. Eclipses repeat in a pattern of about 18 years, called the Saros. Precession is a drift of the equinoxes against the stars that takes about 25,772 years to go round once. Both changed how people kept calendars and read omens. Several popular stories about them are legend or disputed; see the controversies section.

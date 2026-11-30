@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/modern, culture/chinese, culture/east-asia
 ---
 # Myths of the twelve animals: the Great Race and its variants
 
+> [!summary] In brief
+> - The animals began as memory labels for the twelve earthly branches, a counting series. Folk tales explaining their order came afterwards.
+> - In the Great Race, the first twelve animals reaching the Jade Emperor get a year. The rat wins by riding the ox.
+> - Popular sources call the race tale ancient, but Chinese retellings trace back to no early text. Belief still shifts birth numbers.
+
 ## Overview
 
 Across East and Central Asia each year carries one of twelve animals: rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog, pig. Two different questions hide behind "why animals?". The historical answer is that the animals were attached as memory labels to the twelve earthly branches, an abstract counting series described in [[sexagenary-cycle-stems-and-branches]]. The mythical answer is a family of folk tales, the best known being the Great Race, which explain the order after the fact. This note covers the tales and the meanings given to the animals; the calendar mechanics are in [[animal-years-and-zodiac-cycles]].

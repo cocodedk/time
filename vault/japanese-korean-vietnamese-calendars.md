@@ -9,6 +9,11 @@ tags: [era/classical, era/medieval, era/modern, culture/japanese, culture/korean
 ---
 # Japanese, Korean and Vietnamese calendars
 
+> [!summary] In brief
+> - Months follow the moon, and a leap month added 7 times in 19 years keeps the year in step with the sun.
+> - Issuing a calendar showed who ruled: accepting China's calendar signalled tributary status, while a court's own era name signalled independence.
+> - Korea and Vietnam still set their main holidays by the old calendar, while Japan moved New Year to Gregorian dates in 1873.
+
 ## Overview
 
 Japan, Korea and Vietnam all took their traditional calendar from China: a lunisolar system with months that follow the moon, leap months that keep it in step with the sun, 24 solar terms, a 60-unit sexagenary cycle and 12 animal years (see [[chinese-calendar]]). Each country added its own era names, astronomers and festivals. All three now use the Gregorian calendar for civil life. Korea and Vietnam still set their main holidays by the lunisolar calendar. Japan moved New Year and most festivals to Gregorian dates in 1873.

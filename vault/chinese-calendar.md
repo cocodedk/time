@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/early-modern, era/contemporary, culture/ch
 ---
 # The Chinese calendar
 
+> [!summary] In brief
+> - Months follow the Moon, and about 7 extra (leap) months in every 19 years keep the calendar in step with the Sun.
+> - Only the emperor could issue the calendar, since his rule rested on heaven's approval, and a Jesuit-built version of 1645 still underlies today's rules.
+> - It now guides festivals while civil life uses the Gregorian calendar, and its "almost 5,000 years" age is a modern construction.
+
 ## Overview
 
 The traditional Chinese calendar is lunisolar: its months follow the Moon, and a leap month is added about 7 times in 19 years to keep the years in step with the Sun. "Lunar calendar" is therefore a misnomer. Beside it run the 24 solar terms, which track the seasons, and the 60-unit cycle of stems and branches, which counts days and years without reference to the sky. In China it is usually called *nongli* ("farming calendar"). It now serves festivals and custom, while civil life uses the Gregorian calendar.

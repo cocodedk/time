@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, culture/european, culture/christian, theme/
 ---
 # The Gregorian reform and its adoption
 
+> [!summary] In brief
+> - Pope Gregory XIII ordered it. Ten days vanished at once: 4 October was followed by 15 October, with weekdays unbroken.
+> - Years divisible by 4 are leap years, except century years not divisible by 400, so 1900 was not and 2000 was.
+> - Catholic lands switched first, others later. Most Eastern churches still date Easter the Julian way, so Eastern and Western Easter usually differ.
+
 ## Overview
 
 The Gregorian calendar is the Julian calendar with two repairs: 10 days were removed in October 1582 CE to bring the spring equinox back to about 21 March, and three leap days are omitted every 400 years to keep it there. Pope Gregory XIII ordered it in the bull *Inter gravissimas*, signed on 24 February 1582 CE. Its purpose was the dating of Easter, yet it became the civil calendar of nearly the whole world between 1582 CE and the 1920s.

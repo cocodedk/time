@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, theme/time-perception, theme/emotion, theme
 ---
 # Emotion, fear, flow and boredom
 
+> [!summary] In brief
+> - Excitement is thought to speed an inner clock, so time stretches, while an absorbing task pulls attention away and shrinks it.
+> - Slow motion in danger may be memory: in a 2007 test, fallers recalled their fall as about 36% longer than watched falls.
+> - The findings guide queue design and limits on solitary confinement, yet how danger, depression and anxiety change felt time is still debated.
+
 ## Overview
 
 Clock time is uniform, but felt time is not. A car crash seems to unfold in slow motion, an absorbing afternoon vanishes, and a waiting room drags. This note covers how emotional state bends the sense of duration. The general machinery of timing is in [[psychology-of-time-perception]]; the lifelong version is in [[why-time-speeds-up-with-age]].

@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/early-modern, era/contemporary, culture/ro
 ---
 # New Year: when the year begins and how it is celebrated
 
+> [!summary] In brief
+> - A year has no natural start, so cultures picked their own: a new moon, a harvest, a flood or a ruler's term.
+> - 1 January is a date of government, not of the sky. Rome's top officials began taking office on it in 153 BCE.
+> - 1 January is now the world's official new year, but it rarely replaced older festivals, and the UN recognised Nowruz in 2010.
+
 ## Overview
 
 A year is a loop with no natural seam, so every calendar has to pick a starting point. The choices cluster around a few anchors: an equinox or solstice, a new moon near one of them, the first day of a ruler's or magistrate's term, a harvest or flood, or a holy day. Because those anchors differ, the "new year" has fallen on 1 January, 1 March, 25 March, Easter, 1 September, 25 December, the spring equinox, an autumn new moon, a late-winter new moon and mid-April, and several of these still coexist. Which one a society picks shows what its calendar is for ([[calendars-power-religion-and-administration]]).

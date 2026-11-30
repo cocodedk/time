@@ -9,6 +9,11 @@ tags: [era/medieval, era/early-modern, culture/chinese, culture/japanese, cultur
 ---
 # Fire, incense, candle and sand clocks
 
+> [!summary] In brief
+> - They measure how long something lasts, not the hour, so people set them by the sun, a water clock or a bell.
+> - The oldest secure European evidence for sandglasses dates from 1338 to 1345, about the same time as weight-driven clocks.
+> - At sea, sandglasses timed the watches and the ship's speed, but where and when sandglasses began is still unclear.
+
 ## Overview
 
 Before cheap mechanical clocks, many societies measured intervals by letting something be used up at a steady rate: a candle, a trail of incense, the oil in a lamp, or fine powder running through a narrow neck. These devices do not tell the time of day by themselves. They measure a duration from a starting moment, so they were set against the sun, a water clock or a bell (see [[gnomons-shadow-clocks-and-sundials]] and [[water-clocks-and-clepsydrae]]). They worked at night, in frost and on a moving ship, and they were cheap.

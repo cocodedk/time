@@ -9,6 +9,11 @@ tags: [era/prehistory, culture/palaeolithic-europe, culture/central-africa, cult
 ---
 # Prehistoric time tallies and early sky records
 
+> [!summary] In brief
+> - Long before writing, people marked bones, caves and the ground, and headlines call some finds the oldest calendar or first star map.
+> - Marks near 29 or 30 look like Moon months, since the Moon's cycle is about 29.5 days, but chance easily produces them.
+> - These objects open most histories of maths and astronomy, yet most calendar and star-map claims stay contested or speculative.
+
 ## Overview
 
 Long before writing, people notched bone, painted dots beside animals, dug pits and inlaid gold on bronze. A few of these objects are regularly presented as the "oldest calendar" or the "first star map", and almost none of those headlines is settled. This note labels each claim **consensus**, **contested** or **speculative**. The common thread is the Moon: its cycle of about 29.5 days is the easiest sky rhythm to count (see [[moon-phases-and-the-lunar-month]]), so about 29 or 30 marks are quickly read as a lunar month, and as quickly produced by chance.

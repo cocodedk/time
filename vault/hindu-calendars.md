@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/modern, culture/indian, culture/hindu, th
 ---
 # Hindu and Indian calendars
 
+> [!summary] In brief
+> - There is no single Hindu calendar. Regional calendars are related, and most measure the Sun against the fixed stars.
+> - Each day takes the number of the lunar day running at sunrise. A lunar day averages about 23 hours 37 minutes.
+> - Indian government offices use a national calendar, but almanac makers and most people do not. Who founded the old eras is contested.
+
 ## Overview
 
 There is no single Hindu calendar. India uses a family of related lunisolar and solar calendars that share one astronomical toolkit but differ by region in month boundaries, new year and era. Their common almanac is the panchanga ("five limbs"). Most are sidereal, measuring the Sun against the fixed stars, unlike the Gregorian calendar (see [[gregorian-calendar-reform-and-adoption]]). Beside them stands the tropical Indian National Calendar of 1957 CE.

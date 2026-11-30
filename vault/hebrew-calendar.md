@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/medieval, culture/jewish, theme/lunisolar
 ---
 # The Hebrew (Jewish) calendar
 
+> [!summary] In brief
+> - Its months follow the moon. A thirteenth month is added seven times in every 19 years to keep festivals in season.
+> - Tradition says Hillel II replaced moon sightings with fixed rules in 358/359 CE. Scholars contest this, some dating it centuries later.
+> - It sets Jewish holy days and is official in Israel. Its slightly long year slowly pushes Passover later against the spring equinox.
+
 ## Overview
 
 The Hebrew calendar is lunisolar: its months follow the moon and its years are kept in step with the sun by adding a thirteenth month seven times in every 19 years. Since the Middle Ages it has been a purely arithmetical calendar, needing no observation at all. It fixes the Jewish festivals and is, under Israel's Basic Law, the official calendar of the State of Israel, with the Gregorian calendar serving beside it as an official calendar. The year current at this note's date is 5787 Anno Mundi, which began at sunset on 11 September 2026 CE (Rosh Hashanah 5787 is on 12 September, a Saturday) and is a leap year of 385 days.

@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/medieval, culture/roman, culture/norse, c
 ---
 # Weeks and the names of days and months
 
+> [!summary] In brief
+> - The week is the only common calendar unit with no basis in the sky. Seven days fit neither the Moon nor the solar year.
+> - Latin day names come from the planet ruling each day's first hour, and Constantine made Sunday a legal holiday in 321 CE.
+> - How its Babylonian, Jewish and planetary roots fit together is still disputed, though today the whole world uses the 7-day week.
+
 ## Overview
 
 The week is the one common calendar unit with no astronomical basis: 7 days fit neither the lunar month (mean lunation about 29.53 days) nor the solar year. It is a social convention that spread from the eastern Mediterranean across the world, and the names of its days, like the names of months, record the religions and languages it passed through.

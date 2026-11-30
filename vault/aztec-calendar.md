@@ -9,6 +9,11 @@ tags: [era/medieval, era/early-modern, culture/aztec, culture/mesoamerica, theme
 ---
 # The Aztec (Mexica) calendar
 
+> [!summary] In brief
+> - The Mexica (Aztecs) used a 260-day count to advise on travel, war and marriage, and a 365-day year for festivals and farming.
+> - The two counts line up again only every 52 years, an ending marked by a mountaintop ritual last held in 1507.
+> - The famous Sun Stone has no numbers, so it cannot tell the date, and its purpose and central face are still disputed.
+
 ## Overview
 
 The Mexica of Tenochtitlan, the people usually called Aztecs, counted time with two interlocking cycles shared across Mesoamerica: a 260-day divinatory count, the *tonalpohualli*, and a 365-day year, the *xiuhpohualli*. The two return to the same combination only after 18,980 days, which is 52 years of 365 days or 73 rounds of 260 days. That 52-year period, called *xiuhmolpilli* ("binding of the years"), was the largest unit in ordinary use. The name is popular but contested: Rafael Tena argued that *xiuhnelpilli* is the more correct form. Unlike the Classic [[maya-calendar]], the Mexica kept no Long Count, so a year name such as 2 Reed recurs every 52 years and dates are ambiguous without context (see [[eras-epochs-and-year-numbering]]).

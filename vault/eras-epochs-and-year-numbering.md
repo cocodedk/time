@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/medieval, era/early-modern, era/contempor
 ---
 # Eras, epochs and how years are counted
 
+> [!summary] In brief
+> - A calendar says where a day falls in a year but not which year, which needs a starting point called an epoch.
+> - In 525 CE the monk Dionysius Exiguus devised the AD count to date his Easter table. It took centuries to spread.
+> - Computers brought epoch trouble back: a 32-bit Unix seconds counter runs out in 2038. Whether Dionysius dated Jesus' birth correctly is debated.
+
 ## Overview
 
 A calendar says where a day falls inside a year. It does not say which year it is. That needs a second convention: an **epoch** (a starting point) and an **era** (the count running from it). For most of history there was no running count: years were named after a reign or an official, and a chronology was a list of such names. Continuous eras came late. The one most of the world uses now, the AD/CE count, was devised in the 520s CE and took centuries to spread.

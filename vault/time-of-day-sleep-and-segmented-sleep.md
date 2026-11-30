@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, era/contemporary, culture/western-europe, t
 ---
 # Sleep, night and the history of segmented sleep
 
+> [!summary] In brief
+> - Historian Roger Ekirch found over 500 old mentions of a "first" and "second" sleep, which he reads as nights broken by waking.
+> - Ekirch argues that as street lighting changed the night, later bedtimes squeezed the two sleeps into one in the 19th century.
+> - Not everyone agrees: a 2015 study found three pre-industrial societies sleeping in one block, and Antwerp court records suggest mostly continuous sleep.
+
 ## Overview
 
 When and how people sleep has changed with light, work and custom. The best-known historical claim is that pre-industrial Europeans slept in two blocks, a "first sleep" and a "second sleep", with a waking interval between them. The historian A. Roger Ekirch set this out in the article "Sleep We Have Lost: Pre-Industrial Slumber in the British Isles" in the American Historical Review in 2001 CE and in the book At Day's Close: Night in Times Past in 2005 CE. The claim is influential and contested. This note covers that debate, the older ways of dividing the night, the effect of artificial light, naps, chronotypes and the modern argument about mornings. The biology behind it is in [[circadian-rhythms-and-isolation-experiments]].

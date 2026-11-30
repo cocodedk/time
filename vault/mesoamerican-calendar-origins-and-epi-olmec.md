@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/olmec, culture/zapotec, culture/mixte
 ---
 # Pre-Maya Mesoamerican calendars: Olmec, Zapotec and Epi-Olmec
 
+> [!summary] In brief
+> - Neither the Maya nor the Aztecs invented the 260-day count or 365-day year, which appear earlier in Oaxaca and the Gulf Coast.
+> - Long Count dates appear first outside Maya lands: one read as 36 BCE predates any sure Maya date by over three centuries.
+> - No one agrees why the count has 260 days, and the claimed oldest written date, from Oaxaca around 600 BCE, is contested.
+
 ## Overview
 
 The calendars best known from the Classic Maya and the Aztecs were not invented by either people. The 260-day ritual count, the 365-day year, the 52-year Calendar Round and the Long Count all appear in Oaxaca, on the Gulf Coast and along the Isthmus of Tehuantepec, with the earliest written dates falling between roughly 600 BCE and 200 CE. Orientation evidence suggests the 260-day count is older still. This note covers that evidence and the open questions of why the count has 260 days and who invented what. Later systems: [[maya-calendar]], [[aztec-calendar]].

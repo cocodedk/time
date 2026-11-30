@@ -9,6 +9,11 @@ tags: [era/prehistory, era/contemporary, culture/aboriginal-australian, culture/
 ---
 # Indigenous calendars of Australia and the Pacific
 
+> [!summary] In brief
+> - Aboriginal seasons begin when a plant flowers or a star appears, while Polynesians give every night of the moon a name.
+> - Twelve moon months run about 11 days short of the year, so many Maori reset it when Matariki, the Pleiades, rises at dawn.
+> - Matariki became a New Zealand public holiday in 2022, yet people still debate whether it has seven or nine stars.
+
 ## Overview
 
 The peoples of Australia and the Pacific kept time without writing or a counted year. Aboriginal calendars are ecological: a season starts when a plant flowers, an animal fattens or a star appears, not on a fixed date. Polynesian calendars are lunar and stellar: every night of the moon has a name, and the year is anchored to the Pleiades. Both are local systems, and both are in use and revival today.

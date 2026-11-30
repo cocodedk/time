@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/medieval, era/modern, culture/babylonian,
 ---
 # The Western zodiac and astrological time
 
+> [!summary] In brief
+> - The zodiac splits the Sun's yearly path into 12 equal signs, and astrology says each stretch of time has its own character.
+> - Babylonian texts used 12 equal signs from the 5th century BCE. In Alexandria this mixed with Egyptian lore into birth-chart astrology.
+> - In Shawn Carlson's 1985 test, astrologers matched birth charts to personality profiles no better than chance would.
+
 ## Overview
 
 The Western zodiac divides the ecliptic, the Sun's apparent yearly path among the stars, into 12 equal signs of 30° each. Astronomically it is a coordinate system; astrologically it gives time a quality, so that a month, an hour or a moment of birth is held to carry the character of the signs and planets ruling it. Where the East Asian cycle described in [[animal-years-and-zodiac-cycles]] names whole years after animals, the Western signs label roughly 30-day stretches of the solar year, and Western astrologers built further layers of ruled time on top: houses, planetary hours, year lords and world ages.

@@ -9,6 +9,11 @@ tags: [era/classical, era/medieval, era/modern, culture/gaulish, culture/irish, 
 ---
 # Celtic calendars and the Coligny calendar
 
+> [!summary] In brief
+> - There was no single Celtic calendar, only a bronze tablet from Roman Gaul and, separately, medieval Irish and Welsh writing.
+> - The Coligny tablet, found in 1897 and dated to about 200 CE, counts 62 months in 5 years in Gaulish.
+> - The popular tree calendar and eight-festival wheel are modern creations, and even when the Coligny year began is still disputed.
+
 ## Overview
 
 There was no single "Celtic calendar". Two separate bodies of evidence survive. The first is the Coligny calendar, a broken bronze tablet from Roman Gaul that records a lunisolar count of 62 months over 5 years in the Gaulish language. The second is medieval Irish and Welsh writing, which names four seasonal turning points: Samhain, Imbolc, Beltane and Lughnasa. The two come from different regions and periods, and no text links them directly. Much of the popular "Celtic calendar" (a tree calendar, an eight-festival wheel, a new year at Samhain) is reconstruction of the 19th and 20th centuries CE.

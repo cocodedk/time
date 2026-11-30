@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/medieval, era/early-modern, culture/egypt
 ---
 # Gnomons, shadow clocks and sundials
 
+> [!summary] In brief
+> - A stick's shortest shadow marks local noon, and its noon shadow is longest in winter, so it also shows the season.
+> - Later dials tilted the stick toward the point the stars circle, so one set of hour lines worked every day.
+> - No one agrees who invented the sundial: Egyptian pieces are just the oldest survivors, and early shadow clocks are also linked to Babylonian astronomy.
+
 ## Overview
 
 A gnomon is any object whose shadow is read: a stick, a pillar, an obelisk. The length of its noon shadow tracks the season and the direction of its shadow tracks the time of day. From that idea came Egyptian shadow clocks, Greek and Roman stone dials, Islamic prayer-time dials, giant masonry instruments in India and China, and the meridian lines in European church floors.
