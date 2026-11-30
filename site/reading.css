@@ -1,0 +1,45 @@
+/* Reading aids: the "In brief" box, section icons, the opening paragraph and a quiet astrolabe ornament.
+   Every ornament is a CSS mask filled with --brass, so it follows light and dark mode, and none sits behind text. */
+
+.brief { background: var(--sheet); border: 1px solid var(--rule); border-block-start: 3px solid var(--brass);
+  border-radius: 6px; padding: 14px 20px 6px; margin: 0 0 2rem; font: 1.05rem/1.55 var(--ui); max-width: var(--measure); }
+[dir="rtl"] .brief { line-height: 1.9; }
+.brief-title { display: flex; align-items: center; gap: 0.5em; font-weight: 600; margin: 0 0 8px; }
+.brief-title::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: var(--brass);
+  mask: url(/icons/brief.svg) center / contain no-repeat; }
+.brief ul { list-style: none; padding: 0; margin: 0; }
+.brief li { position: relative; padding-inline-start: 1.2em; margin-block: 0 0.7rem; }
+.brief li::before { content: ""; position: absolute; inset-inline-start: 0.1em; top: 0.6em; width: 0.4em; height: 0.4em;
+  background: var(--brass); transform: rotate(45deg); }
+[dir="rtl"] .brief li::before { top: 0.8em; }
+
+/* A small brass icon tells the standard sections apart: the same icon means the same kind of section in every note. */
+.note-body section[class] > h2 { display: flex; align-items: center; gap: 0.5em; }
+.note-body section[class] > h2::before { content: ""; flex: none; width: 1.05em; height: 1.05em; background: var(--brass);
+  mask: var(--icon) center / contain no-repeat; }
+.overview { --icon: url(/icons/overview.svg); }
+.history { --icon: url(/icons/history.svg); }
+.workings { --icon: url(/icons/workings.svg); }
+.uses { --icon: url(/icons/uses.svg); }
+.legacy { --icon: url(/icons/legacy.svg); }
+.debates { --icon: url(/icons/debates.svg); }
+.related { --icon: url(/icons/related.svg); }
+.sources { --icon: url(/icons/sources.svg); }
+.note-body section + section { margin-block-start: 3rem; }
+
+/* The note's first paragraph is set a little larger, as the way in. */
+.overview > p:first-of-type { font-size: 1.2rem; line-height: 1.6; }
+[dir="rtl"] .overview > p:first-of-type { font-size: 1.15rem; line-height: 1.95; }
+
+/* The astrolabe sits in the empty corner beside the note title, only where that corner exists. */
+@media (min-width: 1024px) {
+  .note-head { position: relative; isolation: isolate; }
+  .note-head > * { max-width: var(--measure); }
+  .note-head::after { content: ""; position: absolute; z-index: -1; inset-inline-end: 0; top: -2.5rem; width: 15rem;
+    aspect-ratio: 1; background: var(--brass); opacity: 0.18; mask: url(/ornament.svg) center / contain no-repeat;
+    pointer-events: none; }
+  /* The box comes before the contents in the markup, so phones show it first; here it heads the reading column. */
+  .brief { grid-column: 1; grid-row: 2; }
+  .brief ~ .note-body { grid-row: 3; }
+  .brief ~ .toc { grid-row: 2 / span 2; }
+}

@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/egyptian, culture/coptic, theme/calen
 ---
 # The ancient Egyptian calendar
 
+> [!summary] In brief
+> - Egypt's state year had 12 months of 30 days plus 5 extra days. With no leap day, it slipped against the sun.
+> - A decree in 238 BCE added a leap day every four years. Most accounts say it failed, but Augustus made it stick.
+> - The Coptic Church still uses it, with New Year mostly on 11 September. Its origins and dating history by Sirius are disputed.
+
 ## Overview
 
 Ancient Egypt ran its state on a civil year of exactly 365 days: 12 months of 30 days plus 5 extra days. It had no leap day, so it slipped against the sun by about 1 day every 4 years. Beside it stood a lunar reckoning for some temple feasts and the yearly reappearance of the star Sirius (Egyptian Sopdet, Greek Sothis), which announced the Nile flood. The civil year is a main ancestor of the Julian year (see [[roman-and-julian-calendar]]) and survives, with a leap day added, in the Coptic and Ethiopian calendars (see [[ethiopian-coptic-and-armenian-calendars]]).

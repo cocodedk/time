@@ -9,6 +9,11 @@ tags: [era/prehistory, era/ancient, era/medieval, era/modern, culture/babylonian
 ---
 # Moon phases and the lunar month
 
+> [!summary] In brief
+> - Half the Moon is always sunlit. A phase is how much of that half we see, not Earth's shadow falling on it.
+> - Twelve lunar months fall about 10.875 days short of the solar year, so moon calendars must choose whether to follow the seasons.
+> - The idea that the full Moon drives crime, madness or births is not supported, though its effect on sleep is less settled.
+
 ## Overview
 
 The Moon's cycle of phases is the most visible clock in the sky after day and night, and the unit most cultures built their first months on. One full cycle from new moon to new moon, the synodic month, averages 29.530589 days (29 d 12 h 44 min 2.9 s). Because that is not a whole number of days, and because 12 such months (354.367 days) fall about 10.875 days short of the solar year, every lunar calendar has had to decide how to round the month and whether to chase the seasons. The different answers are the subject of [[year-length-and-intercalation]].

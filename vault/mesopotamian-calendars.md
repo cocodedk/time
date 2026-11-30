@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/sumerian, culture/babylonian, culture
 ---
 # Sumerian and Babylonian calendars
 
+> [!summary] In brief
+> - In ancient Mesopotamia months followed the Moon, and an extra month was sometimes added so the year kept pace with the seasons.
+> - Kings added extra months at will until a fixed 7-in-19-year pattern took over, dated around 499 BCE but debated.
+> - Greek astronomers used Babylonian fractions counted in sixties, which gave us the 60-minute hour and 360-degree circle. Why sixty remains debated.
+
 ## Overview
 
 The calendars of ancient Mesopotamia were lunisolar: months followed the Moon, and an extra month was added from time to time to keep the year in step with the seasons. Each month began on the evening when the new crescent was first seen, so a month had 29 or 30 days and the day began at sunset (see [[day-dawn-and-twilight]] and [[moon-phases-and-the-lunar-month]]). Twelve such months make about 354 days, roughly 11 days short of the solar year, so a thirteenth month was needed about every third year (see [[year-length-and-intercalation]]). Over three millennia the system moved from local city calendars with ad hoc royal corrections to a regular 19-year cycle.

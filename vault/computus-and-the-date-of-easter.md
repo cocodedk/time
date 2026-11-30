@@ -9,6 +9,11 @@ tags: [era/classical, era/medieval, era/early-modern, culture/christian, culture
 ---
 # Computus and the date of Easter
 
+> [!summary] In brief
+> - Easter is tied to the moon and a Sunday, so its date moves and must be worked out from tables, not observed.
+> - Nicaea in 325 CE asked for one shared day but gave no method. Dionysius later put the Alexandrian 19-year method into Latin.
+> - Most Orthodox churches still use the old Julian tables, so the two Easters match only about 30% of years.
+
 ## Overview
 
 Computus (Latin for "computation") is the craft of finding the date of Easter. Easter is tied to a lunar month and to a weekday inside a solar calendar, so its date moves. The working rule in both Western and Eastern churches is: Easter is the Sunday after the paschal full moon, the first tabular full moon falling on or after 21 March. In the Gregorian calendar that puts Easter between 22 March and 25 April. Both the "full moon" and the "equinox" are table values, not observations.

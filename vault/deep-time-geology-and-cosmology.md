@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, era/contemporary, culture/european, theme/d
 ---
 # Deep time: geology and cosmology
 
+> [!summary] In brief
+> - Deep time means the scale of rocks, stars and the universe: millions and billions of years, far beyond any calendar.
+> - Radioactive decay works like a clock. In 1956 Patterson measured lead in a meteorite and dated Earth to 4.55 ± 0.07 billion years.
+> - Measurements of the universe's expansion from its early days and from nearby stars disagree. Error or new physics? Still unsettled.
+
 ## Overview
 
 Deep time is the timescale of rocks, stars and the universe: millions and billions of years, far beyond any calendar. The phrase was popularised by the writer John McPhee in the 1980s, with *Basin and Range* (1981 CE) often named as its origin *(unverified)*. The idea grew from the work of Hutton and Lyell onward, and Darwin relied on it. Today's standard figures are 4.54 ± 0.05 billion years for Earth and about 13.8 billion years for the universe.

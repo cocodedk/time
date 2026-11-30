@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/modern, culture/jewish, culture/islamic, c
 ---
 # The day: dawn, morning, noon, twilight and when the day begins
 
+> [!summary] In brief
+> - No natural moment starts the day. Romans counted from midnight, the astronomer Ptolemy from noon, Hindu civil days from sunrise.
+> - Against the stars Earth turns once in 23 hours 56 minutes 4.09 seconds, a little less than the 24-hour solar day.
+> - Dawn and nightfall still set the Ramadan fast and the Jewish Sabbath and fasts, but authorities differ on exactly when each begins.
+
 ## Overview
 
 The day is the one time unit every culture shares, yet "day" means two things: the bright span between sunrise and sunset, and the full cycle of light and dark (Greek had a separate word, *nychthemeron*, for the second). Neither has a natural starting point. Societies have begun the day at sunset, dawn, sunrise, noon and midnight, and the edges of daylight are blurred by twilight. This note covers the astronomy of the day and the conventions laid over it. How the day is cut into hours is in [[hours-minutes-and-dividing-the-day]].

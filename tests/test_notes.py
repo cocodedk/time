@@ -1,4 +1,4 @@
-from sitegen.constants import GROUP_ORDER, HUB, LANGS, OVERVIEWS
+from sitegen.constants import GROUP_ORDER, HUB, LANGS, OVERVIEW_ORDER, OVERVIEWS
 from sitegen.i18n import culture_label, era_label, group_label
 from sitegen.notes import load, parse, tag_values, topics
 
@@ -24,6 +24,15 @@ def test_parse_reads_frontmatter_title_and_body():
     assert tag_values(note, "culture") == ["greco-roman"]
 
 
+def test_brief_callout_is_lifted_out_of_the_body():
+    text = NOTE.replace("Body text.", "> [!summary] In brief\n> - One 1582.\n> - Two.\n> - Three.\n\n## Overview\n\nBody text.")
+    note = parse(text, "demo", "en")
+    assert note.brief == ("One 1582.", "Two.", "Three.")
+    assert note.body == "## Overview\n\nBody text.\n"
+    assert parse(text, "demo", "fa").brief[0] == "One ۱۵۸۲."
+    assert parse(NOTE, "demo", "en").brief == ()
+
+
 def test_persian_description_gets_persian_digits():
     assert parse(NOTE, "demo", "fa").description == "A note from ۱۵۸۲"
 
@@ -46,6 +55,12 @@ def test_both_vaults_hold_the_same_notes():
     en, fa = load("en"), load("fa")
     assert sorted(en) == sorted(fa)
     assert len(topics(en)) == 77
+
+
+def test_every_topic_note_has_a_three_point_brief_in_both_languages():
+    for lang in LANGS:
+        for note in topics(load(lang)).values():
+            assert len(note.brief) == (0 if note.slug in OVERVIEW_ORDER else 3), (lang, note.slug)
 
 
 def test_every_note_has_a_known_group_and_labels():

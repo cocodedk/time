@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, era/contemporary, culture/french-revolution
 ---
 # Calendar reforms and utopian calendars
 
+> [!summary] In brief
+> - Reformers wanted tidier calendars, with equal months, dates that fall on the same weekday every year, or ten-hour days.
+> - An act signed by Napoleon ended the French Republican calendar, and France went back to the Gregorian one on 1 January 1806.
+> - Only the Baha'i calendar still has a living community of users, and historians still debate why the French one failed.
+
 ## Overview
 
 Since the Gregorian reform of 1582 CE (see [[gregorian-calendar-reform-and-adoption]]) many people have tried to replace the calendar with something tidier: months of equal length, dates that fall on the same weekday every year, decimal units, or a year count that does not start from a religious event. Nearly all failed. The main exception is the Baha'i calendar, which a living religion uses. The failures show how firmly the seven-day week holds (see [[calendars-power-religion-and-administration]]).

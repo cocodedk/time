@@ -9,6 +9,11 @@ tags: [era/classical, era/medieval, era/early-modern, culture/greek, culture/isl
 ---
 # Astrolabes, armillary spheres and the Antikythera mechanism
 
+> [!summary] In brief
+> - Before telescopes, these models told the time by day or night, cast horoscopes, found the direction of Mecca and built star catalogues.
+> - The Antikythera mechanism, lifted from a shipwreck in 1901, used hand-turned gears to show the Sun and Moon and predict eclipses.
+> - Nothing so complex is known for the next thousand years, yet its date, maker, purpose and calendar ring are still disputed.
+
 ## Overview
 
 Before the telescope, astronomers told time and tracked the sky with models of it: flat (the astrolabe), ringed (the armillary sphere), geared (the Antikythera mechanism) and planetary calculators (equatoria). Large versions furnished the observatories of Maragha, Samarkand and Hven.

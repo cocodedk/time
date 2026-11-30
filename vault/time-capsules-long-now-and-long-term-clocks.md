@@ -9,6 +9,11 @@ tags: [era/contemporary, era/modern, era/classical, culture/american, culture/hi
 ---
 # Long-term clocks and deep-future time
 
+> [!summary] In brief
+> - They are messages to a future nobody can test, each guessing who will be there and what they will be able to read.
+> - The Clock of the Long Now is being built inside a mountain in west Texas, its slow pendulum corrected by sunlight.
+> - None is needed to tell the time. They aim to change their builders and visitors, and nobody agrees how to warn of nuclear waste.
+
 ## Overview
 
 Most clocks serve the next hour and most calendars the next year. A small class of objects is aimed far beyond a human life: clocks meant to run for 10,000 years, sealed capsules with an opening date, seed and data vaults, records sent out of the solar system, and warning markers for buried nuclear waste. They differ from [[deep-time-geology-and-cosmology]], which measures the far past, because they are messages and machines addressed to a future nobody can test. Each rests on a guess about who will be there and what they will be able to read.

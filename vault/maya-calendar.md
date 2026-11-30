@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/contemporary, culture/maya, theme/calenda
 ---
 # The Maya calendar
 
+> [!summary] In brief
+> - The Maya used several counts running together, not one calendar, and most of its parts were shared across Mesoamerica.
+> - A date in both counts together repeats only after 18,980 days, but the Long Count tallies days from a start in 3114 BCE.
+> - Daykeepers in highland Guatemala still keep the 260-day count, but no one agrees on why it has 260 days.
+
 ## Overview
 
 The Maya calendar is not one calendar but several counts running side by side: a 260-day ritual count (Tzolk'in), a 365-day civil year (Haab'), their 52-year combination (the Calendar Round), and the Long Count, a continuous tally of days from a fixed starting point in 3114 BCE. Most parts are shared across Mesoamerica (see [[aztec-calendar]]). The Long Count, with its place-value numbers and a sign for zero, is the feature most closely tied to the Classic Maya (c. 250 to 900 CE), although the earliest known Long Count dates are not from the Maya lowlands and its origin is debated.

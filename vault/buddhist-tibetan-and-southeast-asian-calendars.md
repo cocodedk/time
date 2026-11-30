@@ -9,6 +9,11 @@ tags: [era/medieval, era/modern, culture/theravada-buddhist, culture/tibetan, cu
 ---
 # Buddhist, Tibetan and Southeast Asian calendars
 
+> [!summary] In brief
+> - The Buddhist world never had a single calendar, yet it shares Indian moon months and years counted from the Buddha's death.
+> - In Thailand the Buddhist year is the Western year plus 543, so 2026 is 2569.
+> - Tradition dates the Buddha's death to 544 BCE, but no exact year is agreed, so the Buddhist Era's starting point is contested.
+
 ## Overview
 
 The Buddhist world never had one calendar. It shares a set of habits: lunisolar months inherited from India, observance days tied to the phases of the moon, and year counts that start from the death (parinibbana) of the Buddha. Myanmar, Thailand, Laos and Cambodia use close relatives of one calendar computed with Indian rules, while Tibet, Bhutan and Mongolia use calendars derived from the Kalachakra Tantra.

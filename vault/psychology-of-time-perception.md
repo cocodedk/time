@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, theme/time-perception, theme/psychology, th
 ---
 # The psychology of time perception
 
+> [!summary] In brief
+> - People have no sense organ for time, yet judge spans from about 100 milliseconds to minutes, often well, sometimes with consistent errors.
+> - The standard model is an inner clock: a pulse maker sends pulses and a counter adds them up to measure a span.
+> - Almost every part is disputed, even whether one clock exists, and reviews say timing is probably spread across brain areas.
+
 ## Overview
 
 People have no sense organ for time, yet they judge durations, often well and sometimes with large, systematic errors. The psychology of time perception studies how accurate those judgments are, what distorts them, and what in the brain produces them. Its range is roughly 100 milliseconds to minutes. The roughly 24-hour body clock is a separate system, covered in [[circadian-rhythms-and-isolation-experiments]]. The field's central model, the internal clock, is widely taught but contested at almost every point. Reviews now stress that timing is probably handled by a distributed system that includes the prefrontal cortex, cerebellum and basal ganglia.

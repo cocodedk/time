@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, culture/british, culture/north-american, th
 ---
 # Railway time, time zones and daylight saving
 
+> [!summary] In brief
+> - Railways and telegraphs pushed many countries onto standard time between the 1840s and 1940s, though how fast and how fully is debated.
+> - The 1884 conference chose Greenwich as the zero line of longitude but did not create time zones, as many assume.
+> - Contrary to popular belief, Benjamin Franklin did not invent daylight saving and farmers opposed it, while whether it saves energy is contested.
+
 ## Overview
 
 Until the 19th century every town kept its own time, set by the sun over its own meridian. Railways and the electric telegraph made that patchwork unworkable, and between the 1840s and the 1940s many countries moved to standard times counted as offsets from Greenwich; how fast and how completely this happened is debated (see the controversies below). Daylight saving time (DST), a seasonal one-hour shift of the civil clock, was first adopted nationally in 1916 CE and has been argued over ever since. Which offset a country keeps is a political choice (compare [[calendars-power-religion-and-administration]]).

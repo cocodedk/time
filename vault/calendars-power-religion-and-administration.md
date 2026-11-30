@@ -9,6 +9,11 @@ tags: [era/ancient, era/early-modern, era/modern, culture/roman, culture/chinese
 ---
 # Calendars as power: religion, state, tax and law
 
+> [!summary] In brief
+> - Whoever fixes the calendar decides when taxes fall due, courts sit and people rest, so priests, kings and bureaus held that power.
+> - Roman priests controlled leap months and often neglected them, until Caesar stretched 46 BCE to 445 days and reset the calendar.
+> - The UK tax year starting 6 April traces back to the 1752 calendar change, but riots over lost days are a myth.
+
 ## Overview
 
 Whoever fixes the calendar decides when taxes fall due, when courts sit, when debts mature, when people rest and which events are remembered. Through most of history that authority belonged to a small body: priests, a king, an imperial bureau or a church council. Changing the calendar has been a recurring way to claim legitimacy, and refusing one a way to refuse a ruler. Many of the older anecdotes below rest on a single ancient author or on later recollection, and the note says so where that is the case.

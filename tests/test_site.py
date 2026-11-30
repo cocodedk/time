@@ -29,6 +29,7 @@ def pages(site: Path) -> list[Path]:
 def test_every_page_is_written(site):
     assert len(pages(site)) == PAGES
     assert (site / "fa" / "timeline" / "index.html").exists()
+    assert 'class="brief"' in (site / "fa" / "maya-calendar" / "index.html").read_text(encoding="utf-8")
 
 
 def test_internal_links_resolve(site):

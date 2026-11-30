@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/contemporary, culture/hindu, culture/mesoa
 ---
 # Cyclical and linear time in religions
 
+> [!summary] In brief
+> - Religions picture time as a wheel of ages that fade and begin again, or as a line from one creation to one final judgement.
+> - A Hindu kalpa of 4,320,000,000 years is one day of the god Brahma, who lives 100 such years before everything repeats.
+> - Most historians now see the wheel versus line split as too simple, since nearly every tradition mixes both shapes.
+
 ## Overview
 
 Religions give time a shape. Some describe it as a wheel: ages that decline, end and begin again without a first moment or a last. Others describe it as a line: one creation, one history, one final judgement. Textbooks set "cyclical" India, Greece and Mesoamerica against "linear" Judaism, Christianity, Islam and Zoroastrianism. Most historians now treat that contrast as a simplification: nearly every tradition mixes both shapes (see the controversies below).

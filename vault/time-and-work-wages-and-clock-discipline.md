@@ -9,6 +9,11 @@ tags: [era/medieval, era/early-modern, era/modern, era/contemporary, culture/ind
 ---
 # Work time, wages and clock discipline
 
+> [!summary] In brief
+> - For most of history people measured work by the job, such as a field to plough or cows to milk, not by clock hours.
+> - Timed work rests on three things: a shared signal like a bell, a record of each worker's hours, and pay tied to that record.
+> - It is still disputed how new factory clock time really was, and who first won an eight-hour day.
+
 ## Overview
 
 Most people in most periods measured work by the job: the field to be ploughed, the cows to be milked, the tide to be caught. Paid employment by the hour replaced much of this with time that is bought, sold, measured and policed. The historian E. P. Thompson contrasted "task orientation" with timed labour in his essay "Time, Work-Discipline and Industrial Capitalism" (*Past & Present*, December 1967 CE), and the contrast still frames the subject, although later research has qualified it (see the debates below).

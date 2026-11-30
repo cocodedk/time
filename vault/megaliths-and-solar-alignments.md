@@ -9,6 +9,11 @@ tags: [era/prehistory, era/ancient, theme/archaeoastronomy, theme/solar-alignmen
 ---
 # Megaliths, temples and solar alignments
 
+> [!summary] In brief
+> - Most often the sun is marked at midwinter or midsummer, but many such sites were tombs, temples or gathering places, not observatories.
+> - At Newgrange the winter sunrise lights the chamber for about 17 minutes, and Chankillo's thirteen towers follow the sun through the year.
+> - Claims are tested hard: most archaeologists now reject Stonehenge as an eclipse predictor, and Chichen Itza's serpent shadow is rated unproven.
+
 ## Overview
 
 Many ancient monuments point at places on the horizon where the sun rises or sets on a turning point of the year, most often a solstice (see [[solstices-and-equinoxes]]). Archaeoastronomy is the field that tests such claims, and its practitioners describe a spread from careful work to wild speculation. Clive Ruggles and Michel Cotte rank sites on four levels of credibility, and the Chichen Itza equinox effect sits in the third, "unproven". Many monuments were tombs, temples and gathering places rather than observatories; the state archaeologists of Saxony-Anhalt, for instance, present Goseck as a ritual site.

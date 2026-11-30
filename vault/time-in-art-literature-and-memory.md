@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, era/contemporary, culture/european, theme/a
 ---
 # Time in art, literature and memory
 
+> [!summary] In brief
+> - Clocks measure time, but art shows how living through it feels, and memory rebuilds the past instead of replaying it.
+> - Augustine saw time as a stretching of the mind, and Bergson in 1889 split clock time from the duration we live.
+> - Psychologists now see nostalgia as a mostly positive feeling, not a disease, while links like Dalí's soft watches to relativity stay disputed.
+
 ## Overview
 
 Clocks measure time; art, literature and memory show what it is like to live through it. From Augustine's question in late antiquity to 24-hour video installations, artists and writers have treated time as an experience: stretched, compressed, lost and recovered. The measured side of the story is in [[philosophy-of-time]] and [[psychology-of-time-perception]].

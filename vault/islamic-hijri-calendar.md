@@ -9,6 +9,11 @@ tags: [era/medieval, era/contemporary, culture/islamic, culture/arab, culture/ot
 ---
 # The Islamic Hijri calendar
 
+> [!summary] In brief
+> - The Hijri year has 12 moon months and 354 or 355 days, so its dates drift backward through the seasons.
+> - Tradition dates the Quran's ban on shifting months to 632 CE, and since then the calendar has been strictly lunar.
+> - Muslims still argue whether to sight the crescent or calculate, and Ramadan dates can differ by one to three days.
+
 ## Overview
 
 The Hijri calendar is the religious calendar of Islam and one of the few purely lunar calendars in wide use. A year is 12 lunar months and has 354 or 355 days, with no leap month to hold it to the seasons. It runs about 11 days short of the solar year (a lunar year is about 354.37 days), so every date drifts back through the seasons, completing a circuit in about 33 Hijri years. Years are counted from the Hijra, the emigration of Muhammad from Mecca to Medina in 622 CE, and written AH (anno Hegirae). The year 1448 AH began on 16 June 2026 CE by the Umm al-Qura calendar and runs to about 5 June 2027.

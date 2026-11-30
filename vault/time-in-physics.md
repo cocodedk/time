@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, era/contemporary, theme/physics, theme/rela
 ---
 # Time in physics
 
+> [!summary] In brief
+> - Physics has no single picture of time, and its main theories, which treat time very differently, do not yet fit together.
+> - Clocks flown on airliners in 1971 agreed with relativity, and GPS clocks, gaining about 38 microseconds daily, are set slow before launch.
+> - Whether time flows, why it has a direction, and whether it began with the Big Bang are still open questions.
+
 ## Overview
 
 Physics has no single account of time. In Newtonian mechanics time is a universal background that ticks the same for everyone. In relativity it is one dimension of a four-dimensional spacetime, and the time between two events depends on the path taken between them. In thermodynamics it has a direction, set by rising entropy. In standard quantum mechanics it is an external parameter rather than a measured quantity, and in several approaches to quantum gravity it disappears from the basic equations altogether. These accounts do not yet fit together. The wider philosophical questions are treated in [[philosophy-of-time]].

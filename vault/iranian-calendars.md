@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/modern, culture/iranian, culture/zoroastri
 ---
 # Iranian calendars: Zoroastrian, Jalali and Solar Hijri
 
+> [!summary] In brief
+> - All three Iranian solar calendars are built around Nowruz, the new year that begins at the March equinox.
+> - In the Jalali calendar, astronomers set each new year by watching the sky, so leap years came every 4 years, sometimes after 5.
+> - Scholars still dispute when the Zoroastrian calendar began and whether Omar Khayyam devised the 33-year leap rule popular accounts credit him with.
+
 ## Overview
 
 Iran has long kept a solar year anchored to the spring equinox. Three systems matter most: the Zoroastrian calendar of 365 days; the Jalali calendar, an astronomical reform of 1079 CE linked with Omar Khayyam; and the Solar Hijri calendar, fixed by law in Iran in 1925 CE. All three turn on Nowruz ("new day"), the new year at the March equinox (see [[solstices-and-equinoxes]]).

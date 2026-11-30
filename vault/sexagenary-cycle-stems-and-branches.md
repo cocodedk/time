@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/chinese, culture/east-asia, culture/t
 ---
 # The sexagenary cycle: heavenly stems and earthly branches
 
+> [!summary] In brief
+> - Two lists of signs advance together, giving each day a two-part name that comes back every 60 steps.
+> - Shang oracle bones from about 1250 BCE use it for days, but its earliest known use for years is from 168 BCE.
+> - It still names years, such as 2026, a yang fire horse year, but what its signs first meant remains unresolved.
+
 ## Overview
 
 The sexagenary cycle (ganzhi, "stems and branches") is a count of 60 terms made by pairing two shorter lists: ten heavenly stems (tiangan) and twelve earthly branches (dizhi). It is the oldest device of the [[chinese-calendar]] still in use, first attested as a count of days and only much later applied to years. The twelve branches are the items that later received the twelve animals, so the cycle is the skeleton underneath the "Year of the Horse" and its relatives described in [[animal-years-and-zodiac-cycles]].

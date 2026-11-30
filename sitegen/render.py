@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import markdown
 from markdown.extensions.toc import TocExtension, slugify_unicode
 
-from .constants import PREFIX, SECTION_DEBATES, SECTION_SOURCES, UNVERIFIED
+from .constants import PREFIX, SECTION_KINDS, UNVERIFIED
 
 WIKILINK = re.compile(r"\[\[([^\]]+)\]\]")
 H2 = re.compile(r'<h2 id="([^"]+)">(.*?)</h2>', re.DOTALL)
@@ -19,7 +19,7 @@ class Section:
     id: str
     heading: str
     html: str
-    kind: str  # "debates", "sources" or ""
+    kind: str  # a value of SECTION_KINDS, or "" for a heading outside the standard set
 
 
 def note_url(lang: str, slug: str) -> str:
@@ -59,8 +59,7 @@ def split_sections(body: str, lang: str) -> tuple[str, list[Section]]:
     for i in range(1, len(parts), 3):
         sid, heading, content = parts[i], parts[i + 1], parts[i + 2]
         text = html.unescape(TAGS.sub("", heading)).strip()
-        kind = "debates" if text == SECTION_DEBATES[lang] else "sources" if text == SECTION_SOURCES[lang] else ""
-        sections.append(Section(sid, text, content, kind))
+        sections.append(Section(sid, text, content, SECTION_KINDS[lang].get(text, "")))
     return intro, sections
 
 

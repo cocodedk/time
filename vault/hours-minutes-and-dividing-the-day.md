@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/early-modern, culture/egyptian, culture/me
 ---
 # Hours, minutes and how the day is divided
 
+> [!summary] In brief
+> - The 24-hour day and the 60-minute hour are human conventions, not facts of nature.
+> - Splitting the night into 12 parts is first seen in Egypt. Babylonian counting in sixties is the ancestor of minutes and seconds.
+> - Hours of equal length spread with mechanical clocks from about 1300. Why 12 and why 60 are still debated, with no agreed answer.
+
 ## Overview
 
 The 24-hour day, the 60-minute hour and the 60-second minute are conventions, not facts of nature. They combine an Egyptian habit of counting 12 parts of night and 12 of day with the base-60 arithmetic of Babylonian astronomers, and they only became everyday units once mechanical clocks could keep them. Other civilisations cut the day differently: China used 12 double-hours and 100 *ke*, Japan kept hours that stretched and shrank with the seasons until 1873 CE, and revolutionary France tried a day of 10 hours.

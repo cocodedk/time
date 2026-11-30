@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, culture/aymara, culture/hopi, culture/kuuk-
 ---
 # Culture, language and time
 
+> [!summary] In brief
+> - Cultures differ in how they speak of time and picture it in space, and scholars ask whether language shapes how people think.
+> - Aymara puts the past in front, the future behind. Kuuk Thaayorre speakers order time east to west, whatever way they face.
+> - The claim that the Hopi have no sense of time is a myth, though scholars still argue over what Hopi grammar shows.
+
 ## Overview
 
 People everywhere experience succession and duration, but the ways they talk about time, lay it out in space and schedule their lives differ. Anthropologists compare time norms such as punctuality and pace of life. Linguists and cognitive scientists ask whether the grammar and metaphors of a language shape how its speakers think about time (linguistic relativity, the "Sapir-Whorf hypothesis"). Historians ask how clocks turned time into something measured, sold and enforced. Each field has a famous claim that later work weakened, qualified or overturned; see the controversies section. The underlying psychology is covered in [[psychology-of-time-perception]], and the naming of years after animals in [[animal-years-and-zodiac-cycles]].

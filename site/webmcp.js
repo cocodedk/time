@@ -57,7 +57,7 @@ function tools() {
     {
       name: 'describe',
       title: 'What is on this page',
-      description: 'Returns what this page of the time.cocode.dk library is (home or a note), its language, title, one-line description, its sections with their ids (for get_section), the same page in the other language (English or Persian) and the other tools.',
+      description: 'Returns what this page of the time.cocode.dk library is (home or a note), its language, title, one-line description, the points of its "In brief" box (empty when it has none), its sections with their ids (for get_section), the same page in the other language (English or Persian) and the other tools.',
       inputSchema: NO_INPUT,
       annotations: READ_ONLY,
       execute: async () => ({
@@ -65,6 +65,7 @@ function tools() {
         page: document.querySelector('main.home') ? 'home' : 'note',
         title: text(document.querySelector('h1')),
         description: document.querySelector('meta[name="description"]')?.content || '',
+        brief: Array.from(document.querySelectorAll('.brief li'), text),
         sections: sections(), other_language: otherLanguage(), tools: NAMES,
       }),
     },

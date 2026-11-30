@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/early-modern, era/modern, era/contemporary
 ---
 # Philosophy of time
 
+> [!summary] In brief
+> - Aristotle tied time to change, while Newton separated a true, absolute time nobody can observe from the relative time clocks measure.
+> - In 1908 McTaggart argued time is unreal, and though few accept this, his split between past-present-future and earlier-later still frames today's debate.
+> - The main modern case that past and future are as real as now rests on relativity, and whether it succeeds is disputed.
+
 ## Overview
 
 The philosophy of time asks what clocks and calendars leave open: whether time exists apart from the things that change, whether it really passes, and whether past and future are as real as the present. The answers shaped theology, physics ([[time-in-physics]]) and the study of experienced time ([[psychology-of-time-perception]]). This note follows the Greek and European line; for other traditions see [[cyclical-and-linear-time-in-religions]]. Several attributions below are contested; the section on controversies says who holds which view.

@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/chinese, culture/indian, culture/meso
 ---
 # Jupiter's 12-year cycle and year-naming by planets and signs
 
+> [!summary] In brief
+> - Jupiter seems to move one twelfth of the sky each year, so China and India named years by where the planet stood.
+> - A year such as Fire Horse is a pair of counting signs with an animal label, not something seen in the sky.
+> - Whether the twelve signs first came from Jupiter is disputed, and reading personality from a birth-year animal is late folk belief.
+
 ## Overview
 
 Jupiter takes 11.862 years (4,332.59 days) to circle the sky once against the stars. That is close enough to 12 that the planet seems to move one twelfth of the sky, roughly one zodiac sign or one "station", each year. Several ancient cultures used this to give each year a place and a name: China's Year Star (Suixing) and its twelve stations, India's Brihaspati cycle with its 60 named years, and a Babylonian and Greek "twelve-year period" of Jupiter *(unverified)*.

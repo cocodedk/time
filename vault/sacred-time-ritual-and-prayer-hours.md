@@ -10,6 +10,11 @@ tags: [era/ancient, era/medieval, era/contemporary, culture/jewish, culture/chri
 
 # Sacred time, ritual and prayer hours
 
+> [!summary] In brief
+> - The historian of religion Mircea Eliade argued that in holy time a ritual brings a founding mythical event back into the present.
+> - Modern Islamic prayer timetables turn dawn and dusk into angles of the sun below the horizon, and authorities disagree on the values.
+> - Scholars have no consensus on where the Sabbath came from and remain divided on why Christmas falls on 25 December.
+
 ## Overview
 
 Most religions treat some stretches of time as different in kind from the rest: a weekly rest day, fixed hours of prayer, a festival cycle, a pilgrimage season. These moments are usually tied to the sky (sunrise, noon, sunset, the new moon), For repeating versus one-way time, see [[cyclical-and-linear-time-in-religions]].

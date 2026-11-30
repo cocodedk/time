@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, era/contemporary, culture/european, culture
 ---
 # Watches: pocket, wrist and smart
 
+> [!summary] In brief
+> - A watch is a clock small enough to wear, and its story runs about 500 years.
+> - Springs replaced falling weights, and the fine spiral spring Huygens announced in 1675 cut errors from hours to about ten minutes daily.
+> - Quartz watches from 1969 made prices collapse, and Nuremberg's own museum now rejects the old story that Peter Henlein invented the watch.
+
 ## Overview
 
 A watch is a clock small enough to be worn. Its history runs about 500 years: spring-driven portable clocks in Renaissance Europe, the pocket watch from the late 1600s, the wristwatch, which became normal for men around the First World War, the quartz watch from 1969 CE and the smartwatch as a mass product from the Apple Watch of 2015 CE. Almost every "first" in this story is disputed (see the last section).

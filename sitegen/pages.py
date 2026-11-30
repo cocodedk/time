@@ -55,6 +55,7 @@ def head(lang: str, title: str, description: str, path: dict[str, str], og_type:
 <meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/reading.css">
 <link rel="stylesheet" href="{BRAND_CSS}">
 <script type="module" src="{BRAND_JS}"></script>
 <script type="module" src="/webmcp.js"></script>
@@ -93,6 +94,14 @@ def _facets(note: Note, lang: str) -> str:
     return f'<dl class="facets">{"".join(rows)}</dl>' if rows else ""
 
 
+def _brief(note: Note, lang: str) -> str:
+    if not note.brief:
+        return ""
+    items = "".join(f"<li>{e(b)}</li>" for b in note.brief)
+    return (f'<aside class="brief" aria-labelledby="brief-title"><p class="brief-title" id="brief-title">'
+            f'{i18n.UI[lang]["brief"]}</p><ul>{items}</ul></aside>\n')
+
+
 def _section(s: Section) -> str:
     cls = f' class="{s.kind}"' if s.kind else ""
     return f'<section id="{s.id}"{cls}>\n<h2>{e(s.heading)}</h2>\n{s.html}</section>'
@@ -117,7 +126,7 @@ def note_main(note: Note, lang: str, intro: str, sections: list[Section], group:
 <p class="lead">{e(note.description)}</p>
 {_facets(note, lang)}
 </header>
-<nav class="toc" aria-labelledby="toc-title"><p class="toc-title" id="toc-title">{ui['toc']}</p><ol>{toc}</ol></nav>
+{_brief(note, lang)}<nav class="toc" aria-labelledby="toc-title"><p class="toc-title" id="toc-title">{ui['toc']}</p><ol>{toc}</ol></nav>
 <div class="note-body">
 {figure_html}{intro}{"".join(_section(s) for s in sections)}
 <p class="edit"><a href="{REPO_URL}/blob/main/{'vault-fa' if lang == 'fa' else 'vault'}/{note.slug}.md">{ui['source']}</a></p>

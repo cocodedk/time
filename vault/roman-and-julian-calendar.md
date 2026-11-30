@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, culture/roman, theme/calendars, theme/interca
 ---
 # The Roman calendar and the Julian reform
 
+> [!summary] In brief
+> - Priests chose when to add a leap month, and by 46 BCE the calendar ran roughly three months ahead of the seasons.
+> - Caesar's 445-day year of 46 BCE reset the calendar, and from 1 January 45 BCE it followed the sun alone.
+> - Our month names and four-year leap rule are Julian, and several Orthodox churches still use it, now 13 days behind the Gregorian.
+
 ## Overview
 
 The Roman calendar began as a lunar-based civic and religious calendar run by priests, drifted badly out of step with the seasons, and was replaced by Julius Caesar with a purely solar year of 365 days plus a leap day every fourth year. That Julian calendar took effect on 1 January 45 BCE, ran Europe for over 1600 years, and is the direct parent of the Gregorian calendar (see [[gregorian-calendar-reform-and-adoption]]). The earliest stages are known only from late authors (Ovid, Plutarch, Censorinus in 238 CE, Macrobius c. 430 CE).

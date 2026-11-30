@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, theme/time-perception, theme/neuroscience, 
 ---
 # Drugs, illness and altered states of time
 
+> [!summary] In brief
+> - These cases act as natural experiments that show which brain chemicals and circuits our sense of time depends on.
+> - Most studies assume an inner clock. Faster ticking makes an interval feel longer, and distraction makes it feel shorter.
+> - Accident survivors say time slowed. A small test points to richer memory, not faster seeing, but Arstila argues thinking may truly speed up.
+
 ## Overview
 
 Felt time is not fixed. A fever, a dose of cannabis, a dopamine-blocking medicine, a stroke or a fall from a cliff can each stretch, compress or erase the sense of duration while the clock on the wall runs as before. These cases are natural experiments that show which chemicals and brain circuits ordinary time sense depends on. A review of the clinical literature finds distorted time perception and timed performance in Parkinson's disease, schizophrenia, ADHD and autism alike. The general framework is in [[psychology-of-time-perception]]. One distinction runs throughout: judging an interval while attending to it (prospective timing) and judging it afterwards from memory (retrospective timing) can move in opposite directions.

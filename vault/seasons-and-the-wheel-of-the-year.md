@@ -9,6 +9,11 @@ tags: [era/ancient, era/modern, culture/egyptian, culture/indian, culture/chines
 ---
 # Seasons: how many there are and how cultures divided the year
 
+> [!summary] In brief
+> - Four seasons are a convention, not a fact of nature: each culture divided the year where its way of making a living changed.
+> - Seasons come from Earth's tilted axis, not its distance from the Sun, which is smallest in early January.
+> - The Wheel looks ancient but dates from the 20th century, and Ronald Hutton says no known pre-Christian people kept all eight together.
+
 ## Overview
 
 Four seasons are a convention, not a fact of nature. The sky gives four fixed points a year (see [[solstices-and-equinoxes]]), but weather, rivers, crops and animals follow their own rhythm, and each culture cut the year where its livelihood changed. The result is a range from two seasons (Sumer) through three (Egypt), five (Chinese five-phase theory *(unverified)*), six (India, the Noongar and other Aboriginal groups) to eight (the Sami) and, in East Asia, 24 solar terms and 72 micro-seasons. The eight-spoked "Wheel of the Year" of modern Paganism looks ancient but was assembled in the 20th century CE.

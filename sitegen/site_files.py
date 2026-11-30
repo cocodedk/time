@@ -45,7 +45,7 @@ Every note exists in English ({SITE_URL}/<slug>/) and Persian ({SITE_URL}/fa/<sl
 
 Every page declares WebMCP tools (document.modelContext.registerTool), so an agent in the visitor's browser can read and search the notes through typed tools instead of scraping:
 
-- `describe` {{}}: what the page is; returns {{ ok, site, language, title, description, sections: [{{id, heading}}], other_language: {{code, url}}, tools }}.
+- `describe` {{}}: what the page is; returns {{ ok, site, language, page, title, description, brief: [text], sections: [{{id, heading}}], other_language: {{code, url}}, tools }}.
 - `search_notes` {{query, language?}}: notes whose title, description or topic group contain every word of the query; returns {{ ok, language, count, notes: [{{slug, title, description, group, url}}] }}. An empty query lists every note.
 - `get_section` {{id}}: the text of one section of the current page (a note or the home page), by an id from describe; returns {{ ok, id, heading, text, truncated }}, or {{ ok: false, error, valid_ids }}.
 

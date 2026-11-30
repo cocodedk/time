@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, culture/international-science, theme/timeke
 ---
 # Quartz, atomic and optical clocks
 
+> [!summary] In brief
+> - Every clock pairs something that vibrates steadily with a counter, and clocks improved by moving to quartz, then caesium atoms, then light.
+> - In 1967 the second, until then a fraction of the year, became 9,192,631,770 cycles of radiation from caesium atoms.
+> - In 2026 the world measurement conference found no agreement on which atom or atoms should define the second, and aims at 2030.
+
 ## Overview
 
 In a century the best clocks improved from losing a second in a few years to systematic uncertainties equal to about one second in tens of billions of years. Three steps did it: the quartz crystal replaced the pendulum (1927 CE), a microwave transition in caesium became the reference (1955 CE), and optical transitions, ticking tens of thousands of times faster, became the research frontier (from c. 2000 CE). The second stopped being a fraction of the Earth's rotation and became a property of an atom, and clocks became sensitive enough to measure height through gravity.

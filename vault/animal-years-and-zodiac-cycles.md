@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/contemporary, culture/chinese, culture/tur
 ---
 # Animal years: the twelve-animal cycle and other animal calendars
 
+> [!summary] In brief
+> - The animals are only labels for an older, abstract count of twelve signs. Why these twelve animals, in this order, is unknown.
+> - A second count of ten runs alongside, making the full cycle 60 years, not 12. The year 2026 is a fire-horse year.
+> - In the 1966 fire-horse year, Japan's births fell about 25 percent, blamed on fear, yet claims about character are folk belief.
+
 ## Overview
 
 Across East and Central Asia a year is named after one of twelve animals: rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog, pig. The animals are labels for an older, abstract counter, the twelve "earthly branches" of the [[chinese-calendar]]. One old explanation is that the branch characters were easily confused, so people paired them with familiar animals (the Eastern Han scholar Xu Shen already glossed the branch characters si and hai as snake and pig). Why these twelve, in this order, is not known. Everything said about character and luck is folk belief, not science.

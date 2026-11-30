@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/contemporary, culture/roman, culture/norse
 ---
 # Festivals of solstices and equinoxes
 
+> [!summary] In brief
+> - Midwinter feasts mark the return of the light, midsummer feasts its peak, and equinox feasts a new year or a time for the dead.
+> - Nowruz follows the computed March equinox, Christmas keeps a Roman solstice date, and Diwali has no link to any solstice or equinox.
+> - Calling the Easter hare a pagan fertility symbol is folk belief, and whether Christmas grew from a Roman sun feast is still contested.
+
 ## Overview
 
 The two solstices and two equinoxes (see [[solstices-and-equinoxes]]) are the only points of the solar year that can be found by watching the horizon or a shadow, so many cultures hung festivals on them. Midwinter feasts mark the return of the light, midsummer feasts its peak, and equinox feasts a new year or a time for the dead. Few fall exactly on the astronomical event today, and some famous "solstice" feasts were never solar at all. In the Northern Hemisphere the March equinox falls around 19 to 21 March, the June solstice on 20 to 22 June, and the December solstice on 20 to 23 December. This note labels claimed pagan origins as evidenced, contested or folk belief.

@@ -9,6 +9,11 @@ tags: [era/modern, era/contemporary, theme/time-perception, theme/memory, theme/
 ---
 # Why time seems to speed up with age
 
+> [!summary] In brief
+> - Adults often feel years pass faster than in childhood, but surveys find only a modest effect, mostly about the last decade.
+> - Janet's ratio makes a year 1/10 of a ten-year-old's life but 1/50 of a fifty-year-old's. William James stressed memory instead.
+> - Memory theories: fewer new experiences shorten a period in hindsight. Time pressure and a possibly slowing body clock compete. None has won.
+
 ## Overview
 
 Many adults say that the years pass faster than they did in childhood. The feeling is real and widely reported, but it is smaller and narrower than popular writing suggests. Surveys find a modest age effect, and mostly only when people look back over the last decade. The main explanations are a ratio theory (each year is a smaller share of a life), memory theories (fewer new experiences leave fewer memories, so a period looks short in hindsight), time pressure, and a possible slowing of the body's internal clock. None has won outright. General models of duration judgement are in [[psychology-of-time-perception]].

@@ -9,6 +9,11 @@ tags: [era/ancient, era/classical, era/contemporary, culture/egyptian, culture/p
 ---
 # Stars, heliacal risings and star calendars
 
+> [!summary] In brief
+> - A star lost in the Sun's glare for weeks reappears at dawn on nearly the same day each year, marking the season.
+> - In Egypt Sirius reappeared at dawn just before the Nile flood, and 36 star markers called decans told the night hours.
+> - New Zealand's Matariki holiday keeps star timing alive, while scholars still argue over dating Egypt's Sirius records.
+
 ## Overview
 
 A star calendar reads the season from which stars are visible at dawn or dusk. Because the Sun appears to drift eastward through the stars by about 1 degree a day, each star disappears into the Sun's glare for some weeks every year and then reappears in the morning twilight. That first dawn reappearance is its heliacal rising. It returns on nearly the same day of the solar year, so it fixes the season better than counting moons. The best documented cases are the rising of Sirius in Egypt, the Pleiades as a season marker, the 36 Egyptian decans, the 27 or 28 lunar mansions of Asia and the Arab world, and the star paths of Pacific navigators.

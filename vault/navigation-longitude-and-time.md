@@ -9,6 +9,11 @@ tags: [era/early-modern, era/modern, era/contemporary, culture/british, culture/
 ---
 # Navigation, longitude and time
 
+> [!summary] In brief
+> - Longitude is a time gap. Earth turns 15 degrees an hour, so comparing home time with local time gives your east-west position.
+> - John Harrison's watch H4 was off by 39.2 seconds over 47 days in 1764, three times better than the top prize required.
+> - Historians fault the popular tale of Harrison as a lone wronged genius, saying clocks and Moon tables worked together, not as rivals.
+
 ## Overview
 
 Finding a position at sea is two problems. Latitude can be read from the sky with an angle-measuring instrument and a table. Longitude cannot, because every meridian sees the same sky in turn; it is a time difference. The Earth turns 360 degrees in 24 hours, so 15 degrees per hour and 1 degree every 4 minutes. A navigator who knows local time and, at the same instant, the time at a reference meridian knows the longitude.

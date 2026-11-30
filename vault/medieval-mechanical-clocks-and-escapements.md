@@ -9,6 +9,11 @@ tags: [era/medieval, era/early-modern, culture/medieval-europe, culture/monastic
 ---
 # Mechanical clocks and the escapement
 
+> [!summary] In brief
+> - A part called the escapement lets the clock's falling weight drive the gears in small, counted steps.
+> - No inventor, place or exact year is recorded, and the escapement is usually dated between about 1270 and 1330.
+> - Within a century clocks moved from abbeys to town towers, but who invented the escapement, and whether China influenced it, is unsettled.
+
 ## Overview
 
 The mechanical clock is a machine in which a falling weight turns a train of gears while an escapement holds the fall back and releases it in small, counted steps. It appeared in western Europe in the decades around 1300 CE. No inventor, place or exact year is recorded, and the escapement's date is usually placed somewhere between about 1270 and 1330. Within a century the clock had moved from abbeys and cathedrals to town towers, where it struck equal hours for everyone within earshot, and had grown into large astronomical displays at St Albans, Padua, Strasbourg, Prague and Lund.

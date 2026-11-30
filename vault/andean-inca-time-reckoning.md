@@ -9,6 +9,11 @@ tags: [era/ancient, era/early-modern, culture/inca, culture/andean, theme/archae
 ---
 # Andean and Inca time reckoning
 
+> [!summary] In brief
+> - The Inca calendar was never written down. Almost all we know comes from Spanish-era writers who disagree, so it is a reconstruction.
+> - Months probably followed the moon. Twelve fall about 11 days short of the solar year, and how that gap was closed is unknown.
+> - Cusco's Inti Raymi sun festival today is a staged revival first performed in 1944, held on 24 June, not on the solstice.
+
 ## Overview
 
 The Inca state (Tawantinsuyu, c. 1438–1533 CE by the usual chronology) ran a calendar without writing. It combined lunar months, sun-watching on the Cusco horizon, star risings and a round of state festivals. Almost everything known about it comes from authors writing after the Spanish conquest of 1532–1533 CE, among them Juan de Betanzos, Polo de Ondegardo, Cristóbal de Molina, Garcilaso de la Vega (1609 CE), Felipe Guaman Poma de Ayala (c. 1615 CE) and Bernabé Cobo (1653 CE). Betanzos wrote in 1551, Polo's description of Cusco dates from 1559 and Molina's account from 1574. They disagree on basic points, so the Inca calendar is a reconstruction, not a recovered system like the [[maya-calendar]].

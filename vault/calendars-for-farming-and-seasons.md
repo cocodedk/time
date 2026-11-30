@@ -9,6 +9,11 @@ tags: [era/ancient, era/medieval, era/contemporary, culture/egyptian, culture/ch
 ---
 # Calendars for farming and seasons
 
+> [!summary] In brief
+> - Crops follow the sun's year, which many calendars track badly, so farmers also read stars, floods, birds and flowers.
+> - Egypt's 365-day calendar had no leap day and slid against the seasons, so farmers trusted the river, not the month name.
+> - Records of spring's arrival now measure climate change, and one 2003 study found spring events about 2.3 days earlier per decade.
+
 ## Overview
 
 Ploughing, sowing and reaping follow the solar year of about 365.2422 days. Many calendars track it badly: lunar months drift, and a 365-day year slips by one day every 4 years. Farming societies therefore kept a second layer of timekeeping: star risings, sun positions, floods, bird arrivals, flowering plants and, later, printed almanacs.
