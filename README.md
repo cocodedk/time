@@ -8,7 +8,8 @@ Website: https://time.cocode.dk
 
 ## What is where
 
-- `vault/`: the English notes (an Obsidian vault; `MEMORY.md` is the hub).
+- `vault/`: the English notes (an Obsidian vault; `MEMORY.md` is the hub). Each topic note opens with a
+  `> [!summary]` callout of three plain bullets, which the website shows as "In brief".
 - `vault-fa/`: the Persian notes, same file names. Fable (Claude) translated them from English and a separate Sonnet
   agent checked each one against the English.
 - `sitegen/`: the Python generator that turns both vaults into the website. `images.json` lists the pictures.

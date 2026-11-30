@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="#000"><title>Astrolabe</title>
+  <circle cx="100" cy="100" r="97" stroke-width="1.4"/>
+  <circle cx="100" cy="100" r="92" stroke-width="5" stroke-dasharray="0.5 2.71"/>
+  <circle cx="100" cy="100" r="91" stroke-width="7" stroke-dasharray="1.2 22.62"/>
+  <circle cx="100" cy="100" r="87" stroke-width="0.9"/>
+  <circle cx="100" cy="100" r="62" stroke-width="0.7"/>
+  <circle cx="100" cy="100" r="38" stroke-width="0.7"/>
+  <path d="M100 13v174M13 100h174" stroke-width="0.6"/>
+  <circle cx="100" cy="80" r="57" stroke-width="1.1"/>
+  <circle cx="100" cy="80" r="50" stroke-width="5" stroke-dasharray="0.6 25.58"/>
+  <path d="M100 100 57 143M100 100l19-46" stroke-width="0.8"/>
+  <path d="M38 162 162 38" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="100" cy="100" r="4.5" stroke-width="1.6"/>
+  <g fill="#000" stroke="none"><circle cx="68" cy="58" r="2"/><circle cx="141" cy="74" r="1.6"/><circle cx="128" cy="128" r="1.8"/><circle cx="72" cy="112" r="1.4"/><circle cx="110" cy="42" r="1.4"/></g>
+</svg>

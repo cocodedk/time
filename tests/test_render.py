@@ -46,7 +46,14 @@ def test_sections_know_debates_and_sources():
     html = '<p>intro</p><h2 id="a">Overview</h2><p>x</p><h2 id="b">Controversies and debates</h2><p>y</p><h2 id="c">Sources</h2>'
     intro, sections = split_sections(html, "en")
     assert intro == "<p>intro</p>"
-    assert [(s.id, s.kind) for s in sections] == [("a", ""), ("b", "debates"), ("c", "sources")]
+    assert [(s.id, s.kind) for s in sections] == [("a", "overview"), ("b", "debates"), ("c", "sources")]
+    _, other = split_sections('<h2 id="x">Prehistory</h2><p>x</p>', "en")
+    assert other[0].kind == ""
+
+
+def test_every_standard_persian_heading_has_the_same_kinds_as_english():
+    from sitegen.constants import SECTION_KINDS
+    assert sorted(SECTION_KINDS["en"].values()) == sorted(SECTION_KINDS["fa"].values())
 
 
 def test_render_end_to_end_in_persian():

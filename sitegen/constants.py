@@ -35,8 +35,16 @@ GROUP_ORDER = (
     "Spirituality, myth & sacred time",
 )
 
-SECTION_DEBATES = {"en": "Controversies and debates", "fa": "اختلاف‌ها و بحث‌ها"}
-SECTION_SOURCES = {"en": "Sources", "fa": "منابع"}
+# Each standard section heading names a kind. The kind becomes the section's class, which picks its icon.
+SECTION_KINDS = {
+    "en": {"Overview": "overview", "Origins and history": "history", "How it works": "workings",
+           "What it was used for": "uses", "Today and legacy": "legacy", "Controversies and debates": "debates",
+           "Related": "related", "Sources": "sources"},
+    "fa": {"نگاه کلی": "overview", "خاستگاه و تاریخچه": "history", "چگونه کار می‌کند": "workings",
+           "کاربردها": "uses", "امروز و میراث": "legacy", "اختلاف‌ها و بحث‌ها": "debates",
+           "مرتبط": "related", "منابع": "sources"},
+}
+BRIEF_CALLOUT = "summary"  # the Obsidian callout under a note's title that holds its "In brief" bullets
 UNVERIFIED = {"en": "(unverified)", "fa": "(تأییدنشده)"}
 LIST_SEP = {"en": ", ", "fa": "، "}
 

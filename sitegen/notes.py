@@ -4,11 +4,12 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .constants import HUB, SOURCES
+from .constants import BRIEF_CALLOUT, HUB, SOURCES
 
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.DOTALL)
 TITLE = re.compile(r"^# (.+)$", re.MULTILINE)
 PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
+BRIEF = re.compile(rf"> \[!{BRIEF_CALLOUT}\][^\n]*\n((?:> - [^\n]*(?:\n|$))+)")
 
 
 @dataclass(frozen=True)
@@ -20,6 +21,7 @@ class Note:
     group: str
     tags: tuple[str, ...]
     body: str
+    brief: tuple[str, ...] = ()
 
 
 def _field(frontmatter: str, key: str) -> str:
@@ -34,12 +36,17 @@ def parse(text: str, slug: str, lang: str) -> Note:
     if not title:
         raise ValueError(f"{lang}/{slug}: no title")
     tags = tuple(t.strip() for t in _field(frontmatter, "tags").strip("[]").split(",") if t.strip())
-    body = rest[: title.start()] + rest[title.end():]
+    body = (rest[: title.start()] + rest[title.end():]).strip()
+    brief: tuple[str, ...] = ()
+    if found := BRIEF.match(body):
+        brief = tuple(line[len("> - "):].strip() for line in found.group(1).splitlines())
+        body = body[found.end():].strip()
     description = _field(frontmatter, "description")
     if lang == "fa":
         description = description.translate(PERSIAN_DIGITS)
+        brief = tuple(b.translate(PERSIAN_DIGITS) for b in brief)
     return Note(slug, lang, title.group(1).strip(), description,
-                _field(frontmatter, "group"), tags, body.strip() + "\n")
+                _field(frontmatter, "group"), tags, body + "\n", brief)
 
 
 def load(lang: str, folder: Path | None = None) -> dict[str, Note]:
