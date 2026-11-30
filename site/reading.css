@@ -2,7 +2,7 @@
    Every ornament is a CSS mask filled with --brass, so it follows light and dark mode, and none sits behind text. */
 
 .brief { background: var(--sheet); border: 1px solid var(--rule); border-block-start: 3px solid var(--brass);
-  border-radius: 6px; padding: 14px 20px 6px; margin: 0 0 2rem; font: 1.05rem/1.55 var(--ui); }
+  border-radius: 6px; padding: 14px 20px 6px; margin: 0 0 2rem; font: 1.05rem/1.55 var(--ui); max-width: var(--measure); }
 [dir="rtl"] .brief { line-height: 1.9; }
 .brief-title { display: flex; align-items: center; gap: 0.5em; font-weight: 600; margin: 0 0 8px; }
 .brief-title::before { content: ""; flex: none; width: 1.1em; height: 1.1em; background: var(--brass);
@@ -38,4 +38,8 @@
   .note-head::after { content: ""; position: absolute; z-index: -1; inset-inline-end: 0; top: -2.5rem; width: 15rem;
     aspect-ratio: 1; background: var(--brass); opacity: 0.18; mask: url(/ornament.svg) center / contain no-repeat;
     pointer-events: none; }
+  /* The box comes before the contents in the markup, so phones show it first; here it heads the reading column. */
+  .brief { grid-column: 1; grid-row: 2; }
+  .brief ~ .note-body { grid-row: 3; }
+  .brief ~ .toc { grid-row: 2 / span 2; }
 }

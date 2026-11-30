@@ -126,9 +126,9 @@ def note_main(note: Note, lang: str, intro: str, sections: list[Section], group:
 <p class="lead">{e(note.description)}</p>
 {_facets(note, lang)}
 </header>
-<nav class="toc" aria-labelledby="toc-title"><p class="toc-title" id="toc-title">{ui['toc']}</p><ol>{toc}</ol></nav>
+{_brief(note, lang)}<nav class="toc" aria-labelledby="toc-title"><p class="toc-title" id="toc-title">{ui['toc']}</p><ol>{toc}</ol></nav>
 <div class="note-body">
-{_brief(note, lang)}{figure_html}{intro}{"".join(_section(s) for s in sections)}
+{figure_html}{intro}{"".join(_section(s) for s in sections)}
 <p class="edit"><a href="{REPO_URL}/blob/main/{'vault-fa' if lang == 'fa' else 'vault'}/{note.slug}.md">{ui['source']}</a></p>
 </div>
 <nav class="pager">{"".join(links)}</nav>
