@@ -28,7 +28,8 @@ Before cheap mechanical clocks, many societies measured intervals by letting som
 All these devices rely on a roughly constant rate of consumption or flow.
 
 - **Incense** of uniform mix and cross-section smoulders at a steady speed. Scented sticks could mark hours by a change of fragrance. Traditional Japanese timekeeping divided day and night into six periods each, so hour lengths shifted with the seasons, and these unequal seasonal hours were replaced by Western equal hours in 1873 CE *(unverified)* (see [[hours-minutes-and-dividing-the-day]] and [[japanese-korean-vietnamese-calendars]]).
-- **Candles** burn at a rate set by wax, wick and diameter; draughts and uneven wicks made them irregular.- **Oil lamps** are the least regular: the rate depends on wick length, oil quality and reservoir shape.
+- **Candles** burn at a rate set by wax, wick and diameter; draughts and uneven wicks made them irregular.
+- **Oil lamps** are the least regular: the rate depends on wick length, oil quality and reservoir shape.
 - **Sandglasses** work because a granular material does not behave like a liquid. A 1996 physics study (Mills, Day and Parkes) found that the flow rate of grains is independent of the height of material in the upper bulb, except for the last few centimetres, so the stream stays steady; smooth, regular, similar-sized grains gave the best results. Historical fillings included powdered marble, tin or lead oxides and pulverised burnt eggshell, not only sand. Early glasses were two bulbs joined at the neck; a Science Museum Group half-hour glass of about 1600 is two bulbs set in an oak frame. Blowing the two bulbs as one piece is dated to about 1760 CE, which kept moisture out and steadied the flow.
 
 ## What it was used for
