@@ -31,6 +31,7 @@
 .note-head .facets { border-block-start: var(--hairline); padding-block-start: 0.9rem; margin-block-start: 1.2rem; }
 .note-head .facets dt a { color: var(--gold); font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 1.08em; }
 .note-head .facets dd { color: var(--soft-ivory); }
+[dir="rtl"] .note-page .crumbs { letter-spacing: 0; }
 [dir="rtl"] .note-head .facets dt a, [dir="rtl"] .brief-title, [dir="rtl"] .toc-title, [dir="rtl"] .pager span {
   font-variant-caps: normal; letter-spacing: 0; font-size: 1em; font-weight: 600; }
 .note-head a:focus-visible, .note-page .crumbs a:focus-visible { outline-color: var(--gold); }
@@ -104,7 +105,7 @@ thead th { border-block-end: var(--hairline); }
 @media (min-width: 1024px) {
   .note-page { --panel-pad: 52px; --astro: 25rem; --astro-shift: 6rem; --astro-fade: 0.55; }
   .note-head { padding-block-end: 2.2rem; }
-  .note-head > * { max-width: var(--measure); }
+  .note-head > * { max-width: min(var(--measure), 100% - var(--astro) + var(--astro-shift) + var(--panel-pad) - 1rem); }
   .note-head::after { top: -2rem; bottom: auto; }
   .note { grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr) 17rem; column-gap: 0; }
   .note .toc { grid-column: 3; }

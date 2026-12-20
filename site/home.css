@@ -56,7 +56,6 @@
 .ways li::before { content: ""; width: var(--emblem-size); height: var(--emblem-size); margin-block-end: 12px;
   background: var(--brass); mask: var(--emblem) center / contain no-repeat; }
 .ways li > a { color: var(--accent); }
-.ways li > a:hover { color: var(--brass); }
 [data-way="timeline"] { --emblem: url(/emblems/timeline.svg); }
 [data-way="calendar-comparison"] { --emblem: url(/emblems/compare.svg); }
 [data-way="index-by-era"] { --emblem: url(/emblems/eras.svg); }
@@ -64,9 +63,10 @@
 
 /* Search and the lists stay calm, in the instrument's colours. */
 .find input { border-color: var(--rule); border-radius: 3px; }
-.find input:focus { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 1px; }
+.find input:focus { border-color: var(--gold); outline: 2px solid var(--accent); outline-offset: 1px; }
 .group h2 { border: 0; padding: 0; }
 .notes li > a:hover { color: var(--accent); }
+.ways li > a:hover { color: var(--brass); }
 .method { border-block-start: var(--double-rule); }
 
 @media (min-width: 640px) {
