@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><title>Eras</title>
+  <path d="M5 30a19 19 0 0 1 38 0z"/>
+  <path d="M10 30a14 14 0 0 1 28 0" stroke-width="0.8"/>
+  <path d="M24 30L7.5 20.5M24 30L14.5 13.5M24 30V11M24 30L33.5 13.5M24 30L40.5 20.5" stroke-width="0.8"/>
+  <path d="M24 30V16l8 14z" fill="#000" stroke-width="1"/>
+  <path d="M4 34h40M6 38h36M8 42h32"/>
+  <path d="M12 34v4M22 34v4M34 34v4M16 38v4M29 38v4" stroke-width="0.8"/>
+  <circle cx="24" cy="5" r="1.6" fill="#000" stroke="none"/>
+</svg>

@@ -1,0 +1,25 @@
+/* Royal Astrolabe (issue #3): an engraved brass instrument on ivory paper and midnight sky.
+   These tokens override styles.css; home.css and note.css draw the ornament with them. */
+
+:root {
+  --paper: #f7f1e3;
+  --sheet: #fbf7ec;
+  --ink: #202732;
+  --muted: #4d4a40;
+  --rule: #cdbb94;
+  --accent: #1c4a6e;
+  --brass: #85601f;
+  --gold: #c59b50;
+  --midnight: #102b42;
+  --teal: #286866;
+  --on-midnight: #f7f1e3;
+  --tint: rgb(40 104 102 / 7%);
+  --double-rule: 3px double var(--gold);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0e1622; --sheet: #142033; --ink: #ece4d2; --muted: #b8ae98; --rule: #3a4658;
+    --accent: #9cc3ea; --brass: #d9b06a; --gold: #d9b06a; --midnight: #0a1a2a; --teal: #6fb3ae;
+    --on-midnight: #f2ead8; --tint: rgb(111 179 174 / 9%);
+  }
+}

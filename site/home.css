@@ -1,0 +1,89 @@
+/* Royal Astrolabe, the home page (issue #3): a midnight panel with a gold astrolabe as the entrance,
+   an ivory register for today's dates, engraved emblems on the ways in, and starred group rules.
+   Every ornament is a CSS mask filled with a theme token, so it follows light and dark mode; none sits
+   behind running text. Logical properties mirror the Persian page. */
+
+.home {
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='4' y='4' width='12' height='12'/%3E%3Crect x='4' y='4' width='12' height='12' transform='rotate(45 10 10)'/%3E%3C/svg%3E");
+  --frame-gap: 10px;
+  --hairline: 1px solid var(--gold);
+  --soft-ivory: color-mix(in srgb, var(--on-midnight) 84%, transparent);
+  --dial: 12rem;
+  --emblem-size: 3.25rem;
+  --star-size: 1em;
+  --register: 28rem;
+}
+
+/* The entrance: a midnight panel framed by an engraved double gold rule. */
+.home-head { position: relative; isolation: isolate; overflow: hidden; display: grid; gap: 24px;
+  justify-items: center; margin: 16px 0 3rem; padding: 36px 16px 16px; background: var(--midnight);
+  color: var(--on-midnight); border: var(--double-rule); border-radius: 4px;
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--gold); }
+.home-head::before { content: ""; position: absolute; inset: var(--frame-gap); border: var(--hairline);
+  border-radius: 2px; opacity: 0.45; pointer-events: none; }
+.home-head .intro { order: 0; justify-self: stretch; }
+.home-head h1 { color: var(--on-midnight); margin-block-end: 1rem; }
+.home-head .lead { color: var(--soft-ivory); margin: 0; }
+.home-head .lead::before { content: ""; display: block; width: 5rem; height: 7px; margin-block-end: 1rem;
+  background: linear-gradient(var(--gold), var(--gold)) center / 100% 1px no-repeat; }
+
+/* The astrolabe: on phones it sits small between the title and the register. */
+.home-head::after { content: ""; order: 1; width: var(--dial); aspect-ratio: 1; background: var(--gold);
+  mask: url(/ornament.svg) center / contain no-repeat; pointer-events: none; }
+
+/* Today's register: an ivory sheet ruled in gold, mounted on the panel. */
+.today { order: 2; justify-self: stretch; position: relative; color: var(--ink); background: var(--sheet);
+  border: var(--double-rule); border-radius: 2px; padding: 16px 14px 8px;
+  box-shadow: 0 0 0 4px var(--sheet), 0 10px 30px rgb(0 0 0 / 28%); }
+.today h2 { display: flex; align-items: center; justify-content: center; gap: 0.6em; margin: 0 0 10px;
+  font: 600 0.95rem/1.3 var(--ui); font-variant-caps: all-small-caps; letter-spacing: 0.12em; color: var(--brass); }
+[dir="rtl"] .today h2 { font-size: 1.05rem; font-variant-caps: normal; letter-spacing: 0; }
+.today h2::before, .today h2::after { content: ""; flex: none; width: var(--star-size); height: var(--star-size);
+  background: var(--gold); mask: var(--star) center / contain no-repeat; }
+.today tr + tr th, .today tr + tr td { border-block-start: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.today td::before { border-block-end-color: var(--gold); opacity: 0.6; }
+
+/* Where to start: four engraved plates, each with its own emblem above the title. */
+.ways > h2, .group h2, .method h2 { display: flex; align-items: center; gap: 0.6em; }
+.ways > h2::before, .group h2::before { content: ""; flex: none; width: var(--star-size); height: var(--star-size);
+  background: var(--gold); mask: var(--star) center / contain no-repeat; }
+.ways > h2::after, .group h2::after { content: ""; flex: 1 1 2rem; height: 7px; min-width: 2rem;
+  border-block: var(--hairline); opacity: 0.8; }
+.ways ul { gap: 16px; }
+.ways li, .ways li:first-child { display: grid; justify-items: center; align-content: start; text-align: center;
+  padding: 22px 18px 18px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 4px;
+  box-shadow: inset 0 0 0 4px var(--sheet), inset 0 0 0 5px color-mix(in srgb, var(--gold) 45%, transparent); }
+.ways li::before { content: ""; width: var(--emblem-size); height: var(--emblem-size); margin-block-end: 12px;
+  background: var(--brass); mask: var(--emblem) center / contain no-repeat; }
+.ways li > a { color: var(--accent); }
+[data-way="timeline"] { --emblem: url(/emblems/timeline.svg); }
+[data-way="calendar-comparison"] { --emblem: url(/emblems/compare.svg); }
+[data-way="index-by-era"] { --emblem: url(/emblems/eras.svg); }
+[data-way="index-by-culture"] { --emblem: url(/emblems/cultures.svg); }
+
+/* Search and the lists stay calm, in the instrument's colours. */
+.find input { border-color: var(--rule); border-radius: 3px; }
+.find input:focus { border-color: var(--gold); outline: 2px solid var(--accent); outline-offset: 1px; }
+.group h2 { border: 0; padding: 0; }
+.notes li > a:hover { color: var(--accent); }
+.ways li > a:hover { color: var(--brass); }
+.method { border-block-start: var(--double-rule); }
+
+@media (min-width: 640px) {
+  .home { --dial: 15rem; }
+  .home-head { padding: 48px 44px 40px; }
+  .today { padding: 18px 20px 12px; }
+  .ways li, .ways li:first-child { border-block-start: 1px solid var(--rule); }
+}
+
+/* Wide: title and lead on the start side, the astrolabe large and cropped by the end edge,
+   the register mounted on the astrolabe. Persian mirrors through the logical sides. */
+@media (min-width: 1024px) {
+  .home { --dial: 38rem; }
+  .home-head { grid-template-columns: minmax(0, 1fr) minmax(0, var(--register)); grid-template-areas: "intro dial";
+    align-items: center; gap: 48px; margin-top: 28px; padding: 56px 64px; min-height: 32rem; }
+  .home-head .intro { grid-area: intro; }
+  .home-head::after { grid-area: dial; justify-self: end; margin-inline-end: -16rem; }
+  .today { grid-area: dial; justify-self: stretch; align-self: center; }
+  .ways li, .ways li:first-child { border-block-start: 1px solid var(--rule); }
+}
