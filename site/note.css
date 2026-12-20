@@ -1,0 +1,111 @@
+/* Royal Astrolabe, the note page (issue #3): a midnight title panel with a gold astrolabe rising at its end,
+   an "In brief" box with engraved corners, contents drawn as an instrument's graduated scale, museum-mounted
+   figures. Colours come only from theme.css; ornaments are CSS masks, and none sits behind running text. */
+
+.note-page {
+  --panel-pad: var(--gutter);
+  --astro: 12rem;
+  --astro-shift: 3rem;
+  --astro-fade: 0.42;
+  --astro-band: 4.5rem;
+  --corner: 26px;
+  --corner-inset: 4px;
+  --tick: 0.8rem;
+  --fine-tick: 0.3rem;
+  --fine-step: 0.45rem;
+  --mat: 7px;
+  --hairline: 1px solid var(--gold);
+  --soft-ivory: color-mix(in srgb, var(--on-midnight) 82%, transparent);
+}
+
+/* The title panel: the breadcrumb strip and the note's header read as one midnight plate. */
+.note-page .crumbs, .note-head { background: var(--midnight); color: var(--on-midnight);
+  margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--panel-pad); }
+.note-page .crumbs { margin-block: 0; padding-block: 1.1rem 0.4rem; border-block-start: var(--double-rule);
+  color: var(--soft-ivory); letter-spacing: 0.02em; }
+.note-page .crumbs a { color: var(--gold); }
+.note-head { position: relative; isolation: isolate; overflow: hidden; border-block-end: var(--double-rule);
+  padding-block: 0.6rem var(--astro-band); margin-block-end: 2rem; }
+.note-head h1 { color: var(--on-midnight); font-weight: 500; letter-spacing: 0.005em; }
+.note-head .lead { color: var(--soft-ivory); }
+.note-head .facets { border-block-start: var(--hairline); padding-block-start: 0.9rem; margin-block-start: 1.2rem; }
+.note-head .facets dt a { color: var(--gold); font-variant-caps: all-small-caps; letter-spacing: 0.08em; font-size: 1.08em; }
+.note-head .facets dd { color: var(--soft-ivory); }
+[dir="rtl"] .note-head .facets dt a, [dir="rtl"] .brief-title, [dir="rtl"] .toc-title, [dir="rtl"] .pager span {
+  font-variant-caps: normal; letter-spacing: 0; font-size: 1em; font-weight: 600; }
+.note-head a:focus-visible, .note-page .crumbs a:focus-visible { outline-color: var(--gold); }
+
+/* The gold astrolabe rises from the panel's bottom end corner (it mirrors in Persian), below the text. */
+.note-head::after { content: ""; position: absolute; z-index: -1; inset-inline-end: calc(-1 * var(--astro-shift));
+  top: auto; bottom: calc(var(--astro-band) - var(--astro)); width: var(--astro); aspect-ratio: 1;
+  background: var(--gold); opacity: var(--astro-fade); mask: url(/ornament.svg) center / contain no-repeat;
+  pointer-events: none; }
+
+/* "In brief": a fine gold frame with an engraved corner piece in each corner. Corners are drawn
+   with physical sides because the piece is symmetric; the box itself mirrors through its logical rules. */
+.brief { position: relative; border: var(--hairline); border-radius: 0; padding: 22px 30px 10px; }
+.brief-title { color: var(--brass); font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 1.12em; }
+.brief::before, .brief::after, .brief ul::before, .brief ul::after { content: ""; position: absolute;
+  width: var(--corner); height: var(--corner); background: var(--gold);
+  mask: url(/corner.svg) center / contain no-repeat; pointer-events: none; }
+.brief::before { top: var(--corner-inset); left: var(--corner-inset); }
+.brief::after { top: var(--corner-inset); right: var(--corner-inset); transform: scaleX(-1); }
+.brief ul::before { bottom: var(--corner-inset); left: var(--corner-inset); transform: scaleY(-1); }
+.brief ul::after { bottom: var(--corner-inset); right: var(--corner-inset); transform: scale(-1); }
+.brief li::before { background: var(--gold); }
+
+/* Contents: a vertical gold scale with fine graduations, a major tick and an old-style number at each entry. */
+.toc { background: none; border: 0; border-radius: 0; padding: 0; counter-reset: toc; }
+.toc-title { color: var(--brass); font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 1.12em;
+  margin-block-end: 0.6rem; }
+.toc ol { position: relative; list-style: none; padding-block: 0.3rem; padding-inline-start: 0;
+  border-inline-start: var(--hairline); }
+.toc ol::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: var(--fine-tick);
+  background: repeating-linear-gradient(to bottom, var(--gold) 0 1px, transparent 1px var(--fine-step));
+  opacity: 0.7; }
+.toc li { position: relative; counter-increment: toc; margin: 0; padding-block: 0.32rem;
+  padding-inline-start: calc(var(--tick) + 0.7rem); }
+.toc li::before { content: ""; position: absolute; inset-inline-start: 0; top: 1em; width: var(--tick);
+  height: 1px; background: var(--gold); }
+.toc a::before { content: counter(toc); display: inline-block; min-width: 1.4em; color: var(--brass);
+  font: 1.05em var(--serif); font-variant-numeric: oldstyle-nums; }
+[dir="rtl"] .toc a::before { content: counter(toc, persian); font-family: var(--ui); }
+
+/* Figures: a museum mount with square corners, an ivory mat and a gold hairline; the caption in italic. */
+.note-figure img { border-radius: 0; padding: var(--mat); background: var(--sheet); border: var(--hairline);
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 4px var(--rule); }
+.note-figure figcaption { font-style: italic; margin-top: 12px; }
+[dir="rtl"] .note-figure figcaption { font-style: normal; }
+.note-figure .credit { font-style: normal; }
+
+/* Section headings keep their icon and gain a short engraved double rule beneath. */
+.note-body h2 { padding-block-end: 0.55rem;
+  background: linear-gradient(to bottom, var(--gold) 0 1px, transparent 1px 3px, var(--gold) 3px 4px)
+    left bottom / 3rem 4px no-repeat; }
+[dir="rtl"] .note-body h2 { background-position: right bottom; }
+
+/* Debates, tables and pager in the instrument's palette. */
+.debates { background: var(--tint); border-inline-start: 3px double var(--teal); border-radius: 0; }
+[dir="rtl"] .debates { border-radius: 0; }
+.note-body section.debates > h2::before { background: var(--teal); }
+.table-wrap { border-radius: 0; border-color: var(--gold); }
+thead th { border-block-end: var(--hairline); }
+.pager { border-block-start: var(--double-rule); padding-block-start: 1.4rem; }
+.pager span { color: var(--brass); font-variant-caps: all-small-caps; letter-spacing: 0.1em; font-size: 1rem; }
+.pager a { font-size: 1.1rem; }
+
+@media (min-width: 640px) {
+  .note-page { --panel-pad: 40px; --astro: 15rem; --astro-band: 4.5rem; }
+  .note-page .crumbs, .note-head { margin-inline: 0; }
+  .note-page .crumbs { padding-block-start: 1.5rem; }
+}
+
+/* Wide screens: the astrolabe moves to the empty end of the panel, large and bright, beside the text. */
+@media (min-width: 1024px) {
+  .note-page { --panel-pad: 52px; --astro: 25rem; --astro-shift: 6rem; --astro-fade: 0.55; }
+  .note-head { padding-block-end: 2.2rem; }
+  .note-head > * { max-width: var(--measure); }
+  .note-head::after { top: -2rem; bottom: auto; }
+  .note { grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr) 17rem; column-gap: 0; }
+  .note .toc { grid-column: 3; }
+}

@@ -56,6 +56,9 @@ def head(lang: str, title: str, description: str, path: dict[str, str], og_type:
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/styles.css">
 <link rel="stylesheet" href="/reading.css">
+<link rel="stylesheet" href="/theme.css">
+<link rel="stylesheet" href="/home.css">
+<link rel="stylesheet" href="/note.css">
 <link rel="stylesheet" href="{BRAND_CSS}">
 <script type="module" src="{BRAND_JS}"></script>
 <script type="module" src="/webmcp.js"></script>

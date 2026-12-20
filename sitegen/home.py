@@ -35,14 +35,16 @@ def _today(lang: str) -> str:
 </section>"""
 
 
-def _item(note: Note, lang: str) -> str:
-    return (f'<li><a href="{note_url(lang, note.slug)}">{e(note.title)}</a>'
+def _item(note: Note, lang: str, way: bool = False) -> str:
+    """One note in a list; a way in also names its slug, so the stylesheet can give it an emblem."""
+    tag = f'<li data-way="{note.slug}">' if way else "<li>"
+    return (f'{tag}<a href="{note_url(lang, note.slug)}">{e(note.title)}</a>'
             f'<p>{e(note.description)}</p></li>')
 
 
 def home_main(notes: dict[str, Note], lang: str, method_html: str) -> str:
     ui = i18n.UI[lang]
-    ways = "".join(_item(notes[s], lang) for s in OVERVIEW_ORDER if s in notes)
+    ways = "".join(_item(notes[s], lang, way=True) for s in OVERVIEW_ORDER if s in notes)
     groups = []
     for group in GROUP_ORDER:
         members = [n for n in notes.values() if n.group == group]

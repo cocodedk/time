@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><title>Compare calendars</title>
+  <circle cx="17" cy="17" r="12"/>
+  <circle cx="17" cy="17" r="9.5" stroke-width="2.4" stroke-dasharray="0.6 4.37" stroke-linecap="butt"/>
+  <circle cx="17" cy="17" r="3"/>
+  <path d="M17 10.5v1.5M17 22v1.5M10.5 17H12M22 17h1.5M12.4 12.4l1 1M20.6 20.6l1 1M12.4 21.6l1-1M20.6 13.4l1-1" stroke-width="1"/>
+  <circle cx="33" cy="31" r="12"/>
+  <circle cx="33" cy="31" r="9.5" stroke-width="2.4" stroke-dasharray="0.6 2.91" stroke-linecap="butt"/>
+  <path d="M35 25a6 6 0 1 0 0 12a7.5 7.5 0 0 1 0-12z" fill="#000" stroke-width="1"/>
+  <path d="M41 4.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1zM7 36.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="#000" stroke-width="0.6"/>
+</svg>
