@@ -1,6 +1,6 @@
 ---
 name: cyclical-and-linear-time-in-religions
-description: How religions picture time as a wheel or a line: yugas, kalpas, Jain and Stoic cycles, Mesoamerican suns, Abrahamic and Zoroastrian end times, 1000 and 2012.
+description: How religions picture time as a wheel or a line: yugas, kalpas, Jain and Stoic cycles, Mesoamerican suns, Abrahamic and Zoroastrian end times, 1000 and 2012, and stories of time travel.
 metadata:
   type: reference
   group: Spirituality, myth & sacred time
@@ -50,6 +50,24 @@ These schemes explained decline (we live in a late, bad age), legitimated rulers
 
 Liturgical life stays cyclical even in "linear" faiths: week, festival year and daily prayer return; see [[sacred-time-ritual-and-prayer-hours]]. Nietzsche introduced eternal recurrence as a thought experiment in section 341 of *The Gay Science* (1882 CE), a test of whether one could affirm one's life if it returned unchanged. The size of the Hindu kalpa, 4.32 billion years, is often compared with the age of the Earth (about 4.5 billion years); the resemblance is a coincidence of scale, not evidence of ancient measurement; see [[deep-time-geology-and-cosmology]].
 
+## Time travel in myth and scripture
+
+No religious text describes a machine for travelling in time, but many tell of people who step out of ordinary time and come back to a later age. Almost all of them travel one way, into the future, either by visiting a realm where time runs slower or by a sleep that God or the gods prolong. None goes back into the past.
+
+**Kakudmi and Revati (Hindu).** In the *Bhagavata Purana* (book 9, chapter 3) King Kakudmi takes his daughter Revati to the god Brahma to ask whom she should marry. They wait while Brahma listens to music, then learn that every suitor they had in mind has long since died. In the usual retelling, 27 cycles of four ages (*mahayugas*) passed on earth during that short wait *(unverified: count not checked in the Sanskrit)*. Brahma sends Revati to marry Balarama, Krishna's brother, in a much later age. The story follows from Brahma's day of 4,320,000,000 years described above.
+
+**Urashima (Japan).** A fisherman is taken to an immortal land under or beyond the sea. The oldest full version, in the surviving fragment of the *Tango fudoki* (early 8th century CE), has him stay three years and come home to find 300 years gone; when he opens a box he was told to keep shut, he ages at once. The *Nihon Shoki* (720 CE) gives only the start of the story and dates his departure to the 22nd year of Emperor Yūryaku, conventionally 478 CE; the poem in the *Man'yōshū* tells it too. Later works set his return in 825 CE.
+
+**Honi the Circle-Drawer (Jewish).** The Babylonian Talmud (Taanit 23a) tells how Honi, a 1st-century BCE sage, sees a man planting a carob tree that will fruit only in 70 years. Honi falls asleep, rock hides him, and he sleeps 70 years. He wakes to find the planter's grandson picking the carobs and his own donkey's descendants grown, and no one in the house of study believes who he is. Some readers link the 70 years to the Babylonian exile.
+
+**Abimelech (Jewish-Christian).** In *4 Baruch* (also called the *Paralipomena of Jeremiah*, 2nd century CE), Jeremiah's helper Abimelech sleeps 66 years in the shade and wakes beside a basket of figs that are still fresh. One version gives 70 years, the length of the exile. Scholars have used the odd 66 to date the book to about 136 CE, 66 years after the fall of the Temple, though some call that too precise.
+
+**The Seven Sleepers / People of the Cave (Christian and Islamic).** Young Christians of Ephesus hide from the persecution of the emperor Decius (reigned 249 to 251 CE), sleep in a cave and wake under Theodosius II (408 to 450 CE). The earliest known telling is a verse homily by Jacob of Serugh (died 521 CE). The Quran tells the story in Surah 18 (al-Kahf): verse 25 says they stayed "three hundred years, and added nine", which many commentators explain as 300 solar years being about 309 lunar ones. The Quran leaves their number open.
+
+**The man and the ruined town (Islamic).** Quran 2:259 tells of a man who doubts that God can revive a ruined town. God makes him die for 100 years and raises him; he thinks he slept a day or part of one, yet his food and drink have not spoiled. The verse does not name him; commentators identify him with Uzayr (Ezra).
+
+These stories make a point about God or the gods, not about physics: divine time is not human time, and a human life is short against it. Comparisons with the time dilation of Einstein's relativity are modern readings, not part of the texts. See [[gods-and-personifications-of-time]] for the figures who rule over time.
+
 ## Controversies and debates
 
 **Is the cyclical/linear contrast real?** Mircea Eliade (*The Myth of the Eternal Return*, 1949) and Oscar Cullmann (*Christ and Time*, 1946) made the contrast famous: archaic and Greek time is a circle, biblical time a line *(unverified)*. Arnaldo Momigliano (1966) and James Barr (*Biblical Words for Time*, 1962) argued that it rests on selective reading, that Greek historians such as Thucydides wrote linear history and that Ecclesiastes speaks of recurrence *(unverified)*. Romila Thapar has argued that Indian traditions also kept linear time in genealogies, chronicles and eras *(unverified)*. Even inside Stoicism, scholars (Long 1985, Hudson 1990) dispute whether repeated cycles make time circular or linear, because the same moment might be a future moment or the very same one. Most specialists now side with the critics *(unverified)*.
@@ -80,6 +98,13 @@ Liturgical life stays cyclical even in "linear" faiths: week, festival year and 
 
 ## Sources
 
+- [Bhagavata Purana 9.3 (Vedabase)](https://vedabase.io/en/library/sb/9/3/31/) — Kakudmi and Revati visit Brahma; the suitors have passed away in the course of time.
+- [Revati (Wikipedia)](https://en.wikipedia.org/wiki/Revati) — retelling with 27 chatur-yugas passing on earth during the wait.
+- [Urashima Tarō (Wikipedia)](https://en.wikipedia.org/wiki/Urashima_Tar%C5%8D) — Tango fudoki, Nihon Shoki (Yūryaku 22, 478), Man'yōshū versions; three years against 300; return dated 825 in the Mizukagami.
+- [Honi HaMe'agel (Wikipedia)](https://en.wikipedia.org/wiki/Honi_HaMe%27agel) — the carob tree and the seventy-year sleep, Taanit 23a.
+- [4 Baruch (Wikipedia)](https://en.wikipedia.org/wiki/4_Baruch) — Abimelech's 66-year sleep and the fresh figs; dating to about 136 CE.
+- [Seven Sleepers (Wikipedia)](https://en.wikipedia.org/wiki/Seven_Sleepers) — Decius, Theodosius II, Jacob of Serugh, Quran 18:25 and the 309 years.
+- [Quran 2:259 with tafsir (Quran.com)](https://quran.com/2/259/tafsirs) — the man made to die for a hundred years; commentators name him Uzayr.
 - [Stoicism (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/stoicism/) — Zeno founding the school around 300 BCE, Stoic cosmic cycle and conflagration, Panaetius, the circular-or-linear time debate.
 - [Pythagoras (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/pythagoras/) — Dicaearchus, transmitted by Porphyry, on Pythagoras and the recurrence of events.
 - [Stoicism (Internet Encyclopedia of Philosophy)](https://iep.utm.edu/stoicism/) — recurring conflagrations repeating in exact manner.
