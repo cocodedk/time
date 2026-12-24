@@ -10,6 +10,8 @@ MOON_DEEP = 12.5  # she hangs this far behind the board, just clear of the table
 BEFORE_MOON = MOON_DEEP * 0.6  # how deep a sliver starts: between her and the board
 LEAN = math.radians(14)  # how far the line between her light and dark sides leans
 FULL_EDGE = 0.80  # where the shadow begins before the game, in parts of her radius to the right of her middle
+GAME_SECONDS = 7  # shot 8, as SECONDS in board_game.py
+PULL = 3.2  # seconds: shot 9 begins as shot 8 ends, and the camera draws back
 SUNS = 5
 FIRST_SLIVER, SLIVER_EVERY, SLIVER_WAY = 0.9, 1.12, 2.1  # seconds: first start, time between, time under way
 SLIVER_LENGTH, SLIVER_POINTS, SLIVER_WIDTH = 0.26, 40, 9  # in parts of the way, points, pixels
@@ -32,14 +34,26 @@ def game_moon(t: float, seconds: float) -> tuple[float, float, float]:
     return mix(700, 760, way), mix(330, 275, way), 250
 
 
-def days_view(t: float, seconds: float) -> View:
+def game_view(t: float, seconds: float) -> View:
     way = t / seconds
-    return View(mix(930, 905, way), 670, mix(17, 11, way), 23, mix(86, 89, way))
+    return View(mix(1060, 1035, way), mix(660, 645, way), mix(25, 17, way), mix(25, 22, way), mix(108, 116, way))
+
+
+def drawn_back(t: float, before: tuple[float, ...], after: tuple[float, ...]) -> list[float]:
+    """From what shot 8 would show if it went on to what shot 9 shows."""
+    return [mix(old, new, ease(t / PULL)) for old, new in zip(before, after, strict=True)]
+
+
+def days_view(t: float, seconds: float) -> View:
+    way, before = t / seconds, game_view(GAME_SECONDS + t, GAME_SECONDS)
+    after = mix(930, 905, way), 670, mix(17, 11, way), 23, mix(86, 89, way)
+    return View(*drawn_back(t, (before.x, before.y, before.yaw, before.pitch, before.size), after))
 
 
 def days_moon(t: float, seconds: float) -> tuple[float, float, float]:
     """The Moon's place and radius in shot 9, in pixels."""
-    return mix(330, 312, t / seconds), 258, 190
+    x, y, radius = drawn_back(t, game_moon(GAME_SECONDS + t, GAME_SECONDS), (mix(330, 312, t / seconds), 258, 190))
+    return x, y, radius
 
 
 def ages(t: float) -> list[float]:

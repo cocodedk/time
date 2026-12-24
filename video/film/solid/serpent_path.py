@@ -3,12 +3,13 @@
 import math
 
 import numpy as np
+from mathutils import Matrix, Vector
 
-from film.solid.egg_view import NECK_TIPS, egg_width, soft, sway
+from film.solid.egg_view import egg_width, soft
 
 TURNS = 3
 UNEVEN = 0.16  # no two turns lie quite alike
-THICK, NECK_THICK, TIP_THICK = 0.47, 0.40, 0.25
+THICK, NECK_THICK, TIP_THICK = 0.47, 0.40, 0.44
 TOP, BOTTOM = 2.05, -2.15  # where the winding meets the egg, behind it
 HELIX_POINTS, STEP = 400, 0.035
 # The serpent lies this far off the shell before it tightens, and sags this much; second it begins, and seconds it takes.
@@ -19,9 +20,13 @@ TAIL = ((1.75, 1.45, -2.95), (2.95, 0.75, -3.30), (4.05, 0.05, -3.12), (4.85, -0
         (4.15, -0.50, -1.28), (3.72, -0.62, -1.70), (3.98, -0.80, -2.12), (4.28, -0.95, -1.98))
 TAIL_TAPER = 6.4
 SWELL = 0.05
-NECKS = {"bull": ((-0.9, 1.9, 1.75), (-1.9, 1.35, 2.05), (-2.85, 0.6, 1.92), (-3.55, 0.15, 2.25)),
-         "man": ((0.05, 1.9, 1.7), (0.0, 1.55, 2.6), (0.0, 0.95, 3.15)),
-         "lion": ((0.9, 1.9, 1.75), (1.9, 1.35, 2.05), (2.85, 0.6, 1.92), (3.55, 0.15, 2.22))}
+# Each neck is one sweep: it leaves this place behind the egg towards the second point, and comes to its head from straight
+# below, as if from the point this far down the middle line of the head's own neck.
+NECKS = {"bull": ((-0.9, 1.9, 1.75), (-2.6, 1.9, 1.5)),
+         "god": ((0.1, 2.4, 1.0), (0.0, 2.3, 1.8)),
+         "lion": ((0.9, 1.9, 1.75), (2.6, 1.9, 1.5))}
+FROM_BELOW = 1.3
+SWEEP = np.linspace(0, 1, 16)[:, None]
 
 Tube = tuple[np.ndarray, np.ndarray, np.ndarray]
 """Middle line, thickness, and the direction in which the serpent's back looks."""
@@ -72,15 +77,14 @@ def body(t: float) -> Tube:
     return line, thick, outward * (1 - on_tail) + np.array((0.0, -0.8, 0.6)) * on_tail
 
 
-def neck(name: str, t: float) -> Tube:
-    """One neck, from behind the egg up to its head."""
-    x, z = NECK_TIPS[name]
-    dx, dz = sway(name, t)
-    points = np.array([*NECKS[name], (x, 0.0, z - 0.1), (x, 0.0, z + 0.45)])
-    points += np.linspace(0, 1, len(points))[:, None] ** 1.5 * np.array((dx, 0, dz))
-    line = through(points)
+def neck(name: str, head: Matrix, top: float) -> Tube:
+    """One neck, from behind the egg up to `top` inside its head."""
+    below, begin, end = (np.array(head @ Vector((0, 0, z))) for z in (-FROM_BELOW, 0, top))
+    start, towards = np.array(NECKS[name])
+    back, u = 1 - SWEEP, SWEEP
+    line = through(np.vstack([back ** 3 * start + 3 * back * back * u * towards + 3 * back * u * u * below + u ** 3 * begin, end]))
     thick = np.linspace(NECK_THICK, TIP_THICK, len(line))
-    return line, thick, np.tile((0.0, -0.75, 0.65), (len(line), 1))
+    return line, thick, np.tile(head.to_3x3() @ Vector((0, -1, 0)), (len(line), 1))
 
 
 def slid(t: float) -> float:

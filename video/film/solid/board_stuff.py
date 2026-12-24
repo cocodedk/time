@@ -4,6 +4,7 @@ import bpy
 
 Colour = tuple[float, float, float]
 BRONZE = (0.0, (0.02, 0.021, 0.023)), (0.12, (0.19, 0.20, 0.215))  # how pale the scan is there, and the metal's colour
+GLOW = 0.07  # light that has come through the alabaster
 SHINE, METAL = (0.32, 0.58), 0.9  # the smoothest and the roughest places
 
 
@@ -74,6 +75,17 @@ def ivory() -> bpy.types.Material:
     stuff.ramp(stuff.noise(7), (0.3, grey(0.24)), (0.75, grey(0.5)), "Roughness")
     stuff.bump(stuff.noise(12, (0.6, 7, 0.6), 8), 0.12, 0.012)
     stuff.bump(stuff.noise(40), 0.12, 0.008)
+    return stuff.made
+
+
+def alabaster() -> bpy.types.Material:
+    """White alabaster, handled for ages: clouded, veined and pitted, rubbed bright in places, light a little way in."""
+    stuff = Stuff("Alabaster", Specular_IOR_Level=0.5, Subsurface_Weight=0.45, Subsurface_Scale=0.09,
+                  Subsurface_Radius=(1.0, 0.95, 0.9), Emission_Color=(0.95, 0.97, 1, 1), Emission_Strength=GLOW)
+    stuff.ramp(stuff.noise(4, (1, 1, 2.4), 12), (0.40, (0.50, 0.51, 0.53)), (0.54, (0.97, 0.97, 0.965)), "Base Color")
+    stuff.ramp(stuff.noise(6, detail=9), (0.35, grey(0.20)), (0.68, grey(0.62)), "Roughness")
+    stuff.bump(stuff.noise(4, detail=3), 0.25, 0.02)
+    stuff.bump(stuff.noise(38, (1, 1, 0.5), 8), 0.22, 0.008)
     return stuff.made
 
 

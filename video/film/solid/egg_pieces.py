@@ -8,6 +8,7 @@ import numpy as np
 from mathutils import Quaternion, Vector
 
 from film.solid.egg_shell import on_egg
+from film.solid.egg_view import egg_width
 
 SEED, TRIES = 8, 4000
 CELLS, GATHERED = 120, 1.6  # at most so many, and how strongly they crowd round the place where the egg breaks
@@ -23,6 +24,7 @@ THICK = 0.08
 # The crack lines are shaken at several scales: how fine, and how far, on a globe of radius 1.
 RAGGED = ((2.2, 0.085), (6.0, 0.030), (15.0, 0.011), (38.0, 0.004))
 WAVES = 6
+SLOPE_STEP = 1e-3
 
 
 class Piece:
@@ -90,6 +92,16 @@ def cut(globe: bmesh.types.BMesh, middle: Vector, others: list[Vector]) -> tuple
     return points, faces, rim
 
 
+def facing(outer: np.ndarray) -> np.ndarray:
+    """Which way the whole egg's surface faces at each point. The pieces keep it, or their thin cut-off corners would
+    catch the light and show each cut before it opens."""
+    x, y, z = outer.T
+    around = np.hypot(x, y) + 1e-9
+    slope = (egg_width(z + SLOPE_STEP) - egg_width(z - SLOPE_STEP)) / (2 * SLOPE_STEP)
+    out = np.stack([x / around, y / around, -slope], 1)
+    return out / np.linalg.norm(out, axis=1, keepdims=True)
+
+
 def piece_mesh(points: np.ndarray, faces: np.ndarray, rim: np.ndarray, glow: np.ndarray) -> bpy.types.Mesh:
     """An outer face, an inner face, and a broken edge between them that has its own corners, so that it stays sharp."""
     outer = on_egg(shaken(points))
@@ -101,6 +113,8 @@ def piece_mesh(points: np.ndarray, faces: np.ndarray, rim: np.ndarray, glow: np.
                      [*faces.tolist(), *(faces[:, ::-1] + n).tolist(), *edge.tolist()])
     mesh.attributes.new("glow", "FLOAT", "POINT").data.foreach_set("value", np.tile(glow, 4).astype(np.float32))
     mesh.shade_smooth()
+    out = facing(outer)
+    mesh.normals_split_custom_set_from_vertices(np.vstack([out, -out, np.zeros((2 * n, 3))]).tolist())  # 0: its own
     return mesh
 
 

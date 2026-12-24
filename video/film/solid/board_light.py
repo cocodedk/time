@@ -16,6 +16,7 @@ FILL_POWER, FILL_SIZE, FILL_AT = 950, 12, (-8, -22, 8)  # what the sky gives bac
 RIM_POWER, RIM_SIZE, RIM_AT = 2200, 2, (-10, 20, 8)  # straight from the Moon: a bright edge on every piece
 TABLE_GLEAM = 0.05  # the part of the lamps' mirror light that the table shows: the caption stands there
 BLUR = 7.0  # f-stop
+SHADOW_POOL = "1024"  # megabytes: the lamps on Thoth need more than Blender sets aside
 MIDDLE = Vector((0, 0, 0))  # of the board
 
 
@@ -43,6 +44,7 @@ class Eye:
 
     def __init__(self, table: bpy.types.Object) -> None:
         scene = bpy.context.scene
+        scene.eevee.shadow_pool_size = SHADOW_POOL
         scene.camera = self.camera = bpy.data.objects.new("Eye", bpy.data.cameras.new("Eye"))
         bpy.context.collection.objects.link(self.camera)
         lens = self.camera.data
@@ -50,10 +52,16 @@ class Eye:
         lens.dof.use_dof, lens.dof.aperture_fstop = True, BLUR
         scene.view_settings.look = "AgX - Medium High Contrast"
         lamp(KEY_POWER, KEY_SIZE, KEY_AT, only(table, "INCLUDE")).data.specular_factor = TABLE_GLEAM
-        others = only(table, "EXCLUDE")
+        self.others = only(table, "EXCLUDE")
         for power, size, at in ((KEY_POWER, KEY_SIZE, KEY_AT), (FILL_POWER, FILL_SIZE, FILL_AT),
                                 (RIM_POWER, RIM_SIZE, RIM_AT)):
-            lamp(power, size, at, others)
+            lamp(power, size, at, self.others)
+
+    def spare(self, things: list[bpy.types.Object]) -> None:
+        """Keeps the Moon's lamps off these: they have their own."""
+        for thing in things:
+            self.others.objects.link(thing)
+            self.others.collection_objects[-1].light_linking.link_state = "EXCLUDE"
 
     def pose(self, view: View) -> Vector:
         """Returns where the camera stands."""

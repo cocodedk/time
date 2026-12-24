@@ -7,14 +7,15 @@ import numpy as np
 
 
 class Oval(NamedTuple):
-    """A round storm: its place and half sizes in degrees, its colour, and how white the ring around it is."""
+    """A round storm: its place and half sizes in degrees, its colour, the ring around it, and its edge."""
 
     longitude: float
     latitude: float
     across: float
     down: float
-    colour: tuple[float, float, float] = (0.95, 0.94, 0.92)
-    rim: float = 0
+    colour: tuple[float, float, float] = (0.86, 0.85, 0.82)
+    rim: float = 0  # how white the ring is
+    crisp: float = 2.2  # how sharply its colour begins
 
 
 # Latitude and colour of the belts and zones, as the eye sees them (sRGB, 0 to 1).
@@ -35,11 +36,15 @@ BANDS = (
 # Latitude and the eastward wind, in parts of the strongest.
 WIND = ((90, 0), (60, 0.1), (47, -0.1), (39, 0.25), (31, -0.25), (23.5, 0.9), (17, -0.25), (7, 0.85), (0, 0.6), (-7, 1.0),
         (-19.5, -0.45), (-26.5, 0.35), (-32, -0.15), (-37, 0.3), (-50, 0.2), (-60, 0), (-90, 0))
-# Latitude and how rough the air is. The belts boil, the zones are calm, the poles are full of small storms.
-WHIRLS = ((90, 0.9), (50, 0.85), (36, 0.6), (28, 0.5), (21, 0.25), (15, 0.7), (9, 0.8), (4, 0.3), (0, 0.14), (-4, 0.25),
-          (-9, 0.7), (-16, 0.9), (-22, 0.25), (-30, 0.55), (-40, 0.7), (-55, 0.85), (-90, 0.9))
+# Latitude and how rough the air is. The belts are ruffled, the pale zones and the poles nearly still.
+WHIRLS = ((90, 0.10), (60, 0.16), (45, 0.24), (36, 0.22), (28, 0.30), (22, 0.08), (15, 0.42), (9, 0.46), (4, 0.12), (0, 0.06),
+          (-4, 0.10), (-9, 0.42), (-16, 0.55), (-22, 0.10), (-30, 0.22), (-40, 0.26), (-55, 0.18), (-90, 0.10))
+# Where two bands rub against each other small curls form: the latitude, and how strong they are.
+EDGES = ((47, 0.35), (33, 0.35), (25.5, 0.6), (17, 0.7), (7.2, 1.0), (-7.2, 0.9), (-14, 0.5), (-20.5, 0.8), (-31, 0.5),
+         (-38, 0.4), (-47, 0.3))
+EDGE_WIDTH = 1.3
 # The great red spot, the rough water west of it, then the small white ovals.
-SPOT = Oval(0, -22.5, 8.6, 5.6, (0.75, 0.38, 0.27), 0.85)
+SPOT = Oval(0, -22.5, 8.6, 5.6, (0.76, 0.40, 0.29), 0.85, 6)
 WAKE, WAKE_STRENGTH = Oval(-20, -9.5, 17, 5), 1.5
 RIM = (0.93, 0.90, 0.85)
 OVALS = tuple(Oval(longitude, latitude, 2.6, 1.9) for longitude, latitude in (

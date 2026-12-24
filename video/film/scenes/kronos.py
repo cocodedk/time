@@ -1,8 +1,12 @@
 """Shot 10: Kronos comes out of the dark, his three stars turn into years, and his iron sickle puts them out."""
 
+from functools import cache
+
+import cv2
+import numpy as np
 import skia
 
-from ..constants import WIDTH
+from ..constants import MASKS, WIDTH
 from ..solid.sickle_path import (
     BETWEEN,
     FIRST_SWALLOWED,
@@ -16,7 +20,6 @@ from ..solids import solid
 from ..stage import (
     camera,
     clear,
-    cutout,
     draw_picture,
     mix,
     picture,
@@ -27,8 +30,10 @@ from ..stage import (
 )
 from .years import draw_sparks, draw_year
 
-# The mask leaves only his hair, brow, eyes, arm and the sky. What he holds is never in the film.
-PICTURE, SAFE_MASK = "saturn.jpg", "10-saturn.png"
+# What he holds is never in the film: the light mask sinks into the dark under his eyes, and the arm that reaches up
+# beside his face lies in the shadow of his hair.
+PICTURE, LIGHT_MASK, ARM_MASK = "saturn.jpg", "10-saturn.png", "10-arm.png"
+HAIR_SHADOW, ARM_SOFT = (56, 48, 40), 10
 EYES, EYES_AT = (0.735, 0.335), (1190, 700)
 STARS = ((0.392, 0.053), (0.462, 0.051), (0.531, 0.053))
 STARS_AT = (960, 215)
@@ -49,6 +54,19 @@ LAST_CUT = FIRST_SWALLOWED + LAST * BETWEEN
 SWELL, SWELL_SECONDS = 0.5, 1.0
 
 
+@cache
+def alone() -> skia.Image:
+    """The painting with only him in it, lit from his hair down to his eyes."""
+    art = picture(PICTURE).toarray(colorType=skia.kRGBA_8888_ColorType)
+    size = art.shape[1], art.shape[0]
+    light, arm = (cv2.resize(cv2.imread(str(MASKS / file), cv2.IMREAD_GRAYSCALE), size)
+                  for file in (LIGHT_MASK, ARM_MASK))
+    soft = cv2.GaussianBlur(arm, (0, 0), ARM_SOFT)[:, :, None] / 255
+    rgb = art[:, :, :3] * (1 - soft) + np.array(HAIR_SHADOW) * soft
+    return skia.Image.fromarray(np.dstack([rgb.astype(np.uint8), light]),
+                                colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
+
+
 def view(t: float) -> tuple[float, float, float, float, float]:
     """The camera on the painting: from his eyes up along his arm to the three stars."""
     art, up = picture(PICTURE), ramp(t, TILT_START, TILT_SECONDS)
@@ -66,7 +84,7 @@ def god(canvas: skia.Canvas, t: float) -> None:
     canvas.drawColor(with_alpha(0, shown))
     canvas.save()
     camera(canvas, *view(t))
-    draw_picture(canvas, cutout(PICTURE, SAFE_MASK), shown)
+    draw_picture(canvas, alone(), shown)
     canvas.restore()
     up = ramp(t, TILT_START, TILT_SECONDS)
     x, y, radius = (mix(a, b, up) for a, b in zip(LIGHT_FROM, LIGHT_TO, strict=True))

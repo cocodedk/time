@@ -22,8 +22,8 @@ PAGE_IN, PAGE_OUT = 3.3, 9.7
 FADE = 0.6
 
 HEADINGS = {"picture": "Pictures", "sound": "Sound"}
-HEADING_SIZE, LINE_SIZE = 50, 38
-LINE_STEP, GROUP_GAP = 46, 46
+HEADING_SIZE, LINE_SIZE = 46, 34
+LINE_STEP, GROUP_GAP = 41, 44
 COLUMN_GAP = 56
 RULE_GAP = 28
 # How much of the type's size stands above the baseline.

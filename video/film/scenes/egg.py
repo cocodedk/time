@@ -1,47 +1,21 @@
-"""The egg: with the winged, three-headed serpent of time round it (shots 2 and 3), and breaking open (shot 19)."""
+"""The egg of the beginning, breaking open (shot 19)."""
 
 import cv2
 import numpy as np
 import skia
 
-from ..constants import CIRCLE_X, CIRCLE_Y, GREY, HEIGHT, LINE, WHITE, WIDTH
-from ..solid.egg_view import EGG_DOWN, NECK_TIPS, OPENS, UNIT, draw_back, sway
+from ..constants import CIRCLE_X, CIRCLE_Y, HEIGHT, WIDTH
+from ..solid.egg_view import EGG_DOWN, OPENS, UNIT
 from ..solids import solid
-from ..stage import clamp, ramp
-from .heads import head
+from ..stage import ramp
 from .ink import shining
 
 BLOOM = 0.35
-# How high each head is, and how far it leans.
-HEADS = {"bull": (178, -7), "man": (172, 0), "lion": (170, 7)}
-ABOVE_NECK = 48
-# In seconds: when the pen begins the heads, and how long it takes.
-HEADS_AT, HEADS_SECONDS = 1.8, 4.6
 # The rays out of the open egg are drawn small: by how much, from what brightness on, in how many doublings of reach, how
-# much is left after each, how strong in the air and before the shell, and in what colour (almost white, since a weak
-# yellow on black looks brown).
+# much is left after each, how strong in the air and before the shell, and in what colour (just cool).
 RAYS_SCALE, RAYS_FROM, RAYS_DOUBLINGS, RAYS_STEP, RAYS_FADE = 4, 0.72, 7, 0.014, 0.62
 RAYS_STRENGTH, RAYS_ON_SHELL = 2.0, 0.10
-RAYS_COLOR = (1.0, 0.965, 0.87)
-
-
-def draw_heads(canvas: skia.Canvas, t: float) -> None:
-    """The heads on their necks, as Blender's camera sees them: a bull's, a lion's, and a god's face between them."""
-    zoom = draw_back(t)
-    canvas.translate(CIRCLE_X, CIRCLE_Y)
-    canvas.scale(zoom, zoom)
-    canvas.translate(0, EGG_DOWN * UNIT)
-    ink = skia.GradientShader.MakeRadial((-150, -420), 700, [WHITE, LINE, GREY], [0, 0.5, 1])
-    for name, (size, lean) in HEADS.items():
-        (x, z), (dx, dz) = NECK_TIPS[name], sway(name, t)
-        head(canvas, name, (x + dx) * UNIT, -(z + dz) * UNIT - ABOVE_NECK, size, lean + 25 * dx,
-             clamp((t - HEADS_AT) / HEADS_SECONDS), ink)
-
-
-def draw_serpent(canvas: skia.Canvas, t: float, alpha: float = 1) -> None:
-    """The egg in the serpent's coils at second t of shot 2. Draws over what is there; clear the canvas first."""
-    solid(canvas, "serpent", t, alpha)
-    shining(canvas, lambda c: draw_heads(c, t), BLOOM, alpha * ramp(t, HEADS_AT, 0.3))
+RAYS_COLOR = (0.94, 0.97, 1.0)
 
 
 def rays(t: float) -> skia.Image:
@@ -59,7 +33,7 @@ def rays(t: float) -> skia.Image:
                                 colorType=skia.kRGBA_8888_ColorType)
 
 
-def draw_opening(canvas: skia.Canvas, t: float, alpha: float) -> None:
+def draw_opening(canvas: skia.Canvas, t: float) -> None:
     """The egg at second t of shot 19: whole, then cracked, then open, with its rays behind it and a little before it."""
     broken = ramp(t, OPENS, 0.5)
     streams = rays(t) if broken > 0 else None
@@ -70,5 +44,5 @@ def draw_opening(canvas: skia.Canvas, t: float, alpha: float) -> None:
                                  skia.Paint(BlendMode=skia.BlendMode.kPlus, Alphaf=strength))
 
     stream(broken)
-    shining(canvas, lambda c: solid(c, "egg_opens", t), BLOOM * broken, alpha)
+    shining(canvas, lambda c: solid(c, "egg_opens", t), BLOOM * broken)
     stream(broken * RAYS_ON_SHELL)

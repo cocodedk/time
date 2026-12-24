@@ -7,6 +7,8 @@ import numpy as np
 
 from .jupiter_bands import (
     BANDS,
+    EDGE_WIDTH,
+    EDGES,
     OVALS,
     RIM,
     SPOT,
@@ -22,9 +24,14 @@ WIDTH, HEIGHT = 3072, 1536
 FIELD_WIDTH, FIELD_HEIGHT = 1024, 512  # the winds are smooth: a smaller map holds them
 SEED = 5
 STEPS, STEP = 44, 0.20
-WHIRL_SIZES = ((5.2, 0.75), (2.6, 1.0), (1.3, 0.75))  # degrees, and how much of the wind each size has
-WHIRL_LENGTH, WHIRL_SPEED, SHEAR = 2.2, 0.25, 0.45
+WHIRL_SIZES = ((3.6, 0.8), (1.9, 1.0), (1.1, 0.7))  # degrees, and how much of the wind each size has
+WHIRL_LENGTH, WHIRL_SPEED, SHEAR = 3.4, 0.25, 0.45  # whirls are longer than high: the streams pull them out
+CURL_SIZE, CURL_LENGTH, CURL_SPEED = 0.95, 1.9, 0.21  # the small curls along the edges of the bands
+PATCH_LONG, PATCH_HIGH = 26, 3  # degrees: the curls come in patches, with quiet stretches between
 VORTEX_SPEED = 2.3
+AROUND = 0.92  # how far the streams part before an oval; at 1 they never touch it
+RING_AT, RING_WIDTH = 1.24, 0.15
+COIL, COIL_LONG, COIL_FINE = 260, 42, 8  # an oval's streaks: how far they wind in, their length, and how close they lie
 
 
 def grid(width: int, height: int) -> tuple[np.ndarray, np.ndarray]:
@@ -68,7 +75,10 @@ def whirls(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
     for oval in (SPOT, *OVALS):
         calm *= 1 - np.exp(-((away(longitude, latitude, oval) / 1.5) ** 4))
     stream = sum(noise(rng, size * WHIRL_LENGTH, size) * size * part for size, part in WHIRL_SIZES)
-    stream *= rough * calm * WHIRL_SPEED
+    edges = sum(strong * np.exp(-(((latitude - place) / EDGE_WIDTH) ** 2)) for place, strong in EDGES)
+    patches = np.clip(0.75 + 0.6 * noise(rng, PATCH_LONG, PATCH_HIGH), 0.12, 1.7)
+    curls = noise(rng, CURL_SIZE * CURL_LENGTH, CURL_SIZE) * CURL_SIZE * edges * patches * CURL_SPEED
+    stream = (stream * rough * WHIRL_SPEED + curls) * calm
     for oval in (SPOT, *OVALS):
         stream += VORTEX_SPEED * oval.down * 0.5 * np.exp(-(away(longitude, latitude, oval) ** 2))
     cell = 360 / FIELD_WIDTH
@@ -76,23 +86,42 @@ def whirls(rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
     return np.gradient(stream, axis=0) / cell, north
 
 
+def parted(longitude: np.ndarray, latitude: np.ndarray) -> np.ndarray:
+    """The latitude a stream came from: before an oval the streams part, and they close again behind it."""
+    came = latitude
+    for oval in (SPOT, *OVALS):
+        near = AROUND / np.maximum(away(longitude, latitude, oval), 1) ** 2
+        came = came - (latitude - oval.latitude) * near
+    return came
+
+
+def streaked(longitude: np.ndarray, latitude: np.ndarray, oval: Oval, streaks: np.ndarray) -> np.ndarray:
+    """Streaks that wind round and into an oval, as numbers around 0."""
+    d = away(longitude, latitude, oval)
+    x = ((longitude - oval.longitude + 180) % 360 - 180) / oval.across
+    angle = np.degrees(np.arctan2((latitude - oval.latitude) / oval.down, x))
+    return sample(streaks, (angle + d * COIL + 180) % 360 - 180, np.clip(d * COIL_FINE * 2, 0, 80))
+
+
 def paint(longitude: np.ndarray, latitude: np.ndarray, rng: np.random.Generator) -> np.ndarray:
     """The colour that lay at each place before the winds stirred it. RGB from 0 to 1."""
-    wander = 0.7 * noise(rng, 30, 5) + 0.5 * noise(rng, 10, 2)
-    bent = latitude + sample(wander, longitude, latitude)
+    came = parted(longitude, latitude)
+    wander = 0.5 * noise(rng, 40, 5) + 0.35 * noise(rng, 14, 2)
+    bent = came + sample(wander, longitude, latitude)
     colour = np.stack([table([(place, rgb[i]) for place, rgb in BANDS], bent) for i in range(3)], axis=-1)
-    streaks = sample(noise(rng, 22, 0.9), longitude, latitude)
-    fine = sample(noise(rng, 9, 0.45, FIELD_WIDTH * 2), longitude, latitude)
-    hue = sample(noise(rng, 30, 2.2), longitude, latitude)
-    colour *= (1 + 0.07 * streaks + 0.075 * fine)[..., None]
+    streaks = sample(noise(rng, 34, 0.9), longitude, came)
+    fine = sample(noise(rng, 14, 0.4, FIELD_WIDTH * 4), longitude, came)
+    hue = sample(noise(rng, 40, 2.2), longitude, came)
+    colour *= (1 + 0.06 * streaks + 0.06 * fine)[..., None]
     colour *= 1 + 0.035 * hue[..., None] * np.array((0.6, -0.2, -1.2), np.float32)
+    coils = noise(rng, COIL_LONG, 2.4)
     for oval in (SPOT, *OVALS):
-        d = away(longitude, latitude, oval)
-        ring = np.exp(-(((d - 1.32) / 0.20) ** 2))[..., None] * oval.rim
-        colour = colour * (1 - ring) + np.array(RIM, np.float32) * (1 + 0.06 * fine[..., None]) * ring
-        inside = np.clip((1.06 - d) * 6, 0, 1)[..., None]
-        shade = (1 + oval.rim * (0.05 * np.cos(d * 11) - 0.12 * np.exp(-((d / 0.4) ** 2))) - 0.10 * np.exp(-(((d - 1) / 0.13) ** 2)) + 0.03 * fine)[..., None]
-        colour = colour * (1 - inside) + np.array(oval.colour, np.float32) * shade * inside
+        d, coil = away(longitude, latitude, oval), streaked(longitude, latitude, oval, coils)
+        ring = np.exp(-(((d - RING_AT) / RING_WIDTH) ** 2))[..., None] * oval.rim
+        colour = colour * (1 - ring) + np.array(RIM, np.float32) * (1 + 0.07 * coil[..., None]) * ring
+        inside = np.clip((1.04 - d) * oval.crisp, 0, 1)[..., None]
+        shade = 1 + oval.rim * (0.075 * coil - 0.12 * np.exp(-((d / 0.55) ** 2)) - 0.10 * np.exp(-(((d - 0.95) / 0.10) ** 2)))
+        colour = colour * (1 - inside) + np.array(oval.colour, np.float32) * shade[..., None] * inside
     return colour
 
 

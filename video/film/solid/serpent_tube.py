@@ -13,6 +13,9 @@ RELIEF = 0.075  # how far the scales stand out, as a part of the body's thicknes
 FLAT = 0.90  # a resting snake is a little wider than high
 MOST_RINGS = 2600
 
+Sleeve = tuple[np.ndarray, np.ndarray]
+"""The shape of a tube's last rings: how far each has taken it on (0 to 1), and its thickness all round."""
+
 
 class TubeMesh:
     """Rings of vertices along a line. Rings that a shorter line leaves over are folded into its last point."""
@@ -34,10 +37,11 @@ class TubeMesh:
         self.mesh.update(calc_edges=True)
         self.mesh.shade_smooth()
         self.mesh.materials.append(material)
-        bpy.context.collection.objects.link(bpy.data.objects.new(name, self.mesh))
+        self.thing = bpy.data.objects.new(name, self.mesh)
+        bpy.context.collection.objects.link(self.thing)
 
-    def lay(self, tube: Tube, slid: float) -> None:
-        """Lays the mesh along the tube, with the skin moved `slid` along it."""
+    def lay(self, tube: Tube, slid: float = 0, sleeve: Sleeve | None = None, from_end: bool = False) -> None:
+        """Lays the mesh along the tube, with the skin moved `slid` along it, measured from the tube's start or its end."""
         line, thick, back = (np.pad(np.asarray(part), ((0, self.rings - len(part)), *((0, 0),) * (part.ndim - 1)), "edge")
                              for part in tube)
         count = len(tube[0])
@@ -48,12 +52,17 @@ class TubeMesh:
         side /= np.linalg.norm(side, axis=1, keepdims=True)
         up = np.cross(side, ahead)
         # A scale is as long as it is wide, so the pattern shrinks with the body.
-        along = np.cumsum(STEP / np.maximum(thick, 0.05)) * AROUND / math.tau / ALONG + slid
+        along = np.cumsum(STEP / np.maximum(thick, 0.05)) * AROUND / math.tau / ALONG
+        along += slid - (along[count - 1] if from_end else 0)
         around = np.broadcast_to(self.angle / math.tau, (self.rings, SIDES + 1))
         u = np.broadcast_to(along[:, None], around.shape)
         rows, columns = self.height.shape
         relief = self.height[(around * rows).astype(int) % rows, (u * columns).astype(int) % columns]
-        out = thick[:, None] * (1 + RELIEF * (relief - 0.5))
+        wide = np.repeat(thick[:, None], SIDES + 1, 1)
+        if sleeve:
+            share, shape = sleeve
+            wide[count - len(share):count] += share[:, None] * (shape - wide[count - len(share):count])
+        out = wide * (1 + RELIEF * (relief - 0.5))
         points = line[:, None] + side[:, None] * (np.sin(self.angle) * out)[..., None] \
             + up[:, None] * (np.cos(self.angle) * out * FLAT)[..., None]
         self.mesh.vertices.foreach_set("co", points.astype(np.float32).ravel())

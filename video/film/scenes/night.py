@@ -30,11 +30,11 @@ CLOUD_ROUGHNESS = 1.4
 FAINT_COUNT, FAINT_SOFT, FAINT_TRAIL = 7000, 0.75, 9
 
 # The light, from its middle out: its colour, how strong it is, where that stands when it fills the frame and where when
-# it is a spark. When full, its solid part (FLOOD_SOLID) reaches past the screen's corners. It thins out as white, since
-# a weak yellow on black looks brown.
+# it is a spark. When full, its solid part (FLOOD_SOLID) reaches past the screen's corners. It is white, and only just
+# cool where it thins out.
 FLOOD_SOLID = 0.7
-FLOOD_LIGHT = ((0xFFFFFF, 1.0, 0.0, 0.0), (0xFFFCEC, 1.0, 0.45, 0.03), (0xFFF8DE, 1.0, FLOOD_SOLID, 0.07),
-               (0xFFFAEA, 0.86, 0.76, 0.12), (0xFFFCF4, 0.55, 0.83, 0.21), (0xFCFDFF, 0.25, 0.89, 0.36),
+FLOOD_LIGHT = ((0xFFFFFF, 1.0, 0.0, 0.0), (0xFFFFFF, 1.0, 0.45, 0.03), (0xFDFEFF, 1.0, FLOOD_SOLID, 0.07),
+               (0xFBFCFF, 0.86, 0.76, 0.12), (0xF9FBFF, 0.55, 0.83, 0.21), (0xF7F9FF, 0.25, 0.89, 0.36),
                (0xF4F6FF, 0.07, 0.95, 0.62), (0xF4F6FF, 0.0, 1.0, 1.0))
 FLOOD_SMALL, FLOOD_FULL = CIRCLE_R * 0.3, SKY_RADIUS / FLOOD_SOLID
 

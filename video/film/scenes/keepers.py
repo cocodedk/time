@@ -4,6 +4,7 @@ import skia
 
 from ..constants import CIRCLE_R, CIRCLE_X, CIRCLE_Y, WIDTH
 from ..solid.moon_way import (
+    GAME_SECONDS,
     ages,
     born,
     days_moon,
@@ -13,18 +14,26 @@ from ..solid.moon_way import (
     sun_place,
 )
 from ..solids import solid
-from ..stage import SMOOTH, camera, clear, ease, mix, picture, stars, with_alpha
-from .aion_ring import CENTRE, PICTURE, turned_ring
-from .aion_wall import SCALE, wall
+from ..stage import (
+    SMOOTH,
+    camera,
+    clear,
+    draw_picture,
+    ease,
+    mix,
+    picture,
+    stars,
+    with_alpha,
+)
+from .aion_ring import CENTRE, bordered_mosaic, turned_ring
 from .moon import moon_halo, sliver_halo, small_sun
 from .motion import along
 from .torch import RELIEF, lit_relief
 
-LINEAR = skia.SamplingOptions(skia.FilterMode.kLinear)
 TURN_SPEED = 6  # degrees a second, clockwise
 AION_RADIUS = 0.309  # the ring's radius in parts of the picture's width
 AION_NEAR, AION_FAR = 1.24, 1.0  # the ring's size at the start and end, in parts of the shared circle
-LAMP_X, LAMP_REACH, LAMP_WIDE = 985, 860, 1.35  # the white light on the mosaic, wider than it is high
+LAMP_X, LAMP_REACH, LAMP_WIDE = 1005, 860, 1.18  # the white light on the mosaic, wider than it is high
 LAMP_FALL = ((0, 0), (0.35, 0.07), (0.52, 0.28), (0.7, 0.62), (0.86, 0.9), (1, 1))  # how far out, how dark
 
 # The lamp's way over the lion-headed god: second, x and y in parts of the picture's width and height.
@@ -41,17 +50,13 @@ SKY = 0.7  # how bright the stars over the game are
 def aion(canvas: skia.Canvas, t: float, seconds: float) -> None:
     """The zodiac turns around Aion while he stands still; the camera draws back until the ring is the film's circle."""
     clear(canvas)
-    width, height = picture(PICTURE).width(), picture(PICTURE).height()
+    image = bordered_mosaic()
+    width, height = image.width(), image.height()
     zoom = mix(AION_NEAR, AION_FAR, ease(t / seconds)) * CIRCLE_R / (AION_RADIUS * width)
-    image, side, above = wall()
     ring, left, top = turned_ring(TURN_SPEED * t)
     canvas.save()
     camera(canvas, CENTRE[0] * width, CENTRE[1] * height, zoom, CIRCLE_X, CIRCLE_Y)
-    canvas.save()
-    canvas.translate(-side, -above)
-    canvas.scale(1 / SCALE, 1 / SCALE)
-    canvas.drawImage(image, 0, 0, LINEAR)
-    canvas.restore()
+    draw_picture(canvas, image)
     canvas.drawImage(ring, left, top, SMOOTH)
     canvas.restore()
     lamp = skia.GradientShader.MakeRadial(
@@ -84,7 +89,7 @@ def moon_game(canvas: skia.Canvas, t: float, seconds: float) -> None:
 def five_days(canvas: skia.Canvas, t: float, seconds: float) -> None:
     """Thoth plays: five slivers leave the Moon, cross the board and become five small suns."""
     clear(canvas)
-    stars(canvas, t, SKY, seed=8)
+    stars(canvas, GAME_SECONDS + t, SKY, seed=8)
     moon = days_moon(t, seconds)
     moon_halo(canvas, *moon)
     solid(canvas, "board_days", t)

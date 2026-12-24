@@ -26,7 +26,7 @@ LAMP_WATTS, LAMP_LEFT, LAMP_DOWN_SECONDS = 2700, 0.13, 0.45
 CRACKS_AT, CRACKS_PACE, CRACKS_SECONDS, CRACKS_WIDE = 6.7, 0.75, 0.5, 0.022
 HARDEN_SECONDS = 1.2  # before the cracks light stops wandering inside the shell: it would stop at each piece's edge
 JOLT, JOLT_PACE, DRIFT, TURN = 0.13, 14, 0.75, 0.20
-WARM = (1.0, 0.80, 0.42)
+INNER_LIGHT = (0.93, 0.965, 1.0)  # white, only just cool
 CORE_SIZE, CORE, THROUGH_SHELL = 0.9, 11, 5.0
 FLARE_SECONDS, SWELL_SECONDS, FLARE = 0.16, 1.2, 0.5  # the light leaps to FLARE of its strength, then swells
 
@@ -34,19 +34,19 @@ scene: dict = {}
 
 
 def light_through(material: bpy.types.Material) -> bpy.types.NodeSocket:
-    """Lets warm light shine through the thin wall beside the cracks. Gives back its strength."""
+    """Lets white light shine through the thin wall beside the cracks. Gives back its strength."""
     nodes = Nodes(material)
     strength = nodes.add("Value").outputs[0]
     glow = nodes.add("Attribute", attribute_name="glow").outputs["Fac"]
     glow = nodes.add("Math", {0: glow, 1: strength}, operation="MULTIPLY").outputs[0]
-    nodes.fill(nodes.skin, {"Emission Color": (*WARM, 1), "Emission Strength": glow})
+    nodes.fill(nodes.skin, {"Emission Color": (*INNER_LIGHT, 1), "Emission Strength": glow})
     return strength
 
 
 def add_core() -> tuple[bpy.types.Object, bpy.types.NodeSocket]:
     """The light inside: a shining egg a little smaller than the shell, and its strength."""
     material, nodes = new_material("Core")
-    nodes.fill(nodes.skin, {"Base Color": (0, 0, 0, 1), "Emission Color": (*WARM, 1)})
+    nodes.fill(nodes.skin, {"Base Color": (0, 0, 0, 1), "Emission Color": (*INNER_LIGHT, 1)})
     core = add_egg(material)
     core.scale = (CORE_SIZE,) * 3
     return core, nodes.skin.inputs["Emission Strength"]

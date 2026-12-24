@@ -1,19 +1,17 @@
-"""White engraving lines: smooth curves, tapered strokes, and a bloom that makes them shine."""
+"""White lines: smooth curves, a pen, and a bloom that makes them shine."""
 
 from collections.abc import Callable
-from functools import cache
 
 import cv2
 import numpy as np
 import skia
 
 from ..constants import HEIGHT, LINE, WIDTH
-from ..stage import clamp, ease
+from ..stage import clamp
 
 BLOOM_SCALE = 4
 BLOOM_BLURS = (3, 14)
 SAMPLES = 10
-FIRST_INK = 0.2
 
 Points = tuple[tuple[float, float], ...]
 
@@ -29,42 +27,8 @@ def smooth(points: Points | np.ndarray, closed: bool = False, samples: int = SAM
     return curve if closed else np.vstack([curve, p[-2]])
 
 
-def normals(curve: np.ndarray) -> np.ndarray:
-    """Unit vectors to the side of each point of a curve."""
-    along = np.gradient(curve, axis=0)
-    return np.stack([-along[:, 1], along[:, 0]], 1) / (np.linalg.norm(along, axis=1, keepdims=True) + 1e-6)
-
-
 def polygon(points: np.ndarray, closed: bool = True) -> skia.Path:
     return skia.Path.Polygon([skia.Point(x, y) for x, y in points.tolist()], closed)
-
-
-def stroke(points: Points, width: float, shown: float = 1) -> np.ndarray:
-    """The outline of a pen stroke that swells in the middle and thins out at both ends."""
-    curve = smooth(points)
-    curve = curve[:max(3, round(len(curve) * shown))]
-    swell = np.sin(np.linspace(0.12, np.pi - 0.05, len(curve))) ** 0.7
-    side = normals(curve) * (swell * width / 2)[:, None]
-    return np.vstack([curve + side, (curve - side)[::-1]])
-
-
-def mirror(points: Points) -> Points:
-    return tuple((-x, y) for x, y in points)
-
-
-def pen(strokes: tuple[tuple[float, Points], ...], shown: float = 1) -> skia.Path:
-    """All strokes as one path. While `shown` grows to 1 they are drawn one after another."""
-    path = skia.Path()
-    for i, (width, points) in enumerate(strokes):
-        part = ease(shown * 2.2 - 1.2 * i / len(strokes))
-        if part > FIRST_INK:
-            path.addPath(polygon(stroke(points, width, part)))
-    return path
-
-
-@cache
-def whole(strokes: tuple[tuple[float, Points], ...]) -> skia.Path:
-    return pen(strokes)
 
 
 def nib(width: float, shown: float = 1, alpha: float = 1, ink: skia.Shader | None = None) -> skia.Paint:

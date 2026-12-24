@@ -120,6 +120,36 @@
   "sha256": "b9512f74ec55a326c913d4dd0d7dbf165224b6bf0ee803f91e7cc8e358e8a042"
  },
  {
+  "file": "bull.glb",
+  "kind": "picture",
+  "title": "Head of a Bull, 3D model",
+  "author": "Kirk Hiatt",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/7902d24b5d8a4708a62ab969d5f58e11",
+  "sha256": "b409b7d31733d3e0093074f15adcdaaaa0793542f28c2e4f6f447715440c7d9d"
+ },
+ {
+  "file": "lion.glb",
+  "kind": "picture",
+  "title": "Marble Lion Statue, 3D scan",
+  "author": "artfletch",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/2664377919424d6b8348dbeec043c11f",
+  "sha256": "65eebed207e021fe65ed3f298866887ddb506b3f10f92e4baadf20bf8db0e5fc"
+ },
+ {
+  "file": "god.glb",
+  "kind": "picture",
+  "title": "Marble Head (W914), 3D scan",
+  "author": "The Egypt Centre, Swansea",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "https://sketchfab.com/3d-models/de420dbfd27044219be7833708cb3d16",
+  "sha256": "e794a1ced4764a3987b4679de0a835dd6876dc427e2793233e5e34aeb13ddc0e"
+ },
+ {
   "file": "saturn.jpg",
   "kind": "picture",
   "title": "Saturn",

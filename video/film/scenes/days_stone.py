@@ -8,7 +8,7 @@ import numpy as np
 import skia
 
 from ..constants import ASSETS, CIRCLE_R, CIRCLE_X, CIRCLE_Y
-from ..stage import clear, ease, mix, ramp
+from ..stage import clear, ease, mix, ramp, vignette
 
 STONE = "sun-stone.jpg"
 # The photograph was taken from slightly below, so no carved ring is a true circle in it. For each ring its distance from
@@ -25,16 +25,17 @@ CARVED_RINGS = (
      294.0, 292.5, 289.5, 284.3, 276.5, 270.0, 267.9, 269.6, 271.6, 273.3, 276.8, 282.2),
 )
 INNER_SEAM, OUTER_SEAM = 0.447, 0.570  # the two grooves where the stone comes apart, as parts of its radius
-STONE_PIXELS = 1200
-EVEN_LIGHT_BLUR, EVEN_LIGHT, OWN_LIGHT = 70, 0.92, 0.5  # OWN_LIGHT: how much of the photograph's own light stays
-RELIEF = 0.065
-CARVING = ((0.6, 0.45), (1.6, 1.0), (5, 4.0))  # blur in pixels, and depth: the stone's grain, its cuts, its forms
+STONE_PIXELS = 2100  # as large as the stone is ever shown
+EVEN_LIGHT_BLUR, EVEN_LIGHT, OWN_LIGHT = 122, 0.92, 0.5  # OWN_LIGHT: how much of the photograph's own light stays
+RELIEF = 0.114
+CARVING = ((1.05, 0.45), (2.8, 1.0), (8.8, 4.0))  # blur in pixels, and depth: the stone's grain, its cuts, its forms
 COLOUR_KEPT = 0.35  # the lamps coloured the hollows and the heights differently; the rest of that is taken out
 
-RADIUS_START, RADIUS_END = CIRCLE_R, 412
+RADIUS_START, RADIUS_END, PUSH_SECONDS = CIRCLE_R, 1008, 7.0  # at the end the disc inside INNER_SEAM fills the height
 OUTER_TURN, DAY_TURN = 6.0, -5.0  # degrees a second; positive is clockwise
 LIGHT_START, LIGHT_TURN = -145.0, 34.0
-FACE_LIGHT, FACE_LIGHT_SECONDS = 0.34, 3.0  # the light that comes to the face at the end
+FACE_LIGHT, FACE_LIGHT_FROM, FACE_LIGHT_SECONDS = 0.34, 2.0, 3.5  # the light that comes to the face with the camera
+CORNERS_DARK = 0.9  # how dark the corners of the screen grow meanwhile
 
 SHADER = """
 uniform shader stone; uniform shader relief;
@@ -66,12 +67,14 @@ half4 main(float2 at) {
 """
 
 
-def image_of(rgb: np.ndarray) -> skia.Image:
-    return skia.Image.fromarray(cv2.cvtColor(rgb, cv2.COLOR_RGB2RGBA), colorType=skia.kRGBA_8888_ColorType)
+def shrunk(rgba: np.ndarray, size: int) -> skia.Image:
+    """The picture at the size it is shown, so that its fine carving does not shimmer."""
+    return skia.Image.fromarray(cv2.resize(rgba, (size, size), interpolation=cv2.INTER_AREA),
+                                colorType=skia.kRGBA_8888_ColorType)
 
 
 @cache
-def stone_and_relief() -> tuple[skia.Image, skia.Image]:
+def stone_and_relief() -> tuple[np.ndarray, np.ndarray]:
     """The disc, round, evenly lit and free of the museum's yellow lamps, and the slope of its carving."""
     photo = cv2.cvtColor(cv2.imread(str(ASSETS / STONE)), cv2.COLOR_BGR2RGB)
     width, height = photo.shape[1], photo.shape[0]
@@ -88,7 +91,7 @@ def stone_and_relief() -> tuple[skia.Image, skia.Image]:
         distance = np.where(part, mix(edges[i], edges[i + 1], share), distance)
     scale = distance / np.maximum(r, 1e-6)
     source_x, source_y = CENTRE[0] * width + x * scale, CENTRE[1] * height + y * scale
-    disc = cv2.remap(cv2.GaussianBlur(photo, (0, 0), 0.7), source_x.astype(np.float32), source_y.astype(np.float32),
+    disc = cv2.remap(cv2.GaussianBlur(photo, (0, 0), 0.5), source_x.astype(np.float32), source_y.astype(np.float32),
                      cv2.INTER_LINEAR).astype(np.float32)
     grey = disc.mean(axis=2)
     disc *= grey[r < 1].mean() / disc[r < 1].mean(axis=0)  # basalt is grey
@@ -99,7 +102,8 @@ def stone_and_relief() -> tuple[skia.Image, skia.Image]:
     height_map = sum(depth * cv2.GaussianBlur(grey, (0, 0), blur) for blur, depth in CARVING)
     slope = [np.clip(cv2.Sobel(height_map, cv2.CV_32F, dx, 1 - dx) * RELIEF, -1, 1) for dx in (1, 0)]
     relief = np.dstack([*slope, np.zeros_like(grey)]) * 127.5 + 127.5
-    return image_of(np.clip(disc, 0, 255).astype(np.uint8)), image_of(relief.astype(np.uint8))
+    stone, slopes = (cv2.cvtColor(np.clip(part, 0, 255).astype(np.uint8), cv2.COLOR_RGB2RGBA) for part in (disc, relief))
+    return stone, slopes
 
 
 @cache
@@ -108,19 +112,22 @@ def stone_effect() -> skia.RuntimeEffect:
 
 
 def sun_stone(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """A low light walks around the stone while its rings turn against each other."""
+    """A low light walks around the stone while its rings turn against each other and the camera nears the face."""
     clear(canvas)
-    radius = mix(RADIUS_START, RADIUS_END, ease(t / seconds))
+    near = ease(t / PUSH_SECONDS)
+    radius = RADIUS_START * (RADIUS_END / RADIUS_START) ** near
+    size = math.ceil(2 * radius)
     lamp = math.radians(LIGHT_START + LIGHT_TURN * t)
     toward = (math.cos(lamp), math.sin(lamp))
     builder = skia.RuntimeShaderBuilder(stone_effect())
     linear = skia.SamplingOptions(skia.FilterMode.kLinear)
     for name, image in zip(("stone", "relief"), stone_and_relief(), strict=True):
-        builder.setChild(name, image.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, linear))
+        builder.setChild(name, shrunk(image, size).makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, linear))
     values = {"centre": (CIRCLE_X, CIRCLE_Y), "radius": radius, "outer": math.radians(OUTER_TURN * t),
               "days": math.radians(DAY_TURN * t), "lamp": toward,
-              "face": FACE_LIGHT * ramp(t, seconds - FACE_LIGHT_SECONDS, FACE_LIGHT_SECONDS * 0.7),
-              "seams": (INNER_SEAM, OUTER_SEAM), "size": float(STONE_PIXELS)}
+              "face": FACE_LIGHT * ramp(t, FACE_LIGHT_FROM, FACE_LIGHT_SECONDS),
+              "seams": (INNER_SEAM, OUTER_SEAM), "size": float(size)}
     for name, value in values.items():
         builder.setUniform(name, value)
     canvas.drawCircle(CIRCLE_X, CIRCLE_Y, radius + 1, skia.Paint(Shader=builder.makeShader()))
+    vignette(canvas, CORNERS_DARK * near, CIRCLE_X, CIRCLE_Y)

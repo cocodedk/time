@@ -20,8 +20,9 @@ made = SimpleNamespace()
 
 def build() -> None:
     build_board()
-    vars(made).update(eye=Eye(build_table()), moon=Moon(), pieces=Pieces(SQUARES, MOVES), thoth=Thoth(),
-                      slivers=Slivers())
+    table = build_table()
+    vars(made).update(eye=Eye(table), moon=Moon(), pieces=Pieces(SQUARES, MOVES), thoth=Thoth(table), slivers=Slivers())
+    made.eye.spare(made.thoth.things)
 
 
 def pose(t: float) -> None:

@@ -15,15 +15,14 @@ __all__ = ["begins_again", "brahma", "credits", "father_time", "triumph"]
 
 # Camera stops: second, focus x, focus y, how much of the picture's width fills the screen, and where the light falls.
 TRIUMPH_PATH = ((0, 0.795, 0.41, 0.38, 0.52), (1.1, 0.735, 0.385, 0.46, 0.53), (2.3, 0.62, 0.375, 0.56, 0.54),
-                (4.4, 0.41, 0.318, 0.62, 0.42), (7.3, 0.335, 0.80, 0.60, 0.44), (9, 0.335, 0.82, 0.56, 0.46))
+                (3.7, 0.41, 0.318, 0.62, 0.42), (6.1, 0.335, 0.80, 0.60, 0.44), (7.4, 0.335, 0.812, 0.58, 0.45),
+                (9, 0.335, 0.82, 0.56, 0.46))
 TRIUMPH_DEPTH = 0.07
 FATHER_PATH = ((0, 0.34, 0.27, 0.74, 0.40), (2.5, 0.60, 0.335, 0.66, 0.58), (4.7, 0.67, 0.70, 0.62, 0.58),
                (6, 0.655, 0.855, 0.62, 0.54), (7.6, 0.43, 0.862, 0.62, 0.50), (9, 0.385, 0.86, 0.60, 0.48))
 FATHER_DEPTH = 0.06
 
-# Shot 19, in seconds: when the egg hides the stars behind it, and how long the light takes to fill the frame, which it does
-# at the very end.
-EGG_IN, EGG_IN_SECONDS = 1.6, 1.6
+# Shot 19, in seconds: how long the light takes to fill the frame, which it does at the very end.
 FLOOD_SECONDS = 1.2
 FLOOD_FROM = 0.28  # its first size: just larger than the egg, which grows white in it
 LONGEST_TRAIL = 26
@@ -50,9 +49,9 @@ def father_time(canvas: skia.Canvas, t: float, seconds: float) -> None:
 
 
 def begins_again(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """The stars wheel, the egg of the beginning comes back, and it breaks open until there is only its light."""
+    """The stars wheel behind the dark egg of the beginning, light finds it, and it breaks open until there is only its light."""
     clear(canvas)
     wheeling_stars(canvas, t, 1 - 0.6 * ramp(t, OPENS, 1), LONGEST_TRAIL * ramp(t, -1, 6))
-    draw_opening(canvas, t, ramp(t, EGG_IN, EGG_IN_SECONDS))
+    draw_opening(canvas, t)
     grown = clamp(1 - (seconds - t) / FLOOD_SECONDS)
     flood(canvas, mix(FLOOD_FROM, 1, grown ** 1.7), clamp(grown * 1.4))

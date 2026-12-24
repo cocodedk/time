@@ -22,8 +22,8 @@ from .horse_shape import (
 )
 from .ink import Points, nib, polygon, shining, smooth
 
-# The camera starts on the whole horse and moves in on its neck and shoulder as the eyes open: zoom, x, y.
-FAR, NEAR = (1.42, 500, 262), (1.82, 655, 242)
+# The camera moves in as the eyes open, until the whole horse, tail and hoofs too, just fits above the caption: zoom, x, y.
+FAR, NEAR = (1.26, 500, 266), (1.54, 494, 270)
 HORSE_AT = (985, 440)
 MOVE_START, MOVE_SECONDS = 4, (6.5, 4.5, 6.5)
 # The dust gathers out of the sky: how far it comes from, when it starts, how long the last speck waits, how long one takes.

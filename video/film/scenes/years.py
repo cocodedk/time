@@ -1,4 +1,4 @@
-"""The years of Kronos: a row of small white-yellow suns that go out as his sickle meets them."""
+"""The years of Kronos: a row of small white suns that go out as his sickle meets them."""
 
 import math
 from functools import cache
@@ -13,11 +13,11 @@ from ..stage import SMOOTH, clamp, ease, mix, with_alpha
 SUN_R = 30
 # The painted sun: the disc's radius and the whole sheet's half side, in pixels of the sheet.
 DISC, HALF = 110, 480
-LIMB, CENTRE = (255, 214, 92), (255, 253, 240)
-CORONA = (255, 247, 220)
+LIMB, CENTRE, LIMB_THIN = (255, 224, 140), (255, 254, 251), 0.25
+CORONA = (255, 250, 236)
 # Two lights around the disc: (strength at the limb, how far it reaches in sun radii).
-HALO, RAYS, STREAKS = (0.62, 0.12), (0.3, 0.5), 34
-CELLS, CELL_DEPTH = 14, 0.07
+HALO, RAYS, STREAKS = (0.72, 0.16), (0.34, 0.5), 34
+CELLS, CELL_DEPTH = 14, 0.02
 CINDER_LIGHT, CINDER_LEFT = 0.3, 0.4
 TURN = 4.0
 KINDLED = 4  # a sun shows its full light long before its full size
@@ -52,10 +52,10 @@ def surface() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
 
 @cache
 def burning() -> skia.Image:
-    """A lit year: a white disc, yellow at its limb and faintly mottled, in a corona that dies away quickly."""
+    """A lit year: a white disc with a thin warm limb, faintly mottled, in a corona that dies away quickly."""
     far, angle, disc, facing = surface()
     mottle = 1 - CELL_DEPTH * cloud(HALF * 2, CELLS, 3) * (1 - 0.5 * facing)
-    face = (np.array(LIMB) + (np.array(CENTRE) - np.array(LIMB)) * facing[:, :, None] ** 0.7) * mottle[:, :, None]
+    face = (np.array(LIMB) + (np.array(CENTRE) - np.array(LIMB)) * facing[:, :, None] ** LIMB_THIN) * mottle[:, :, None]
     rays = np.interp(angle, np.linspace(-math.pi, math.pi, STREAKS + 1),
                      np.append(ray := np.random.default_rng(8).uniform(0.7, 1.25, STREAKS), ray[0]))
     away = np.clip(far - 1, 0, None)

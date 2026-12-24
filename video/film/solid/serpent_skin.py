@@ -13,14 +13,16 @@ TILT, BULGE, KEEL = 0.62, 0.30, 0.16
 GREYS = ((0.0, 0.014), (0.28, 0.022), (0.42, 0.13), (0.58, 0.36), (1.0, 0.5))
 SEAM = 0.004
 BLOTCHES = 4
-VEIL_SOFT = 1.0
+FRAY = 5.0  # over this many rows the skin thins out at the end of a neck
 
 
-def strip() -> tuple[np.ndarray, np.ndarray]:
-    """Height (0 to 1) and grey of the strip. Rows run round the body (axis 0), and the scales point along it (axis 1)."""
+def strip() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Height (0 to 1) and grey of the strip; and for each point how many rows it is from its scale's root, and that scale's
+    own chance number. Rows run round the body (axis 0), and the scales point along it (axis 1)."""
     rng = np.random.default_rng(11)
     along, around = np.meshgrid((np.arange(ALONG * CELL) + 0.5) / CELL, (np.arange(AROUND * CELL) + 0.5) / CELL)
     height, owner_row, owner_column = np.zeros(along.shape), np.zeros(along.shape, int), np.zeros(along.shape, int)
+    rooted = np.zeros(along.shape)
     for back in range(4):
         row = np.floor(along).astype(int) - back
         shift = (row % 2) * 0.5
@@ -31,7 +33,7 @@ def strip() -> tuple[np.ndarray, np.ndarray]:
             top = 0.12 + TILT * a + BULGE * np.sqrt(inside) + KEEL * np.exp(-(b / 0.13) ** 2) * np.clip(1.15 - a, 0, 1)
             top = np.where((inside > 0) & (a >= 0) & (a <= 1), top, 0)
             higher = top > height
-            height[higher] = top[higher]
+            height[higher], rooted[higher] = top[higher], (along - row)[higher]
             owner_row[higher], owner_column[higher] = (row % ALONG)[higher], (column % AROUND)[higher]
     height /= height.max()
     turn = np.abs(((owner_column + 0.5) / AROUND * 2 + 1) % 2 - 1)
@@ -39,13 +41,15 @@ def strip() -> tuple[np.ndarray, np.ndarray]:
     edge = turn + 0.10 * wave + rng.normal(0, 0.035, (ALONG, AROUND))[owner_row, owner_column]
     grey = np.interp(edge, *zip(*GREYS, strict=True))
     grey *= rng.uniform(0.72, 1.2, (ALONG, AROUND))[owner_row, owner_column]
-    return height, SEAM + (grey - SEAM) * np.clip((height - 0.18) / 0.2, 0, 1)
+    chance = rng.uniform(0, 1, (ALONG, AROUND))[owner_row, owner_column]
+    return height, SEAM + (grey - SEAM) * np.clip((height - 0.18) / 0.2, 0, 1), np.dstack([rooted, chance, chance, chance])
 
 
 def image(name: str, values: np.ndarray) -> bpy.types.Image:
-    """A grey picture inside Blender, taken as plain numbers."""
+    """A grey picture, or one of four channels, inside Blender, taken as plain numbers."""
     made = bpy.data.images.new(name, values.shape[1], values.shape[0], alpha=False, float_buffer=True, is_data=True)
-    made.pixels.foreach_set(np.repeat(values[..., None], 4, 2).astype(np.float32).ravel())
+    channels = values if values.ndim == 3 else np.repeat(values[..., None], 4, 2)
+    made.pixels.foreach_set(channels.astype(np.float32).ravel())
     made.update()
     return made
 
@@ -66,13 +70,15 @@ def skin_material(height: np.ndarray, grey: np.ndarray) -> bpy.types.Material:
     return material
 
 
-def veil(material: bpy.types.Material) -> bpy.types.NodeSocket:
-    """Lets the skin sink into black above a height, and gives back that height so that a scene can move it."""
+def fray(material: bpy.types.Material, scales: np.ndarray) -> None:
+    """Lets the skin end scale by scale, each at its own distance from the end of the neck, where u is 0."""
     nodes = Nodes(material)
-    height = nodes.add("Value").outputs[0]
-    place = nodes.add("SeparateXYZ", {0: nodes.add("TexCoord").outputs["Object"]}).outputs[2]
-    above = nodes.add("Math", {0: place, 1: height}, operation="SUBTRACT").outputs[0]
-    dark = nodes.add("Emission", {"Strength": 0.0}).outputs[0]
-    mixed = nodes.add("MixShader", {0: nodes.scale(above, -VEIL_SOFT, 0, (0, 1)), 1: nodes.skin.outputs[0], 2: dark})
+    place = nodes.add("UVMap", uv_map="skin").outputs[0]
+    scale = nodes.add("SeparateColor", {0: nodes.add("TexImage", {"Vector": place}, image=image("scales", scales),
+                                                     interpolation="Closest").outputs[0]})
+    u = nodes.add("SeparateXYZ", {0: place}).outputs[0]
+    root = nodes.add("Math", {0: u, 1: -ALONG, 2: scale.outputs[0]}, operation="MULTIPLY_ADD").outputs[0]
+    end = nodes.add("Math", {0: scale.outputs[1], 1: FRAY, 2: REACH}, operation="MULTIPLY_ADD").outputs[0]
+    there = nodes.add("Math", {0: root, 1: end}, operation="GREATER_THAN").outputs[0]
+    mixed = nodes.add("MixShader", {0: there, 1: nodes.add("BsdfTransparent").outputs[0], 2: nodes.skin.outputs[0]})
     nodes.fill(nodes.tree.nodes["Material Output"], {"Surface": mixed.outputs[0]})
-    return height

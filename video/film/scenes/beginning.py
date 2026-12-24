@@ -22,7 +22,6 @@ from ..stage import (
     stars,
     text,
 )
-from .egg import draw_serpent
 from .flames import twin_flames
 from .horse import star_horse
 from .ink import shining, smooth
@@ -59,10 +58,10 @@ def who_made_time(canvas: skia.Canvas, t: float, seconds: float) -> None:
 
 
 def serpent_and_egg(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """The serpent lies round the egg in the dark, tightens slowly, and its wings and heads are drawn in light."""
+    """The serpent lies round the egg in the dark, tightens slowly, and its wings and heads come into the light."""
     clear(canvas)
     stars(canvas, t, SKY_ALPHA * ramp(t, 0, 4))
-    draw_serpent(canvas, t)
+    solid(canvas, "serpent", t)
 
 
 @cache
@@ -97,7 +96,7 @@ def title(canvas: skia.Canvas, t: float, seconds: float) -> None:
     """The serpent sinks into the dark; stars fly out of the egg, and in its place come Phanes and the name of the film."""
     clear(canvas)
     stars(canvas, SERPENT_SECONDS + t, SKY_ALPHA * (1 - ramp(t, 0.4, 2)))
-    draw_serpent(canvas, SERPENT_SECONDS + t, 1 - ramp(t, 0.2, SINK_SECONDS))
+    solid(canvas, "serpent", SERPENT_SECONDS + t, 1 - ramp(t, 0.2, SINK_SECONDS))
     flown = 1 - (1 - clamp((t - 0.4) / 3.6)) ** 3
     sparks = skia.Path()
     for x, y, size, phase in star_field(3, 700):

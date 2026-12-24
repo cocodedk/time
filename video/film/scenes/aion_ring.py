@@ -1,4 +1,4 @@
-"""Aion's zodiac ring: cut from the mosaic, laid flat, and turned under the picture."""
+"""Aion's mosaic up to its own black border, and its zodiac ring: laid flat, and turned under the picture."""
 
 from functools import cache
 
@@ -10,6 +10,8 @@ from ..constants import ASSETS, MASKS
 
 PICTURE = "aion.jpg"
 MASK = "06-ring.png"
+BORDER = ((31, 30), (2090, 32), (2092, 1909), (38, 1915))  # corners in pixels, just inside the border's outer edge
+EDGE = 3  # how many pixels soft that edge is
 CENTRE = (0.4306, 0.3798)  # of the picture's width and height
 STRIP_WIDTH, STRIP_HEIGHT = 3780, 100
 FEATHER_ANGLE = 15  # degrees over which the strip's own light is evened out
@@ -66,6 +68,15 @@ def mosaic() -> np.ndarray:
     shape = np.linalg.lstsq(bends(x[white], y[white]), found[white], rcond=None)[0]
     light = cv2.resize((bends(x, y) @ shape).astype(np.float32), image.shape[1::-1], interpolation=cv2.INTER_CUBIC)
     return np.clip(image * (WHITE / light), 0, 255).astype(np.uint8)
+
+
+@cache
+def bordered_mosaic() -> skia.Image:
+    """The mosaic, clear outside its black border."""
+    inside = np.zeros(mosaic().shape[:2], np.uint8)
+    cv2.fillConvexPoly(inside, np.array(BORDER), 255)
+    rgba = np.dstack([mosaic(), cv2.blur(inside, (EDGE, EDGE))])
+    return skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType, copy=True).withDefaultMipmaps()
 
 
 @cache

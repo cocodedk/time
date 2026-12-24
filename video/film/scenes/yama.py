@@ -16,7 +16,6 @@ from ..stage import (
     picture,
     ramp,
     stars,
-    with_alpha,
 )
 
 PICTURE = "yama.jpg"
@@ -39,9 +38,6 @@ START_R, END_R, END_Y = 1120, 290, 532
 PULL_START, PULL_SECONDS = 0.6, 4.0
 REVEAL_START, REVEAL_SECONDS = 1.7, 2.2
 UNSEEN = 0.07
-PAINTED_BLUE = 0xFF1B2FA0
-# How bright the painted blue is at each share of SKY_R from his head: it sinks into black like a night sky.
-SKY_Y, SKY_R, SKY_FALL = 230, 1150, ((0, 0.72), (0.2, 0.6), (0.4, 0.38), (0.6, 0.18), (0.8, 0.05), (1, 0))
 LIGHT_R, LIGHT_Y = 1050, 440
 # What the photograph shows of black paint is set back to black, then a white lamp lifts the rest.
 PAINT_BLACK, LAMP = 0.07, 0.2
@@ -104,14 +100,6 @@ def draw_wheel(canvas: skia.Canvas, turn: float) -> None:
     canvas.restore()
 
 
-def night(canvas: skia.Canvas, seen: float) -> None:
-    """The painting's own blue behind him."""
-    shares, lights = zip(*SKY_FALL, strict=True)
-    blue = skia.GradientShader.MakeRadial((CIRCLE_X, SKY_Y), SKY_R, [with_alpha(PAINTED_BLUE, v * seen) for v in lights],
-                                          list(shares))
-    canvas.drawPaint(skia.Paint(Shader=blue))
-
-
 def fall_of_light(canvas: skia.Canvas) -> None:
     """A clear white lamp on the wheel and his face; its light dies away along his arms and legs."""
     canvas.drawColor(grey(1 - PAINT_BLACK), skia.BlendMode.kColorBurn)
@@ -131,7 +119,6 @@ def yama(canvas: skia.Canvas, t: float, seconds: float) -> None:
     radius = START_R * (END_R / START_R) ** back * mix(1 + DRIFT, 1 - DRIFT, t / seconds)
     zoom = radius / (wide * WHEEL_RX)
     seen = ramp(t, REVEAL_START, REVEAL_SECONDS)
-    night(canvas, seen)
     stars(canvas, t, 0.8 * seen, seed=11)
     canvas.save()
     camera(canvas, WHEEL_X * wide, WHEEL_Y * high, zoom, CIRCLE_X, mix(CIRCLE_Y, END_Y, back))
