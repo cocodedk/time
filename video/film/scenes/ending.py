@@ -1,4 +1,4 @@
-"""Shots 16 to 20: the old man, and again. The longer scenes live in their own modules."""
+"""Shots 16 to 21: the old man, and again. The longer scenes live in their own modules."""
 
 import skia
 
@@ -8,10 +8,11 @@ from ..stage import clamp, clear, mix, ramp, vignette
 from .brahma import brahma
 from .credits import credits
 from .egg import draw_opening
+from .last_question import last_question
 from .night import flood, wheeling_stars
 from .relief import black_and_white, draw_relief, journey, quiet_corner
 
-__all__ = ["begins_again", "brahma", "credits", "father_time", "triumph"]
+__all__ = ["begins_again", "brahma", "credits", "father_time", "last_question", "triumph"]
 
 # Camera stops: second, focus x, focus y, how much of the picture's width fills the screen, and where the light falls.
 TRIUMPH_PATH = ((0, 0.795, 0.41, 0.38, 0.52), (1.1, 0.735, 0.385, 0.46, 0.53), (2.3, 0.62, 0.375, 0.56, 0.54),

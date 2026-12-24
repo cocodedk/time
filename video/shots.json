@@ -18,5 +18,6 @@
  {"id": 17, "seconds": 9, "scene": "ending.father_time"},
  {"id": 18, "seconds": 9, "scene": "ending.brahma"},
  {"id": 19, "seconds": 10, "scene": "ending.begins_again", "fade_out": false, "caption_until": 7.2},
- {"id": 20, "seconds": 11, "scene": "ending.credits", "fade_in": false}
+ {"id": 20, "seconds": 13, "scene": "ending.last_question", "fade_in": false},
+ {"id": 21, "seconds": 10, "scene": "ending.credits"}
 ]

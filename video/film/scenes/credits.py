@@ -1,4 +1,4 @@
-"""Shot 20: the light shrinks to a spark, the site's address, then who made the pictures and the sounds."""
+"""Shot 21: the site's address, then who made the pictures and the sounds."""
 
 import json
 from functools import cache
@@ -6,19 +6,17 @@ from functools import cache
 import skia
 
 from ..constants import ASSETS_FILE, CIRCLE_X, CIRCLE_Y, GREY, HEIGHT, WIDTH
-from ..stage import clamp, clear, font, mix, ramp, text, with_alpha
-from .night import flood, wheeling_stars
+from ..stage import clear, font, ramp, text, with_alpha
+from .night import wheeling_stars
 
-LIGHT_SECONDS = 1.5
-SPARK_OUT = 0.9
-STARLIGHT, PAGE_STARLIGHT = 0.9, 0.35
+STARLIGHT = 0.35
 SKY_PACE = 0.2
 SOFT_GREY = 0xFFB9BDC4
 
 ADDRESS = "time.cocode.dk"
 ADDRESS_SIZE = 128
-ADDRESS_IN, ADDRESS_OUT = 1.15, 2.9
-PAGE_IN, PAGE_OUT = 3.3, 9.7
+ADDRESS_IN, ADDRESS_OUT = 0.3, 2.2
+PAGE_IN, PAGE_OUT = 2.6, 9.1
 FADE = 0.6
 
 HEADINGS = {"picture": "Pictures", "sound": "Sound"}
@@ -69,11 +67,10 @@ def page(canvas: skia.Canvas, alpha: float) -> None:
 
 
 def credits(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """The light shrinks to a spark, the address takes its place, then one calm page of credits, then darkness."""
+    """The address, then one calm page of credits, then darkness."""
     clear(canvas)
     reading, gone = ramp(t, ADDRESS_OUT, FADE), ramp(t, PAGE_OUT, FADE)
-    wheeling_stars(canvas, t * SKY_PACE, mix(STARLIGHT, PAGE_STARLIGHT, reading) * (1 - gone))
-    flood(canvas, clamp(1 - t / LIGHT_SECONDS) ** 2, 1 - ramp(t, SPARK_OUT, FADE))
+    wheeling_stars(canvas, t * SKY_PACE, STARLIGHT * (1 - gone))
     text(canvas, ADDRESS, CIRCLE_X, CIRCLE_Y + 40, ADDRESS_SIZE, (1 - reading) * ramp(t, ADDRESS_IN, FADE))
     shown = ramp(t, PAGE_IN, FADE) * (1 - gone)
     if shown > 0:

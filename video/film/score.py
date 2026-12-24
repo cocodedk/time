@@ -6,13 +6,14 @@ import numpy as np
 
 from .drums import bell, daf, frame_drum, god_stroke, struck_metal
 from .scenes.kronos import BETWEEN, FIRST_SWALLOWED
+from .scenes.last_question import SECOND_AT
 from .scenes.years import YEARS
 from .shots import load_shots
 from .sound import band, blank, cut, fade, level, put, retune, samples, sustain
 from .voices import Note, bowed, choir_line, chord, ney_call, ney_line, sing, swell
 
 START = {shot.id: shot.start for shot in load_shots()}
-END = START[20] + load_shots()[-1].seconds
+END = START[21] + load_shots()[-1].seconds
 GOD_LATE = 0.4  # a god's stroke falls this long after the cut; the beat of chapters 1 to 3 follows it
 BREAK = START[16] - 0.7  # Thor's lightning
 EGG_OPENS = START[20] - 2  # shot 19: the crack is wide and the light pours out
@@ -172,7 +173,9 @@ def old_man(mix: Mix) -> None:
 
 
 def again(mix: Mix) -> None:
-    """Chapter 6: the recorded choir walks home by itself, and as the egg opens it reaches the major chord at last."""
+    """Chapter 6: the recorded choir walks home by itself, and as the egg opens it reaches the major chord at last.
+
+    Then the low breath of the beginning, and one bell for the last question."""
     way = EGG_OPENS - START[18]
     home = chord("homeward")
     home = home[len(home) - samples(way) :]
@@ -186,3 +189,6 @@ def again(mix: Mix) -> None:
     put(mix.strokes, god_stroke(), EGG_OPENS, 1.0)
     put(mix.strokes, bell(69), EGG_OPENS, 0.3, 0.3)
     put(mix.strokes, bell(81), EGG_OPENS, 0.12, -0.3)
+    breath = swell(murk(9, 70, 1100), ((0, 0), (4, 1), (6, 1), (9, 0)))
+    put(mix.voices, breath, START[20] + 3, 0.35)
+    put(mix.strokes, bell(57), START[20] + SECOND_AT, 0.5)

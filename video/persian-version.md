@@ -4,7 +4,7 @@ The same film: same pictures, same length, same music. Only the words change.
 
 ## Narration: yes, in both versions, in a real person's voice
 
-- **It fits.** The English captions are 228 words, about 105 seconds of calm speech in a 180-second film. The longest line needs
+- **It fits.** The English captions are 228 words, about 105 seconds of calm speech in a 192-second film. The longest line needs
   about 8 seconds and its shot lasts 10. The gaps stay for the music.
 - **It frees the eyes.** Now the viewer has to choose between reading and looking at the picture.
 - **It helps on YouTube.** YouTube names picture slideshows with little or no narration as something it may refuse to pay for
@@ -41,6 +41,7 @@ The film takes its words from `words.fa.json`, so a change is made there and her
 | 17 | پدر زمان | پدر زمان خدایی باستانی نیست. او از کرونوس و داسش پدید آمد. |
 | 18 | برهما | یک روز از زندگی برهما ۴٬۳۲۰٬۰۰۰٬۰۰۰ سال است. |
 | 19 | | او صد سال از این روزها می‌زید. سپس همه‌چیز از نو آغاز می‌شود. |
+| 20 | زمان را که ساخت؟ و سازندگانش را که ساخت؟ | |
 
 Two lines differ from the English on purpose. Shot 5 names Zurvan, because Iranian viewers may know him. Shot 15 explains the
 English word, because the Persian name for Thursday has nothing to do with Thor.

@@ -10,7 +10,7 @@ from video.film.shots import load_shots
 
 def test_shots_fill_the_film_without_gaps():
     shots = load_shots()
-    assert [s.id for s in shots] == list(range(1, 21))
+    assert [s.id for s in shots] == list(range(1, 22))
     assert all(a.start + a.seconds == b.start for a, b in pairwise(shots))
     assert shots[-1].start + shots[-1].seconds == FILM_SECONDS
 

@@ -1,8 +1,8 @@
-# Video script: "The makers of time" (3:00)
+# Video script: "The makers of time" (3:12)
 
 **Idea:** almost every culture gave time a face. The film meets those gods in turn: the ones who came first, the ones who
 keep time, the ones who devour it, and the ones who rule a single day. It ends where it began, because in the last story
-time starts again.
+time starts again. Then the first question comes back with a second one, and the film leaves it open.
 
 **Form:** no narrator yet (see `persian-version.md`). Old pictures of the gods, modelled and drawn scenes for what no
 picture shows, music, and one small caption at a time.
@@ -72,15 +72,17 @@ ticking clock and no slowly rising string pattern, so it does not sound like *In
 | 16 | 2:12 | 9 s | [gods-and-personifications-of-time-3](../site/img/gods-and-personifications-of-time-3.webp) | follow the stags from left to right | In this tapestry, Time drives his chariot over Fame. |
 | 17 | 2:21 | 9 s | [gods-and-personifications-of-time-1](../site/img/gods-and-personifications-of-time-1.webp) | tilt down from the eagle to the scythe | Father Time is not an ancient god. He grew out of Kronos and his sickle. |
 
-## 6. And again (2:30 to 3:00)
+## 6. And again (2:30 to 3:12)
 
-**Music:** The choir returns and swells to one last great chord as the egg opens, one drum beat, then silence.
+**Music:** The choir returns and swells to one last great chord as the egg opens, one drum beat, then silence. Under the last
+question, the low breath of the beginning and one stroke of a temple bell.
 
 | # | Start | Length | Picture | Movement | Caption |
 |---|---|---|---|---|---|
 | 18 | 2:30 | 9 s | SCULPTURE: Brahma, before a drawn sun | a whole day passes behind him | One day of the god Brahma lasts 4,320,000,000 years. |
 | 19 | 2:39 | 10 s | MADE: night, then the egg from the start | it cracks and white light breaks out | He lives a hundred years of such days. Then everything begins again. |
-| 20 | 2:49 | 11 s | END CARD | text only | time.cocode.dk, then picture credits |
+| 20 | 2:49 | 13 s | MADE: the egg in the dark, whole again | the light sinks to a spark and goes out; the lamp of shot 1 passes and goes out | Who made time? And who made its makers? |
+| 21 | 3:02 | 10 s | END CARD | text only | time.cocode.dk, then picture credits |
 
 ## Before it is made
 

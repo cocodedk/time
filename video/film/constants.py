@@ -25,7 +25,7 @@ FILM = OUT / "makers-of-time.mp4"
 CREDITS = BUILD / "credits.txt"
 
 WIDTH, HEIGHT, FPS = 1920, 1080, 30
-FILM_SECONDS = 180
+FILM_SECONDS = 192
 
 # The circle that every round thing in the film shares: egg, ring, wheel, stone, sun.
 CIRCLE_X, CIRCLE_Y, CIRCLE_R = 960, 500, 380
