@@ -1,24 +1,22 @@
 """Shot 11: Yama holds the wheel of life, and it turns inside his grip."""
 
-import math
 from functools import cache
 
 import cv2
 import numpy as np
 import skia
 
-from ..constants import CIRCLE_X, CIRCLE_Y, HEIGHT, MASKS
+from ..constants import CIRCLE_X, CIRCLE_Y, MASKS
 from ..stage import (
     SMOOTH,
     camera,
     clear,
     cutout,
-    glow,
     mix,
     picture,
     ramp,
-    star_field,
     stars,
+    with_alpha,
 )
 
 PICTURE = "yama.jpg"
@@ -42,12 +40,12 @@ PULL_START, PULL_SECONDS = 0.6, 4.0
 REVEAL_START, REVEAL_SECONDS = 1.7, 2.2
 UNSEEN = 0.07
 PAINTED_BLUE = 0xFF1B2FA0
-WARM, NEUTRAL = 0xFFB49A7C, 0xFF808080
-LIGHT_R, LIGHT_Y = 1050, 420
-HEAD_Y, GLOW_R = 230, 1000
+# How bright the painted blue is at each share of SKY_R from his head: it sinks into black like a night sky.
+SKY_Y, SKY_R, SKY_FALL = 230, 1150, ((0, 0.72), (0.2, 0.6), (0.4, 0.38), (0.6, 0.18), (0.8, 0.05), (1, 0))
+LIGHT_R, LIGHT_Y = 1050, 440
+# What the photograph shows of black paint is set back to black, then a white lamp lifts the rest.
+PAINT_BLACK, LAMP = 0.07, 0.2
 DRIFT = 0.025
-EMBERS, EMBER_SEED, EMBER_RISE, EMBER_SWAY = 70, 12, 38, 18
-EMBER_R, EMBER_LIGHT = 9, 0xFFFF9A40
 
 
 @cache
@@ -106,20 +104,21 @@ def draw_wheel(canvas: skia.Canvas, turn: float) -> None:
     canvas.restore()
 
 
-def embers(canvas: skia.Canvas, t: float, alpha: float) -> None:
-    """Sparks that rise slowly behind him."""
-    for x, y, size, phase in star_field(EMBER_SEED, EMBERS):
-        height = (y - t * EMBER_RISE * size) % HEIGHT
-        fade = alpha * math.sin(math.pi * height / HEIGHT) * (0.6 + 0.4 * math.sin(phase + t * 2))
-        glow(canvas, x + EMBER_SWAY * math.sin(phase + t * 0.6), height, min(4 * size, EMBER_R), EMBER_LIGHT, fade)
+def night(canvas: skia.Canvas, seen: float) -> None:
+    """The painting's own blue behind him."""
+    shares, lights = zip(*SKY_FALL, strict=True)
+    blue = skia.GradientShader.MakeRadial((CIRCLE_X, SKY_Y), SKY_R, [with_alpha(PAINTED_BLUE, v * seen) for v in lights],
+                                          list(shares))
+    canvas.drawPaint(skia.Paint(Shader=blue))
 
 
 def fall_of_light(canvas: skia.Canvas) -> None:
-    """Warm light on the wheel and his face that dies away along his arms and legs."""
-    warm = skia.GradientShader.MakeRadial((CIRCLE_X, CIRCLE_Y), LIGHT_R, [WARM, NEUTRAL])
-    canvas.drawPaint(skia.Paint(Shader=warm, BlendMode=skia.BlendMode.kOverlay))
-    dark = skia.GradientShader.MakeRadial((CIRCLE_X, LIGHT_Y), LIGHT_R, [0, 0, 0xC4000000, 0xF6000000],
-                                          [0, 0.35, 0.64, 0.9])
+    """A clear white lamp on the wheel and his face; its light dies away along his arms and legs."""
+    canvas.drawColor(grey(1 - PAINT_BLACK), skia.BlendMode.kColorBurn)
+    lamp = skia.GradientShader.MakeRadial((CIRCLE_X, LIGHT_Y), LIGHT_R, [grey(LAMP), grey(LAMP), grey(0)], [0, 0.4, 1])
+    canvas.drawPaint(skia.Paint(Shader=lamp, BlendMode=skia.BlendMode.kColorDodge))
+    dark = skia.GradientShader.MakeRadial((CIRCLE_X, LIGHT_Y), LIGHT_R, [0, 0, 0xB0000000, 0xF6000000],
+                                          [0, 0.4, 0.68, 0.95])
     canvas.drawPaint(skia.Paint(Shader=dark))
 
 
@@ -132,9 +131,8 @@ def yama(canvas: skia.Canvas, t: float, seconds: float) -> None:
     radius = START_R * (END_R / START_R) ** back * mix(1 + DRIFT, 1 - DRIFT, t / seconds)
     zoom = radius / (wide * WHEEL_RX)
     seen = ramp(t, REVEAL_START, REVEAL_SECONDS)
+    night(canvas, seen)
     stars(canvas, t, 0.8 * seen, seed=11)
-    glow(canvas, CIRCLE_X, HEAD_Y, GLOW_R, PAINTED_BLUE, 0.5 * seen)
-    embers(canvas, t, seen)
     canvas.save()
     camera(canvas, WHEEL_X * wide, WHEEL_Y * high, zoom, CIRCLE_X, mix(CIRCLE_Y, END_Y, back))
     body = skia.Paint(ColorFilter=skia.ColorFilters.Blend(grey(mix(UNSEEN, 1, seen)), skia.BlendMode.kModulate))

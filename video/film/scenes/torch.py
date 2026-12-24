@@ -1,6 +1,5 @@
-"""Torchlight on a stone relief: shape read from the photograph's own shading, then lit again by a moving flame."""
+"""A white light on a stone relief: shape read from the photograph's own shading, then lit again by a moving lamp."""
 
-import math
 from functools import cache
 
 import cv2
@@ -14,39 +13,38 @@ RELIEF = "lion.jpg"
 MASK = "07-slab.png"
 PLASTER_VALUE, PLASTER_COLOUR = 196, 24  # brighter and greyer than this is modern plaster
 PLASTER_REACH = 25  # pixels around a repair from which its colour is taken
-BEARD_PLASTER = (0.551, 0.246, 0.007, 0.012)  # a chip of plaster: centre and half size
+BEARD_PLASTER = (0.551, 0.246, 0.008, 0.014)  # a chip of plaster: centre and half size
+BEARD_STONE = (0.007, 0.018)  # how far right and down the stone lies that covers the chip
 DETAIL = ((1.5, 5, 0.35), (5, 16, 1.0), (16, 50, 2.2))  # blur sizes in pixels, and how deep that layer is cut
 RELIEF_DEPTH = 0.062
 FLATTEN = 0.15  # how much of the photograph's own light is taken out of the stone
 CARVING, CARVING_REACH = 1.55, 28  # the photograph's own light and dark, made stronger within this many pixels
-STONE = np.array([0.98, 0.90, 0.80], np.float32)
 
-TORCH = """
+LAMP = """
 uniform shader stone;
 uniform shader shape;
-uniform float3 torch;
+uniform float3 lamp;
 uniform float reach;
 uniform float power;
 half4 main(float2 p) {
     half4 s = shape.eval(p);
     half3 normal = normalize(s.rgb * 2 - 1);
-    float3 away = float3(torch.xy - p, torch.z);
+    float3 away = float3(lamp.xy - p, lamp.z);
     float distance = length(away);
     float3 ray = away / distance;
     float fall = 1 / (1 + pow(distance / reach, 3.0));
     float facing = clamp(dot(float3(normal), ray) / (ray.z + 0.12), 0.06, 1.9);  // against a flat stone
     float shine = pow(max(dot(float3(normal), normalize(ray + float3(0, 0, 1))), 0), 24.0) * 0.10;
-    half3 flame = mix(half3(0.95, 0.28, 0.06), half3(1.0, 0.72, 0.40), half(fall));
-    half3 lit = (stone.eval(p).rgb * half(facing * (0.35 + 0.65 * ray.z)) + half(shine)) * flame * half(fall * power);
+    half3 lit = (stone.eval(p).rgb * half(facing * (0.35 + 0.65 * ray.z)) + half(shine)) * half(fall * power);
     lit = 1 - exp(-lit);
-    return half4(lit * s.a, 1);
+    return half4(lit * smoothstep(0.4, 1.0, s.a), 1);
 }
 """
 
 
 @cache
 def effect() -> skia.RuntimeEffect:
-    return skia.RuntimeEffect.MakeForShader(TORCH)
+    return skia.RuntimeEffect.MakeForShader(LAMP)
 
 
 def as_image(pixels: np.ndarray, alpha: np.ndarray) -> skia.Image:
@@ -58,11 +56,15 @@ def as_image(pixels: np.ndarray, alpha: np.ndarray) -> skia.Image:
 def without_plaster(image: np.ndarray) -> np.ndarray:
     """Paints over the white repairs, so that only old stone catches the light."""
     height, width = image.shape[:2]
+    x, y, half_wide, half_high = BEARD_PLASTER
+    chip = np.zeros((height, width), np.float32)
+    cv2.ellipse(chip, (int(x * width), int(y * height)), (int(half_wide * width), int(half_high * height)), 25, 0, 360,
+                1, -1)
+    chip = cv2.GaussianBlur(chip, (0, 0), 1.5)[:, :, None]
+    beard = np.roll(image, (-int(BEARD_STONE[1] * height), -int(BEARD_STONE[0] * width)), (0, 1))
+    image = (image * (1 - chip) + beard * chip).astype(np.uint8)
     small = cv2.GaussianBlur(image, (0, 0), 1)
     white = ((small.min(2) > PLASTER_VALUE) & (np.ptp(small, axis=2) < PLASTER_COLOUR)).astype(np.uint8)
-    x, y, half_wide, half_high = BEARD_PLASTER
-    cv2.ellipse(white, (int(x * width), int(y * height)), (int(half_wide * width), int(half_high * height)), 0, 0, 360,
-                1, -1)
     cover = cv2.GaussianBlur(cv2.dilate(white, np.ones((5, 5), np.uint8)).astype(np.float32), (0, 0), 1.5)[:, :, None]
     old = cv2.medianBlur(image, PLASTER_REACH)
     grain = image.astype(np.float32) - cv2.GaussianBlur(image, (0, 0), 3)
@@ -86,23 +88,18 @@ def relief() -> tuple[skia.Image, skia.Image]:
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
     around = cv2.GaussianBlur(light, (0, 0), CARVING_REACH)
     carved = np.clip(cv2.GaussianBlur(light, (0, 0), 0.8) / around, 0.1, 2) ** (CARVING - 1)
-    even = image * (carved / (around / light.mean()) ** FLATTEN)[:, :, None] * STONE
+    even = image * (carved / (around / light.mean()) ** FLATTEN)[:, :, None]
     return as_image(even, np.full_like(mask, 255)), as_image(normal * 127.5 + 127.5, mask)
 
 
-def flicker(t: float) -> float:
-    """A slow, uneven breathing of the flame around 1."""
-    return 1 + 0.05 * math.sin(t * 5.1) + 0.04 * math.sin(t * 8.3 + 1) + 0.03 * math.sin(t * 2.3 + 2)
-
-
-def torchlit(canvas: skia.Canvas, x: float, y: float, height: float, reach: float, power: float) -> None:
-    """Draws the relief at (0, 0) lit by a flame at (x, y), `height` in front of it, all in picture pixels."""
+def lit_relief(canvas: skia.Canvas, x: float, y: float, height: float, reach: float, power: float) -> None:
+    """Draws the relief at (0, 0) lit by a lamp at (x, y), `height` in front of it, all in picture pixels."""
     stone, shape = relief()
     builder = skia.RuntimeShaderBuilder(effect())
     clamp = skia.TileMode.kClamp
     builder.setChild("stone", stone.makeShader(clamp, clamp, SMOOTH))
     builder.setChild("shape", shape.makeShader(clamp, clamp, SMOOTH))
-    builder.setUniform("torch", [x, y, height])
+    builder.setUniform("lamp", [x, y, height])
     builder.setUniform("reach", reach)
     builder.setUniform("power", power)
     canvas.drawRect(skia.Rect(0, 0, stone.width(), stone.height()), skia.Paint(Shader=builder.makeShader()))

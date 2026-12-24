@@ -1,21 +1,23 @@
-"""Shot 20: the light shrinks back behind the site's address, then who made the pictures and the sounds."""
+"""Shot 20: the light shrinks to a spark, the site's address, then who made the pictures and the sounds."""
 
 import json
 from functools import cache
 
 import skia
 
-from ..constants import ASSETS_FILE, CIRCLE_X, CIRCLE_Y, HEIGHT, LINE, WIDTH
-from ..stage import clamp, clear, font, mix, ramp, stars, text, with_alpha
-from .night import flood
+from ..constants import ASSETS_FILE, CIRCLE_X, CIRCLE_Y, GREY, HEIGHT, WIDTH
+from ..stage import clamp, clear, font, mix, ramp, text, with_alpha
+from .night import flood, wheeling_stars
 
-LIGHT_SECONDS = 1.2
-GLOW_ALPHA = 0.24
-STARLIGHT = 0.4
+LIGHT_SECONDS = 1.5
+SPARK_OUT = 0.9
+STARLIGHT, PAGE_STARLIGHT = 0.9, 0.35
+SKY_PACE = 0.2
+SOFT_GREY = 0xFFB9BDC4
 
 ADDRESS = "time.cocode.dk"
 ADDRESS_SIZE = 128
-ADDRESS_IN, ADDRESS_OUT = 0.7, 2.9
+ADDRESS_IN, ADDRESS_OUT = 1.15, 2.9
 PAGE_IN, PAGE_OUT = 3.3, 9.7
 FADE = 0.6
 
@@ -50,30 +52,29 @@ def columns() -> tuple[float, float, float]:
 
 
 def page(canvas: skia.Canvas, alpha: float) -> None:
-    """Every credit on one page: each heading beside its lines, with a fine gold rule between them."""
+    """Every credit on one page: each heading beside its lines, with a fine grey rule between them."""
     heading_x, title_x, maker_x = columns()
     lines, capitals = sum(len(credit_lines(kind)) for kind in HEADINGS), LINE_SIZE * CAPITALS
     y = (HEIGHT + capitals - (lines - 1) * LINE_STEP - (len(HEADINGS) - 1) * GROUP_GAP) / 2
     for kind, heading in HEADINGS.items():
         rows = credit_lines(kind)
-        text(canvas, heading, heading_x, y, HEADING_SIZE, alpha, centered=False, italic=True, color=LINE)
+        text(canvas, heading, heading_x, y, HEADING_SIZE, alpha, centered=False, italic=True, color=SOFT_GREY)
         rule = skia.Rect.MakeXYWH(title_x - RULE_GAP, y - capitals, 1.5, (len(rows) - 1) * LINE_STEP + capitals)
-        canvas.drawRect(rule, skia.Paint(Color=with_alpha(LINE, 0.7 * alpha), AntiAlias=True))
+        canvas.drawRect(rule, skia.Paint(Color=with_alpha(GREY, alpha), AntiAlias=True))
         for title, maker in rows:
             text(canvas, title, title_x, y, LINE_SIZE, alpha, centered=False)
-            text(canvas, maker, maker_x, y, LINE_SIZE, alpha, centered=False, italic=True)
+            text(canvas, maker, maker_x, y, LINE_SIZE, alpha, centered=False, italic=True, color=SOFT_GREY)
             y += LINE_STEP
         y += GROUP_GAP
 
 
 def credits(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """The light becomes a glow behind the address, then one calm page of credits, then darkness."""
+    """The light shrinks to a spark, the address takes its place, then one calm page of credits, then darkness."""
     clear(canvas)
-    stars(canvas, t, STARLIGHT * (1 - ramp(t, PAGE_OUT, FADE)))
-    address = 1 - ramp(t, ADDRESS_OUT, FADE)
-    gone = clamp(t / LIGHT_SECONDS)
-    flood(canvas, (1 - gone) ** 2, mix(1, GLOW_ALPHA, gone ** 2) * address)
-    text(canvas, ADDRESS, CIRCLE_X, CIRCLE_Y + 40, ADDRESS_SIZE, address * ramp(t, ADDRESS_IN, FADE))
-    shown = ramp(t, PAGE_IN, FADE) * (1 - ramp(t, PAGE_OUT, FADE))
+    reading, gone = ramp(t, ADDRESS_OUT, FADE), ramp(t, PAGE_OUT, FADE)
+    wheeling_stars(canvas, t * SKY_PACE, mix(STARLIGHT, PAGE_STARLIGHT, reading) * (1 - gone))
+    flood(canvas, clamp(1 - t / LIGHT_SECONDS) ** 2, 1 - ramp(t, SPARK_OUT, FADE))
+    text(canvas, ADDRESS, CIRCLE_X, CIRCLE_Y + 40, ADDRESS_SIZE, (1 - reading) * ramp(t, ADDRESS_IN, FADE))
+    shown = ramp(t, PAGE_IN, FADE) * (1 - gone)
     if shown > 0:
         page(canvas, shown)

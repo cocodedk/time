@@ -1,4 +1,4 @@
-"""A long row of lit years: small engraved suns, each with twelve strokes for its months."""
+"""The years of Kronos: a row of small white-yellow suns that go out as his sickle meets them."""
 
 import math
 from functools import cache
@@ -6,84 +6,92 @@ from functools import cache
 import numpy as np
 import skia
 
-from ..constants import EMBER, GREY, LINE, WIDTH
-from ..stage import SMOOTH, bright_line, clamp, ease, glow, mix, with_alpha
+from ..constants import FPS, WHITE
+from ..solid.sickle_path import BETWEEN, FIRST_SWALLOWED, YEARS, swallowed
+from ..stage import SMOOTH, clamp, ease, mix, with_alpha
 
-YEARS, FIRST_X, STEP = 9, 200, 190
-ROW_Y, ROW_SAG = 560, 46
-SUN_R, SHEET_R, SHEET_SCALE = 34, 96, 2
-MONTHS = 12
-CORE_R, CORE = 23, (0xFFFFF4E0, 0xFFFFE0AC, 0xFFF0AE50)
-FAR_ROWS = ((432, 0.42, 21, 0.6), (362, 0.24, 37, 0.42), (322, 0.14, 63, 0.3))
-SWALLOW_SECONDS = 0.55
-PULL = 90
-LAMP = 0xFFE09A3C
-SPARKS = 14
+SUN_R = 30
+# The painted sun: the disc's radius and the whole sheet's half side, in pixels of the sheet.
+DISC, HALF = 110, 480
+LIMB, CENTRE = (255, 214, 92), (255, 253, 240)
+CORONA = (255, 247, 220)
+# Two lights around the disc: (strength at the limb, how far it reaches in sun radii).
+HALO, RAYS, STREAKS = (0.62, 0.12), (0.3, 0.5), 34
+CELLS, CELL_DEPTH = 14, 0.07
+CINDER_LIGHT, CINDER_LEFT = 0.3, 0.4
+TURN = 4.0
+KINDLED = 4  # a sun shows its full light long before its full size
 
-
-def year_x(i: int) -> float:
-    return FIRST_X + i * STEP
-
-
-def row_y(x: float) -> float:
-    """The row hangs a little, like lamps on a chain."""
-    return ROW_Y + ROW_SAG * (1 - ((x - WIDTH / 2) / (WIDTH / 2)) ** 2)
+SPARKS, SPARK_SECONDS, SPARK_FALL = 44, 0.5, 900
+SPARK_SPEED, SPARK_TAIL = (120, 1000), 1.2 / FPS
+SPARK_COLOR = 0xFFFFE9A8
 
 
-def soft_glow(canvas: skia.Canvas, x: float, y: float, radius: float, color: int, alpha: float) -> None:
-    """A light that dies away without an edge, so that neighbours melt together."""
-    stops = (0, 0.12, 0.25, 0.4, 0.6, 0.8, 1)
-    colors = [with_alpha(color, alpha * (1 - s) ** 3) for s in stops]
-    shader = skia.GradientShader.MakeRadial((x, y), radius, colors, list(stops))
-    canvas.drawCircle(x, y, radius, skia.Paint(Shader=shader, BlendMode=skia.BlendMode.kPlus))
+def cloud(size: int, cell: int, seed: int) -> np.ndarray:
+    """Soft noise from 0 to 1 over a square, `cell` pixels to a grain."""
+    grain = np.random.default_rng(seed).integers(0, 256, (size // cell + 2, size // cell + 2), np.uint8)
+    small = skia.Image.fromarray(np.repeat(grain[:, :, None], 4, axis=2).copy(), colorType=skia.kRGBA_8888_ColorType)
+    big = small.resize(size, size, skia.SamplingOptions(skia.CubicResampler.CatmullRom()))
+    return big.toarray(colorType=skia.kRGBA_8888_ColorType)[:, :, 0] / 255
 
 
-def ray(angle: float, near: float, far: float, bend: float) -> skia.Path:
-    """One flame-shaped ray."""
-    c, s = math.cos(angle), math.sin(angle)
-
-    def at(r: float, off: float) -> tuple[float, float]:
-        return c * r - s * off, s * r + c * off
-
-    path = skia.Path().moveTo(*at(near, -5))
-    path.cubicTo(*at(mix(near, far, 0.4), -6 + bend), *at(mix(near, far, 0.7), bend), *at(far, 0))
-    path.cubicTo(*at(mix(near, far, 0.7), 2 + bend), *at(mix(near, far, 0.4), 6 + bend), *at(near, 5))
-    return path
+def sheet(rgb: np.ndarray, alpha: np.ndarray) -> skia.Image:
+    """An image with its colours already multiplied by alpha."""
+    rgba = np.concatenate([rgb * alpha[:, :, None], alpha[:, :, None] * 255], axis=2).clip(0, 255).astype(np.uint8)
+    info = skia.ImageInfo.Make(HALF * 2, HALF * 2, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
+    return skia.Image.MakeRasterCopy(skia.Pixmap(info, rgba, HALF * 8)).withDefaultMipmaps()
 
 
 @cache
-def sun_sheet(lit: bool) -> skia.Image:
-    """One year, lit in gold or left as cold ash."""
-    size = SHEET_R * 2 * SHEET_SCALE
-    surface = skia.Surface.MakeRasterN32Premul(size, size)
-    canvas = surface.getCanvas()
-    canvas.scale(SHEET_SCALE, SHEET_SCALE)
-    canvas.translate(SHEET_R, SHEET_R)
-    color, alpha = (LINE, 1.0) if lit else (GREY, 0.3)
-    for r, width in ((SUN_R * 0.76, 1.6), (SUN_R, 2.4)):
-        bright_line(canvas, skia.Path.Circle(0, 0, r), width, alpha=alpha, color=color)
-    for month in range(MONTHS):
-        angle = month * math.tau / MONTHS
-        c, s = math.cos(angle), math.sin(angle)
-        bright_line(canvas, skia.Path().moveTo(c * SUN_R * 0.76, s * SUN_R * 0.76).lineTo(c * SUN_R * 0.96, s * SUN_R * 0.96),
-                  1.8, alpha=alpha, color=color)
-        long = month % 2 == 0
-        bright_line(canvas, ray(angle, SUN_R + 5, SUN_R + (36 if long else 22), 5 if long else 0), 1.5, alpha=alpha,
-                  color=color)
-    if lit:
-        core = skia.GradientShader.MakeRadial((0, 0), CORE_R, list(CORE), [0, 0.5, 1])
-        canvas.drawCircle(0, 0, CORE_R, skia.Paint(Shader=core, AntiAlias=True))
-    return surface.makeImageSnapshot().withDefaultMipmaps()
+def surface() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Across the sheet: distance in sun radii, angle, how solid the disc is, and how squarely it faces us."""
+    y, x = (np.mgrid[0:HALF * 2, 0:HALF * 2] - HALF + 0.5) / DISC
+    far = np.hypot(x, y)
+    return far, np.arctan2(y, x), np.clip((1 - far) * DISC * 0.5 + 0.5, 0, 1), np.sqrt(np.clip(1 - far**2, 0, 1))
 
 
-def stamp(canvas: skia.Canvas, lit: bool, x: float, y: float, scale: float, alpha: float, turn: float = 0) -> None:
+@cache
+def burning() -> skia.Image:
+    """A lit year: a white disc, yellow at its limb and faintly mottled, in a corona that dies away quickly."""
+    far, angle, disc, facing = surface()
+    mottle = 1 - CELL_DEPTH * cloud(HALF * 2, CELLS, 3) * (1 - 0.5 * facing)
+    face = (np.array(LIMB) + (np.array(CENTRE) - np.array(LIMB)) * facing[:, :, None] ** 0.7) * mottle[:, :, None]
+    rays = np.interp(angle, np.linspace(-math.pi, math.pi, STREAKS + 1),
+                     np.append(ray := np.random.default_rng(8).uniform(0.7, 1.25, STREAKS), ray[0]))
+    away = np.clip(far - 1, 0, None)
+    corona = HALO[0] * np.exp(-away / HALO[1]) + RAYS[0] * np.exp(-away / (RAYS[1] * rays))
+    corona *= np.clip((HALF / DISC - far) / 2, 0, 1) ** 2
+    alpha = disc + (1 - disc) * corona
+    return sheet(face * disc[:, :, None] + np.array(CORONA) * (1 - disc[:, :, None]), alpha)
+
+
+@cache
+def cinder() -> skia.Image:
+    """A year that has gone out: a cold grey ball. The years still burning on its right light its edge."""
+    far, angle, disc, facing = surface()
+    rough = 0.6 + 0.4 * cloud(HALF * 2, CELLS, 6)
+    light = CINDER_LIGHT * (0.15 + np.clip(far * np.cos(angle), 0, 1) ** 2 * (1 - 0.6 * facing)) * rough
+    return sheet(np.repeat((light * 255)[:, :, None], 3, axis=2), disc)
+
+
+def stamp(canvas: skia.Canvas, image: skia.Image, x: float, y: float, radius: float, alpha: float,
+          turn: float = 0) -> None:
     canvas.save()
     canvas.translate(x, y)
     canvas.rotate(turn)
-    canvas.scale(scale, scale)
-    canvas.drawImageRect(sun_sheet(lit), skia.Rect(-SHEET_R, -SHEET_R, SHEET_R, SHEET_R), SMOOTH,
-                         skia.Paint(Alphaf=clamp(alpha)))
+    canvas.scale(radius / DISC, radius / DISC)
+    canvas.drawImage(image, -HALF, -HALF, SMOOTH, skia.Paint(Alphaf=clamp(alpha)))
     canvas.restore()
+
+
+def draw_year(canvas: skia.Canvas, i: int, t: float, place: tuple[float, float, float, float], gone: float) -> None:
+    """Year `i` at `place` (x, y, size, how lit); `gone` is how far it has gone out."""
+    x, y, size, lit = place
+    lamps = mix(1, CINDER_LEFT, ease(swallowed(YEARS - 1, t)))
+    stamp(canvas, cinder(), x, y, SUN_R * size, lit * ease(gone * 2) * lamps)
+    if lit > 0 and gone < 1:
+        breath = 1 + 0.02 * math.sin(t * 2.1 + i * 1.7)
+        stamp(canvas, burning(), x, y, SUN_R * size * breath * lit * (1 - gone**2), lit * KINDLED, i * 40 + t * TURN)
 
 
 @cache
@@ -91,32 +99,18 @@ def spark_table() -> np.ndarray:
     return np.random.default_rng(5).uniform(0, 1, (YEARS, SPARKS, 4))
 
 
-def draw_year(canvas: skia.Canvas, i: int, t: float, place: tuple[float, float, float, float], gone: float) -> None:
-    """Year `i` at `place` (x, y, size, how lit); `gone` is how far it has been swallowed."""
-    x, y, size, lit = place
-    stamp(canvas, False, x, y, size, lit * ease(gone * 1.4))
-    left = lit * (1 - ease(gone))
-    if left > 0:
-        breath = 1 + 0.05 * math.sin(t * 2.1 + i * 1.7)
-        pulled = x - PULL * gone * gone
-        soft_glow(canvas, pulled, y, 330 * size * breath * mix(0.4, 1, left), LAMP, 0.5 * left)
-        stamp(canvas, True, pulled, y, size * mix(0.25, 1, left), left, t * 6)
-    if 0 < gone < 1:
-        for reach, height, grain, late in spark_table()[i]:
-            age = clamp((gone - late * 0.3) / 0.7)
-            away = ease(age) * (60 + 230 * reach)
-            glow(canvas, x - away, y + (height - 0.5) * 70 * (1 - age * 0.6), 3 + 6 * grain,
-                 EMBER if grain > 0.6 else LINE, math.sin(math.pi * age))
-
-
-def draw_far_years(canvas: skia.Canvas, t: float, lit: float, mouth_x: float) -> None:
-    """The years behind the first row, rank upon rank, out as soon as the mouth has passed."""
-    for base, scale, count, strength in FAR_ROWS:
-        for i in range(count):
-            x = (i + 0.5) * WIDTH / count
-            flicker = 0.8 + 0.2 * math.sin(i * 2.4 + count + t * 1.7)
-            alive = lit * ease((x - mouth_x) / 150) * flicker
-            y = base + (row_y(x) - ROW_Y) * scale
-            if alive > 0:
-                soft_glow(canvas, x, y, 260 * scale, LAMP, 0.7 * strength * alive)
-                stamp(canvas, True, x, y, scale, strength * alive)
+def draw_sparks(canvas: skia.Canvas, i: int, t: float, x: float, y: float) -> None:
+    """The sparks that the iron strikes from year `i`: thrown on ahead of the edge, they fall and die."""
+    age = t - FIRST_SWALLOWED - i * BETWEEN
+    if not 0 < age < SPARK_SECONDS:
+        return
+    for speed, angle, height, life in spark_table()[i]:
+        left = 1 - age / (SPARK_SECONDS * mix(0.4, 1, life))
+        if left <= 0:
+            continue
+        fast, up = mix(*SPARK_SPEED, speed * speed), (angle - 0.5) * 2.4
+        points = [(x + math.cos(up) * fast * s, y + (height - 0.5) * SUN_R + math.sin(up) * fast * s
+                   + SPARK_FALL * s * s / 2) for s in (max(0, age - SPARK_TAIL), age)]
+        paint = skia.Paint(Color=with_alpha(WHITE if left > 0.6 else SPARK_COLOR, left), AntiAlias=True,
+                           StrokeWidth=0.7 + 1.3 * life, StrokeCap=skia.Paint.kRound_Cap)
+        canvas.drawLine(*points[0], *points[1], paint)

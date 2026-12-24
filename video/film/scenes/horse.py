@@ -1,144 +1,187 @@
-"""Shot 4: Time as a horse of stars whose stars open like eyes. The horse runs to the right."""
+"""Shot 4: Time as a horse of stars whose stars open like eyes. The horse gallops to the right."""
 
 import math
+from functools import cache
 
+import cv2
 import numpy as np
 import skia
 
-from ..constants import GREY, LINE, NIGHT_BLUE, WHITE
-from ..stage import camera, clear, glow, mix, ramp, stars, with_alpha
-from .horse_eyes import Bare, eye, star_places, tiny_eyes
+from ..constants import HEIGHT, LINE, WHITE, WIDTH
+from ..stage import camera, clear, mix, ramp, with_alpha
+from .horse_eyes import draw_eyes, seats
+from .horse_shape import (
+    FAR_PARTS,
+    NEAR_PARTS,
+    TRUNK_JOINTS,
+    Flesh,
+    Part,
+    dust,
+    moved,
+    running,
+)
 from .ink import Points, nib, polygon, shining, smooth
 
-# The camera starts on the whole horse and moves in on its shoulder as the eyes open: zoom, x, y.
-FAR, NEAR = (1.42, 500, 262), (1.66, 590, 262)
+# The camera starts on the whole horse and moves in on its neck and shoulder as the eyes open: zoom, x, y.
+FAR, NEAR = (1.42, 500, 262), (1.82, 655, 242)
 HORSE_AT = (985, 440)
-BODY: Points = (
-    (262, 226), (290, 202), (330, 190), (375, 196), (430, 211), (490, 211), (535, 196), (572, 176), (610, 144), (652, 102),
-    (696, 66), (736, 46), (744, 18), (756, 46), (770, 64), (796, 104), (824, 146), (835, 166), (831, 182), (819, 188),
-    (810, 197), (794, 193), (778, 180), (756, 176), (734, 170), (716, 176), (703, 204), (695, 240), (683, 272),
-    (640, 310), (600, 331), (550, 343), (490, 343), (430, 332), (380, 340), (320, 330), (282, 290))
-# Near fore, far fore, near hind, far hind.
-LEGS: tuple[Points, ...] = (
-    ((676, 256), (704, 269), (736, 279), (772, 285), (800, 289), (816, 299), (850, 319), (880, 334), (893, 343), (906, 353), (931, 373),
-     (930, 379), (902, 377), (896, 368), (884, 358), (867, 353), (857, 343), (836, 331), (806, 317), (790, 315), (740, 322),
-     (690, 336), (640, 328), (622, 300)),
-    ((664, 300), (704, 336), (730, 364), (739, 380), (732, 392), (716, 398), (690, 408), (664, 419), (652, 428), (645, 439),
-     (639, 462), (633, 463), (613, 446), (618, 440), (630, 430), (637, 416), (648, 405), (676, 395), (700, 385), (704, 376),
-     (676, 352), (640, 334), (612, 316)),
-    ((420, 312), (398, 342), (352, 360), (306, 367), (268, 381), (244, 395), (222, 411), (196, 433), (171, 453), (158, 465),
-     (148, 477), (130, 501), (124, 501), (109, 479), (115, 475), (130, 463), (138, 447), (150, 438), (180, 413), (206, 387),
-     (217, 361), (228, 352), (246, 350), (268, 336), (278, 306), (269, 270), (284, 240)),
-    ((330, 356), (290, 353), (250, 349), (218, 351), (190, 363), (158, 379), (135, 389), (122, 397), (103, 415), (97, 415),
-     (80, 394), (86, 389), (106, 382), (115, 369), (128, 362), (156, 349), (186, 331), (199, 312), (212, 304), (232, 308),
-     (262, 304), (290, 300)),
-)
-# The far ear stands behind the near one, closed along the line of the forehead.
-FAR_EAR: Points = ((756, 46), (763, 32), (773, 23), (777, 38), (776, 53), (770, 64))
-MUSCLES: tuple[Points, ...] = (
-    ((734, 168), (756, 156), (764, 130), (752, 100)), ((816, 176), (806, 178), (798, 184)),
-    ((690, 92), (672, 134), (640, 176), (622, 214)), ((572, 182), (596, 218), (628, 246), (664, 262)),
-    ((572, 188), (570, 230), (590, 276), (622, 304)), ((640, 268), (672, 284), (726, 296), (786, 302)),
-    ((330, 196), (352, 226), (356, 268), (330, 306)), ((390, 312), (400, 280), (420, 250), (450, 228)),
-    ((276, 252), (310, 270), (336, 300), (330, 336)), ((560, 330), (520, 322), (470, 322), (430, 318)),
-)
-MANE_ROOTS: Points = ((750, 42), (735, 46), (716, 58), (696, 74), (676, 90), (656, 108), (636, 126), (616, 144), (596, 162), (578, 176))
-TAIL_ROOT = (276, 220)
-HEAD_EYE = (772, 92)
-OPENING, OPENING_SPREAD = 5.0, 2.6
-# No eyes here: the muzzle with the lips, and the four hooves. x, y, radius.
-BARE: Bare = ((815, 172, 46), (915, 368, 30), (628, 450, 27), (122, 484, 27), (97, 401, 27))
-INSIDE = 0xFF090B18
-HIDDEN_NODES = 8
-# Dim clouds of light in the sky: x, y, size, colour, strength.
-CLOUDS = ((300, 760, 620, 0xFF5A3A78, 0.20), (820, 560, 560, 0xFF8A5A1E, 0.14), (1500, 240, 700, 0xFF2C4A8C, 0.30), (1880, 60, 520, 0xFF8A5A1E, 0.18))
-HAIR = ((1.5, WHITE), (0.7, GREY), (0.7, LINE))
+MOVE_START, MOVE_SECONDS = 4, (6.5, 4.5, 6.5)
+# The dust gathers out of the sky: how far it comes from, when it starts, how long the last speck waits, how long one takes.
+SCATTER, GATHER_START, GATHER_SPREAD, GATHER_SECONDS = 420, 0, 1.3, 2.2
+# The light on the horse comes from above and in front; a weaker one from behind draws its lower edge.
+KEY, RIM = (0.42, -0.62, 0.66), (-0.75, 0.45, 0.2)
+DIM, KEY_LIGHT, RIM_LIGHT, FAR_SIDE = 0.05, 0.95, 0.5, 0.42
+TURN = 0.16
+BRIGHTNESS = 150
+# Colours of the dust from faint to bright: black, deep blue, pale blue, white.
+SHADES: tuple[tuple[int, tuple[int, int, int]], ...] = (
+    (0, (0, 0, 0)), (60, (26, 36, 62)), (140, (134, 150, 184)), (215, (226, 234, 248)), (255, (255, 255, 255)))
+INSIDE = 0xFF020309
+MANE_ROOTS: Points = (
+    (750, 42), (735, 46), (716, 58), (696, 74), (676, 90), (656, 108), (636, 126), (616, 144), (596, 162), (578, 176))
+MANE_HAIRS, TAIL_HAIRS, TAIL_ROOT, FIRST_HAIR = 150, 130, (276, 218), 0.05
+SKY_WIDE, SKY_DRIFT, SKY_STARS, SKY_SEED = WIDTH + 120, 9, 5200, 4
 
 
-def running(points: np.ndarray, t: float) -> np.ndarray:
-    """Sways the horse as it runs: the body rises and falls, and the legs swing more the lower they hang."""
-    low = np.clip((points[:, 1] - 300) / 160, 0, 1.2)
-    fore = np.where(points[:, 0] > 500, 1, -1)
-    x = points[:, 0] + low * fore * 16 * math.sin(t * 2.4)
-    y = points[:, 1] + 6 * np.sin(t * 2.4 + (points[:, 0] - 500) / 260) - low * 8 * math.cos(t * 2.4)
-    return np.stack([x, y], 1)
+@cache
+def sky() -> skia.Image:
+    """The night: deep blue that falls off to black, and stars of every brightness, thicker along one faint band."""
+    rng = np.random.default_rng(SKY_SEED)
+    y, x = np.mgrid[:HEIGHT, :SKY_WIDE].astype(np.float32)
+    band = np.exp(-((y - 760 + 0.42 * x) / 330) ** 2)
+    cloud = np.zeros_like(band)
+    for i in range(6):
+        noise = rng.random((4 * 2 ** i, 7 * 2 ** i), np.float32)
+        cloud += cv2.resize(noise, (SKY_WIDE, HEIGHT), interpolation=cv2.INTER_CUBIC) / 2 ** (i + 1)
+    light = (0.35 + 0.9 * band * np.clip(cloud - 0.45, 0, 1) * 1.6)[..., None] * np.array([5, 9, 24], np.float32)
+    places = rng.uniform((0, 0), (SKY_WIDE, HEIGHT), (SKY_STARS * 3, 2)).astype(int)
+    places = places[rng.random(len(places)) < 0.16 + 0.6 * band[places[:, 1], places[:, 0]]][:SKY_STARS]
+    shine = np.minimum(16 * (1 + rng.pareto(1.35, len(places))), 900)
+    tint = np.stack([rng.uniform(0.78, 1, len(places)), rng.uniform(0.86, 0.96, len(places)), np.ones(len(places))], 1)
+    for low, high, blur in ((0, 90, 0.55), (90, 400, 0.9), (400, 901, 1.3)):
+        some, layer = (shine >= low) & (shine < high), np.zeros((HEIGHT, SKY_WIDE, 3), np.float32)
+        layer[places[some, 1], places[some, 0]] = (shine[:, None] * tint)[some] * (1 + 3 * blur)
+        light += cv2.GaussianBlur(layer, (0, 0), blur)
+    pixels = np.dstack([np.clip(light + rng.uniform(0, 1, light.shape), 0, 255), np.full(y.shape, 255)]).astype(np.uint8)
+    return skia.Image.fromarray(pixels, colorType=skia.kRGBA_8888_ColorType)
 
 
-def strands(t: float) -> list[np.ndarray]:
+@cache
+def shades() -> np.ndarray:
+    levels, colors = zip(*SHADES, strict=True)
+    parts = [np.interp(np.arange(256), levels, part) for part in (*zip(*colors, strict=True), (255,) * len(levels))]
+    return np.dstack(parts).round().astype(np.uint8)
+
+
+def lit(points: Flesh, t: float) -> np.ndarray:
+    """How bright each point is under the two lights. The main one moves slowly forward along the horse."""
+    key = np.array(KEY) + (0.05 * (t - 5), 0, 0)
+    front = np.clip(points.facing @ (key / np.linalg.norm(key)), 0, 1)
+    back = np.clip(points.facing @ (np.array(RIM) / np.linalg.norm(RIM)), 0, 1)
+    return DIM + KEY_LIGHT * front ** 2.2 + RIM_LIGHT * back ** 2
+
+
+def on_screen(places: np.ndarray, view: tuple[float, float, float]) -> np.ndarray:
+    return (places - view[1:]) * view[0] + HORSE_AT
+
+
+@cache
+def scattered(count: int, seed: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """For each speck: where it comes from, how long it waits, and how bright it is by nature."""
+    rng = np.random.default_rng(seed)
+    return rng.normal(0, SCATTER, (count, 2)), rng.random(count), np.minimum(0.45 * (1 + rng.pareto(2.2, count)), 6)
+
+
+def dusty(parts: tuple[Part, ...], seed: int, t: float, view: tuple[float, float, float], strength: float) -> skia.Image:
+    """The star dust of these parts as a picture on black."""
+    specks = dust(parts, seed)
+    start, wait, bright = scattered(len(specks.spots), seed)
+    there = np.clip((t - GATHER_START - GATHER_SPREAD * wait) / GATHER_SECONDS, 0, 1)
+    there = 1 - (1 - there) ** 3
+    places = moved(specks, parts, t)
+    places[:, 0] += specks.height * math.sin(TURN * (t - 5)) * 0.25
+    places = on_screen(places + start * (1 - there)[:, None], view)
+    twinkle = 0.8 + 0.35 * np.sin(t * 2.2 + wait * 97)
+    shine = BRIGHTNESS * view[0] ** 1.6 * strength * ramp(t, 0, 1.5) * bright * twinkle * lit(specks, t)
+    shine *= 0.5 + 0.5 * there ** 4
+    seen = (places > 0).all(1) & (places[:, 0] < WIDTH - 1) & (places[:, 1] < HEIGHT - 1)
+    corner, shine = np.floor(places[seen]).astype(int), shine[seen]
+    x, y = (places[seen] - corner).T
+    cell, light = corner[:, 1] * WIDTH + corner[:, 0], np.zeros(WIDTH * HEIGHT)
+    for step, share in ((0, (1 - x) * (1 - y)), (1, x * (1 - y)), (WIDTH, (1 - x) * y), (WIDTH + 1, x * y)):
+        light += np.bincount(cell + step, shine * share, len(light))
+    light = light.reshape(HEIGHT, WIDTH).astype(np.float32)
+    small = cv2.resize(light, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA)
+    light += 0.9 * cv2.resize(cv2.GaussianBlur(small, (0, 0), 2), (WIDTH, HEIGHT), interpolation=cv2.INTER_LINEAR)
+    gray = np.minimum(light, 255).astype(np.uint8)
+    return skia.Image.fromarray(cv2.LUT(cv2.merge([gray] * 4), shades()), colorType=skia.kRGBA_8888_ColorType)
+
+
+def outline(parts: tuple[Part, ...], t: float) -> skia.Path:
+    """The edge of these parts, joined."""
+    shape = skia.Path()
+    for part in parts:
+        piece = polygon(running(smooth(part.outline, closed=True), part.joints, t))
+        shape = skia.Op(shape, piece, skia.PathOp.kUnion_PathOp)
+    return shape
+
+
+def hairs(t: float) -> list[np.ndarray]:
     """The mane and the tail, blown back by the speed."""
-    hairs = []
-    for i in range(46):
-        u = i / 45 * (len(MANE_ROOTS) - 1)
+    drawn = []
+    rng = np.random.default_rng(9)
+    for i, (u, long, loose, phase) in enumerate(rng.random((MANE_HAIRS, 4)).tolist()):
+        u *= len(MANE_ROOTS) - 1
         x, y = (np.interp(u, range(len(MANE_ROOTS)), axis) for axis in zip(*MANE_ROOTS, strict=True))
-        s, long = np.linspace(0, 1, 12), 112 + 60 * math.sin(i * 2.4) ** 2
-        wave = 13 * s * np.sin(s * 5.2 - t * 3.4 + i * 0.32)
-        hairs.append(np.stack([x - long * s, y - 20 * np.sin(s * 2.2) + 26 * s * s + wave + i % 3 * 5 * s], 1))
-    for i in range(38):
-        s, spread = np.linspace(0, 1, 16), (i - 19) / 19
-        long = 262 - 60 * abs(spread) + 22 * math.sin(i * 1.9)
-        wave = (8 + 20 * s) * s * np.sin(s * 5 - t * 3 + spread * 1.2)
-        rise = -46 * np.sin(np.minimum(s * 2.6, 2.6)) + 34 * s * s
-        hairs.append(np.stack([TAIL_ROOT[0] - long * s, TAIL_ROOT[1] + rise + spread * (5 + 40 * np.sin(s * 2.4)) + wave], 1))
-    return hairs
+        s, long = np.linspace(0, 1, 14), 70 + 115 * long
+        wave = 15 * s * np.sin(s * 5.2 - t * 3.4 + u * 1.1 + phase) + 9 * s * s * np.sin(s * 9 - t * 5 + i)
+        drawn.append(np.stack([x - long * s, y - 24 * np.sin(s * 2.2) * loose + 30 * s * s + wave], 1))
+    for i, (spread, long, loose, phase) in enumerate(rng.random((TAIL_HAIRS, 4)).tolist()):
+        s, spread, long = np.linspace(0, 1, 18), 2 * spread - 1, 150 + 130 * long
+        wave = (8 + 22 * s) * s * np.sin(s * 5 - t * 3 + spread * 1.2 + phase) + 8 * s * s * np.sin(s * 11 - t * 5 + i)
+        rise = -46 * np.sin(np.minimum(s * 2.6, 2.6)) + 40 * s * s + spread * (4 + (30 + 24 * loose) * np.sin(s * 2.3))
+        drawn.append(np.stack([TAIL_ROOT[0] - long * s, TAIL_ROOT[1] + rise + wave], 1))
+    return drawn
 
 
-def draw_lines(canvas: skia.Canvas, t: float) -> None:
-    """Fine gold lines run from star to star until the horse is there."""
-    body = skia.GradientShader.MakeRadial((560, 190), 470, [0xA0375694, 0x70243766, 0x38182448], [0, 0.55, 1])
-    for i, hair in enumerate(strands(t)):
-        width, color = HAIR[i % len(HAIR)]
-        canvas.drawPath(polygon(running(smooth(hair, samples=4), t), closed=False),
-                        nib(width, ramp(t, 1.6 + 0.02 * i, 2), 0.75, color=color))
-    near_fore, far_fore, near_hind, far_hind = LEGS
-    for i, parts in enumerate(((far_hind,), (far_fore, FAR_EAR), (BODY, near_hind, near_fore))):
-        joined = [np.array(part, float) for part in parts]
-        shape = polygon(running(smooth(joined[0], closed=True), t))
-        for part in joined[1:]:
-            shape = skia.Op(shape, polygon(running(smooth(part, closed=True), t)), skia.PathOp.kUnion_PathOp)
-        shown = ramp(t, 0.8 - 0.3 * i, 3.6)
-        canvas.drawPath(shape, skia.Paint(Color=INSIDE, AntiAlias=True, Alphaf=ramp(t, 1.5, 2)))
-        canvas.drawPath(shape, skia.Paint(Shader=body, AntiAlias=True, Alphaf=ramp(t, 2.2, 2)))
-        canvas.drawPath(shape, nib(1.7, shown, 0.95 if i == 2 else 0.55))
-        for k, (x, y) in enumerate(running(np.vstack(joined), t)):
-            if i == 2 and k >= len(BODY) - HIDDEN_NODES and shape.contains(x, y - 4) and shape.contains(x, y + 4):
-                continue
-            lit = ramp(t, 0.6 + 0.045 * k, 0.8)
-            size = 1.2 + 1.7 * (math.sin(k * 7.3 + i) ** 2)
-            canvas.drawCircle(x, y, size * (0.5 + 0.5 * lit), skia.Paint(Color=with_alpha(WHITE, 0.35 + 0.65 * lit), AntiAlias=True))
-    for i, line in enumerate(MUSCLES):
-        canvas.drawPath(polygon(running(smooth(line), t), closed=False), nib(1, ramp(t, 2.2 + 0.1 * i, 1.4), 0.5))
+def draw_hair(canvas: skia.Canvas, t: float) -> None:
+    """Every hair is a fine line of light that fades towards its tip."""
+    for i, hair in enumerate(hairs(t)):
+        line = running(smooth(hair, samples=4), TRUNK_JOINTS, t)
+        shown, weight = ramp(t, 1.4 + 0.008 * i, 2), 0.25 + 0.75 * math.sin(i * 2.7) ** 2
+        if shown < FIRST_HAIR:
+            continue
+        fade = skia.GradientShader.MakeLinear([tuple(line[0]), tuple(line[-1])], [with_alpha(WHITE, weight), with_alpha(LINE, 0)])
+        canvas.drawPath(polygon(line, closed=False), nib(0.4 + 0.5 * weight, shown, shown, ink=fade))
 
 
 def star_horse(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """Stars join into a galloping horse, and then open like eyes."""
+    """Star dust gathers into a galloping horse, and then its stars open like eyes."""
     clear(canvas)
-    glow(canvas, 960, 420, 1100, NIGHT_BLUE, 0.75)
-    for x, y, size, color, alpha in CLOUDS:
-        glow(canvas, x - 14 * t, y, size, color, alpha * ramp(t, 0, 3))
-    canvas.save()
-    canvas.translate(-9 * t, 0)
-    stars(canvas, t, ramp(t, 0, 1.5), seed=4, count=520)
-    canvas.restore()
-    dust, eyes, tiny = star_places((BODY, *LEGS), HEAD_EYE, BARE)
+    zoom, x, y = (mix(a, b, ramp(t, MOVE_START, seconds)) for a, b, seconds in zip(FAR, NEAR, MOVE_SECONDS, strict=True))
+    solid = ramp(t, 1.2, 1.8)
+
+    def layer(c: skia.Canvas, parts: tuple[Part, ...], seed: int, strength: float) -> None:
+        edge = outline(parts, t)
+        c.save()
+        camera(c, x, y, zoom, *HORSE_AT)
+        c.drawPath(edge, skia.Paint(Color=with_alpha(INSIDE, solid), AntiAlias=True))
+        c.drawPath(edge, nib(0.7, alpha=0.55 * strength * ramp(t, 1.6, 1.8)))
+        c.restore()
+        light = dusty(parts, seed, t, (zoom, x, y), strength)
+        c.drawImage(light, 0, 0, skia.SamplingOptions(), skia.Paint(BlendMode=skia.BlendMode.kPlus))
+        c.save()
+        camera(c, x, y, zoom, *HORSE_AT)
+        draw_eyes(c, parts, t, lit(seats(parts)[0], t))
+        c.restore()
 
     def scene(c: skia.Canvas) -> None:
-        zoom, x, y = (mix(a, b, ramp(t, 4, 6.5)) for a, b in zip(FAR, NEAR, strict=True))
+        c.drawImage(sky(), -SKY_DRIFT * t, 0)
+        layer(c, FAR_PARTS, 2, FAR_SIDE)
+        c.save()
         camera(c, x, y, zoom, *HORSE_AT)
-        draw_lines(c, t)
-        shine = ramp(t, 1.8, 2.5)
-        for group in range(4):
-            twinkle = shine * (0.42 + 0.3 * math.sin(t * 1.7 + group * 1.6))
-            spots = [skia.Point(x, y) for x, y in running(dust[group::4], t).tolist()]
-            c.drawPoints(skia.Canvas.PointMode.kPoints_PointMode, spots, skia.Paint(
-                Color=with_alpha(WHITE, twinkle), StrokeWidth=0.9 + 0.35 * group, StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
-        tiny_eyes(c, running(tiny, t), t)
-        places = running(np.vstack([[HEAD_EYE], eyes]), t)
-        for i, (x, y) in enumerate(places.tolist()):
-            opened = ramp(t, OPENING - 0.8 if i == 0 else OPENING + OPENING_SPREAD * (i * 0.618 % 1), 1.3)
-            size = 9.5 if i == 0 else 5.5 + 4 * math.sin(i * 2.1) ** 2
-            if opened > 0:
-                eye(c, x, y, size * (0.5 + 0.5 * opened), opened, 20 * math.sin(i * 1.3))
-            else:
-                c.drawCircle(x, y, 1.6, skia.Paint(Color=with_alpha(WHITE, shine), AntiAlias=True))
+        draw_hair(c, t)
+        c.restore()
+        layer(c, NEAR_PARTS, 1, 1)
 
-    shining(canvas, scene, 0.65)
+    shining(canvas, scene, 0.4)

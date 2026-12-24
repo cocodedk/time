@@ -1,4 +1,4 @@
-"""Old flat pictures given warmth, soft dark edges and a little depth, so a camera can travel over them."""
+"""Old flat pictures in clean black and white, with soft dark edges and a little depth, for a camera to travel over."""
 
 from collections.abc import Sequence
 from functools import cache
@@ -9,27 +9,26 @@ import skia
 from scipy.interpolate import CubicSpline
 
 from ..constants import ASSETS, HEIGHT, MASKS, WIDTH
-from ..stage import SMOOTH, camera, glow, mix, star_field
+from ..stage import SMOOTH, camera, with_alpha
 
-# Darkest to lightest: shadow, brown, old gold, candle white (red, green, blue).
-TONE_STOPS = (0, 0.3, 0.68, 1)
-TONES = ((5, 3, 4), (70, 38, 16), (196, 134, 62), (255, 226, 168))
+# How far the greys are pulled apart, and how bright the lightest one is.
+CONTRAST = 0.6
+PAPER_WHITE = 236
 MESH = 44
 DEPTH_SOFTNESS = 0.022
-DUST_COUNT, DUST_SEED = 46, 16
-DUST_SPEED = 13
+CORNER_X, CORNER_Y, CORNER_WIDTH, CORNER_HEIGHT = 330, 990, 980, 420
+CORNER_DARK = 0.72
 
 Edges = tuple[float, float, float, float]
 
 
 @cache
-def toned(file: str, darkest: float, lightest: float, edges: Edges, softness: float) -> skia.Image:
-    """The picture in warm gold. It dissolves into darkness at `edges` (left, top, right, bottom, as fractions)."""
+def black_and_white(file: str, darkest: float, lightest: float, edges: Edges, softness: float) -> skia.Image:
+    """The picture in neutral greys. It dissolves into darkness at `edges` (left, top, right, bottom, as fractions)."""
     grey = cv2.imread(str(ASSETS / file), cv2.IMREAD_GRAYSCALE)
     assert grey is not None
-    level = np.clip((np.arange(256) / 255 - darkest) / (lightest - darkest), 0, 1)
-    level = mix(level, level * level * (3 - 2 * level), 0.6)
-    table = np.stack([np.interp(level, TONE_STOPS, channel) for channel in zip(*TONES, strict=True)], axis=1)
+    level = np.clip((np.arange(256) / 255 - darkest) / (lightest - darkest), 0, 1).astype(np.float32)
+    level = (level + CONTRAST * (level * level * (3 - 2 * level) - level)) * PAPER_WHITE
     height, width = grey.shape
     across, down = np.arange(width) / width, np.arange(height) / height
     left, top, right, bottom = edges
@@ -37,7 +36,7 @@ def toned(file: str, darkest: float, lightest: float, edges: Edges, softness: fl
     fade_y = np.clip(np.minimum(down - top, bottom - down) / (softness * width / height), 0, 1)
     light = np.outer(fade_y * fade_y * (3 - 2 * fade_y), fade_x * fade_x * (3 - 2 * fade_x)).astype(np.float32)
     rgba = np.full((height, width, 4), 255, np.uint8)
-    rgba[:, :, :3] = table.astype(np.float32)[grey] * light[:, :, None]
+    rgba[:, :, :3] = (level[grey] * light)[:, :, None]
     return skia.Image.fromarray(rgba, colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
 
 
@@ -81,9 +80,12 @@ def journey(stops: tuple[tuple[float, ...], ...]) -> CubicSpline:
     return CubicSpline(path[:, 0], path[:, 1:], bc_type="natural")
 
 
-def dust(canvas: skia.Canvas, t: float, alpha: float) -> None:
-    """Specks that drift slowly upwards through the light."""
-    for x, y, size, phase in star_field(DUST_SEED, DUST_COUNT):
-        up = (y - t * DUST_SPEED * size) % HEIGHT
-        sway = 22 * np.sin(phase + t * 0.5)
-        glow(canvas, x + sway, up, 3 + 3 * min(size, 4), alpha=alpha * (0.5 + 0.5 * np.sin(phase * 3 + t)))
+def quiet_corner(canvas: skia.Canvas) -> None:
+    """Darkens the lower left, where the caption stands on a busy picture."""
+    shades = [with_alpha(0, CORNER_DARK * share) for share in (1, 0.85, 0.5, 0.15, 0)]
+    shader = skia.GradientShader.MakeRadial((0, 0), 1, shades, [0, 0.25, 0.5, 0.75, 1])
+    canvas.save()
+    canvas.translate(CORNER_X, CORNER_Y)
+    canvas.scale(CORNER_WIDTH, CORNER_HEIGHT)
+    canvas.drawPaint(skia.Paint(Shader=shader))
+    canvas.restore()

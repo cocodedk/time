@@ -3,18 +3,26 @@
 import math
 from functools import cache
 
+import cv2
+import numpy as np
 import skia
 
-from ..stage import clamp, ease, mix, ramp
+from ..constants import BLACK, LINE
+from ..stage import SMOOTH, clamp, mix, ramp
 from .ink import Points, mirror, pen, polygon, smooth, whole
 
 Strokes = tuple[tuple[float, Points], ...]
 Layer = tuple[Points, Strokes]
 Head = tuple[tuple[Layer, ...], Points]
-SKIN_LIGHT, SKIN_DARK = 0xFF4A2D10, 0xFF0B0604
-EYE = 0xFFFFE9B8
-# The lines of each layer are drawn after those of the layer behind it, and its dark skin comes in with the last of them.
-LAYER_LINES, SKIN_AT = 0.6, 0.72
+# The lines of each layer are drawn after those of the layer behind it; then, at STONE_AT, the stone comes in.
+LAYER_LINES, STONE_AT = 0.6, 0.62
+# The stone: the size of its picture and the pixels in one unit, how far in its rim is rounded, how the lines model it (how
+# soft, how high), where the lamp is, and how bright its matt light, its gloss and its lines in and out of the light are.
+FRAME, DETAIL = 960, 3.2
+ROUND, RIDGES = 34, ((7, 16), (2.2, 4.5), (0.7, 1.6))
+SHADOW = (15, 11, 9, 9)  # on the egg and the necks: right, down, and how soft
+LAMP = (-0.62, -0.45, 0.64)
+SKIN, SHINE, LINE_LIGHT, LINE_DARK = 0.20, 0.30, 0.84, 0.26
 MANE = ((26, 84, 134), (24, 64, 108), (20, 46, 82))
 
 
@@ -138,21 +146,49 @@ def lion() -> Head:
     return (*layers, (ring_shape(56), face)), ((-26, -13), (26, -13))
 
 
+HEADS = {"man": man, "bull": bull, "lion": lion}
+
+
+@cache
+def relief(kind: str) -> skia.Image:
+    """The head as dark, rounded stone lit from the upper left, with its lines as fine bright ridges."""
+    surfaces = skia.Surface(FRAME, FRAME), skia.Surface(FRAME, FRAME)
+    for surface in surfaces:
+        surface.getCanvas().translate(FRAME / 2, FRAME / 2)
+        surface.getCanvas().scale(DETAIL, DETAIL)
+    for shape, strokes in HEADS[kind]()[0]:
+        surfaces[0].getCanvas().drawPath(polygon(smooth(shape, closed=True)), skia.Paint(AntiAlias=True))
+        surfaces[1].getCanvas().drawPath(whole(strokes), skia.Paint(AntiAlias=True))
+    skin, lines = (surface.toarray()[:, :, 3].astype(np.float32) / 255 for surface in surfaces)
+    body = np.maximum(skin, lines)
+    inside = np.clip(cv2.distanceTransform((body > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / (ROUND * DETAIL), 0, 1)
+    height = ROUND * np.sqrt(1 - (1 - inside) ** 2)
+    for blur, lift in RIDGES:
+        height += lift * cv2.GaussianBlur(lines, (0, 0), blur * DETAIL)
+    down, across = np.gradient(cv2.GaussianBlur(height, (0, 0), 0.5 * DETAIL) * DETAIL)
+    facing = np.clip((LAMP[2] - across * LAMP[0] - down * LAMP[1]) / np.sqrt(1 + across ** 2 + down ** 2), 0, 1)
+    tone = SKIN * facing ** 1.4 + SHINE * facing ** 18 + lines * (LINE_DARK + (1 - LINE_DARK) * facing) * LINE_LIGHT
+    tone = np.clip(tone, 0, 1) * body
+    return skia.Image.fromarray((np.dstack([tone, tone, tone, body]) * 255).astype(np.uint8),
+                                colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
+
+
 def head(canvas: skia.Canvas, kind: str, x: float, y: float, size: float, turn: float, shown: float, ink: skia.Shader) -> None:
-    """One head, `size` high, with a warm dark skin under the gold lines."""
-    layers, eyes = {"man": man, "bull": bull, "lion": lion}[kind]()
+    """One head, `size` high: first its lines, drawn as if by hand, then the stone under them."""
+    layers, eyes = HEADS[kind]()
     canvas.save()
     canvas.translate(x, y)
     canvas.rotate(turn)
     canvas.scale(size / 200, size / 200)
-    skin = skia.GradientShader.MakeRadial((-12, -10), 120, [SKIN_LIGHT, SKIN_DARK])
-    for i, (shape, strokes) in enumerate(layers):
+    stone, pace = ramp(shown, STONE_AT, 1 - STONE_AT), shown / STONE_AT
+    for i, (_, strokes) in enumerate(layers if stone < 1 else ()):
         lines = LAYER_LINES if len(layers) > 1 else 1
-        drawn = clamp((shown - (1 - lines) * i / max(1, len(layers) - 1)) / lines)
-        canvas.drawPath(polygon(smooth(shape, closed=True)), skia.Paint(
-            Shader=skin, AntiAlias=True, Alphaf=ramp(drawn, SKIN_AT, 1 - SKIN_AT)))
-        canvas.drawPath(whole(strokes) if drawn >= 1 else pen(strokes, drawn), skia.Paint(Shader=ink, AntiAlias=True))
+        drawn = clamp((pace - (1 - lines) * i / max(1, len(layers) - 1)) / lines)
+        canvas.drawPath(pen(strokes, drawn), skia.Paint(Shader=ink, AntiAlias=True, Alphaf=1 - stone))
+    half = FRAME / 2 / DETAIL
+    canvas.drawImageRect(relief(kind), skia.Rect(-half, -half, half, half), SMOOTH, skia.Paint(
+        Alphaf=stone, ImageFilter=skia.ImageFilters.DropShadow(*SHADOW, BLACK)))
     for ex, ey in eyes:
-        canvas.drawCircle(ex, ey, 4.4, skia.Paint(Color=EYE, AntiAlias=True, Alphaf=ease(shown * 3 - 2)))
-        canvas.drawCircle(ex, ey, 1.8, skia.Paint(Color=SKIN_DARK, AntiAlias=True, Alphaf=ease(shown * 3 - 2)))
+        canvas.drawCircle(ex, ey, 3.6, skia.Paint(Color=LINE, AntiAlias=True, Alphaf=stone))
+        canvas.drawCircle(ex, ey, 1.8, skia.Paint(Color=BLACK, AntiAlias=True, Alphaf=stone))
     canvas.restore()

@@ -110,15 +110,14 @@
   "sha256": "a90db562815724eb854943aa92b55aa799090f1241f1caf0a1c9587515b21d1e"
  },
  {
-  "file": "thoth.jpg",
+  "file": "thoth.glb",
   "kind": "picture",
-  "title": "Statuette of Thoth",
-  "author": "The Metropolitan Museum of Art",
+  "title": "Seated Thoth, bronze, 3D scan",
+  "author": "Minneapolis Institute of Art",
   "license": "CC0",
-  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "source": "https://commons.wikimedia.org/wiki/File:Striding_Thoth_MET_DP240841.jpg",
-  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Striding_Thoth_MET_DP240841.jpg/1920px-Striding_Thoth_MET_DP240841.jpg",
-  "sha256": "8a820c3974d023ab4b73d8175028605daa12f6fda01bf9873de9d57c9e14ff76"
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "https://sketchfab.com/3d-models/thoth-c-644-bce-30-ce-394a94722862460e8cefab54b4bed7bf",
+  "sha256": "b9512f74ec55a326c913d4dd0d7dbf165224b6bf0ee803f91e7cc8e358e8a042"
  },
  {
   "file": "saturn.jpg",

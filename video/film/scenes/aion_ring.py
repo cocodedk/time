@@ -14,9 +14,11 @@ CENTRE = (0.4306, 0.3798)  # of the picture's width and height
 STRIP_WIDTH, STRIP_HEIGHT = 3780, 100
 FEATHER_ANGLE = 15  # degrees over which the strip's own light is evened out
 
-LIGHT = np.array([0.66, 1.06, 1.30], np.float32)  # the lamp on the gold: blue, green, red
+WHITE_BLOCK, WHITE_SHARE = 38, 80  # white tesserae are looked for in blocks this wide, at this percentile
+WHITE_LEAST, WHITE_COLOUR = 165, 38  # darker or more coloured than this is not a white tessera
+WHITE = 226  # how bright white tesserae become
 
-# The golden band every five degrees, clockwise from the right: its inner and outer edge in thousandths of the width.
+# The zodiac band every five degrees, clockwise from the right: its inner and outer edge in thousandths of the width.
 INNER = (253, 253, 253, 254, 255, 256, 259, 264, 270, 275, 277, 281, 285, 289, 292, 295, 297, 297, 297, 297, 297, 296,
          294, 292, 287, 281, 277, 273, 266, 266, 263, 259, 256, 254, 253, 253, 253, 254, 254, 255, 255, 256, 258, 260,
          262, 264, 267, 270, 275, 278, 283, 288, 295, 298, 304, 306, 305, 303, 297, 291, 284, 279, 276, 273, 270, 267,
@@ -47,10 +49,29 @@ def lean(degrees: np.ndarray) -> np.ndarray:
     return np.interp(degrees % 360, LEAN_AT, LEAN)
 
 
+def bends(x: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """The terms of a smooth, bowl-shaped light over the picture; x and y run from -1 to 1."""
+    return np.stack([np.ones_like(x), x, y, x * x, x * y, y * y], axis=-1)
+
+
+@cache
+def mosaic() -> np.ndarray:
+    """The photograph in red, green and blue, in even light: its white tesserae are white everywhere."""
+    image = cv2.cvtColor(cv2.imread(str(ASSETS / PICTURE)), cv2.COLOR_BGR2RGB)
+    rows, columns = image.shape[0] // WHITE_BLOCK, image.shape[1] // WHITE_BLOCK
+    blocks = image[:rows * WHITE_BLOCK, :columns * WHITE_BLOCK].reshape(rows, WHITE_BLOCK, columns, WHITE_BLOCK, 3)
+    found = np.percentile(blocks, WHITE_SHARE, axis=(1, 3))
+    white = (found.min(axis=2) > WHITE_LEAST) & (np.ptp(found, axis=2) < WHITE_COLOUR)
+    x, y = np.meshgrid(np.linspace(-1, 1, columns), np.linspace(-1, 1, rows))
+    shape = np.linalg.lstsq(bends(x[white], y[white]), found[white], rcond=None)[0]
+    light = cv2.resize((bends(x, y) @ shape).astype(np.float32), image.shape[1::-1], interpolation=cv2.INTER_CUBIC)
+    return np.clip(image * (WHITE / light), 0, 255).astype(np.uint8)
+
+
 @cache
 def strip() -> np.ndarray:
     """The ring laid flat, 360 degrees wide, in even light and with every hidden sign filled in."""
-    image = cv2.imread(str(ASSETS / PICTURE))
+    image = mosaic()
     height, width = image.shape[:2]
     turn = np.arange(STRIP_WIDTH) * 360 / STRIP_WIDTH
     for (start, end), (source_start, source_end) in REPEATED:
@@ -64,14 +85,14 @@ def strip() -> np.ndarray:
     y = CENTRE[1] * height + radius * np.sin(np.radians(angle))
     flat = cv2.remap(image, x.astype(np.float32), y.astype(np.float32), cv2.INTER_CUBIC).astype(np.float32)
     light = cv2.GaussianBlur(np.hstack([flat.mean(0, keepdims=True)] * 3), (0, 0), FEATHER_ANGLE * STRIP_WIDTH / 360)
-    even = flat / light[:, STRIP_WIDTH:2 * STRIP_WIDTH] * flat.mean((0, 1)) * LIGHT
-    return cv2.cvtColor(np.clip(even, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGBA)
+    even = flat / light[:, STRIP_WIDTH:2 * STRIP_WIDTH] * flat.mean((0, 1))
+    return cv2.cvtColor(np.clip(even, 0, 255).astype(np.uint8), cv2.COLOR_RGB2RGBA)
 
 
 @cache
 def layout() -> tuple[int, int, np.ndarray, np.ndarray, np.ndarray]:
     """Left, top, then for each pixel of the ring's box: its place along and across the strip, and the mask."""
-    height, width = cv2.imread(str(ASSETS / PICTURE)).shape[:2]
+    height, width = mosaic().shape[:2]
     mask = cv2.resize(cv2.imread(str(MASKS / MASK), cv2.IMREAD_GRAYSCALE), (width, height),
                       interpolation=cv2.INTER_CUBIC)
     left, top, wide, high = cv2.boundingRect(mask)

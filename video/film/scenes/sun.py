@@ -1,103 +1,138 @@
-"""The engraved golden sun of shot 18, as large as the shared circle."""
+"""The sun of shot 18, as large as the shared circle: a boiling surface, a darker limb and a thin white corona."""
 
 import math
 from functools import cache
 
+import cv2
+import numpy as np
 import skia
+from scipy import fft
 
-from ..constants import CIRCLE_R, EMBER, GREY, LINE, WHITE
-from ..stage import bright_line, ease, glow, mix, with_alpha
+from ..constants import CIRCLE_R
+from ..stage import SMOOTH
 
-FLAMES = 28
-FLAME_INNER, FLAME_TIP, NEEDLE_TIP = 1.05, 1.30, 1.20
-ROSETTE_LINES, ROSETTE_TWIST = 108, 0.95
-ROSETTE_FROM, ROSETTE_TO = 0.16, 0.86
-DISC = (0xFFD98A, 0xF2B95A, 0xC07A2C, 0x5E2C10)
-ENGRAVING = 0x5A2A0C
-BEADS = 96
-RINGS = ((0.88, 1.6), (0.895, 3), (0.985, 3), (1.0, 5), (1.03, 1.6))
+SEED = 18
+# The surface is a square of noise, wrapped over the near half of a ball. Its waves drift, so it boils. Three sizes of
+# wave, in noise pixels: the bright threads, the fine grain, and the large lighter and darker regions.
+GRID = 1024
+THREAD, THREAD_SPREAD = 26.0, 0.75
+GRAIN, GRAIN_SPREAD = 8.0, 0.5
+REGION, REGION_SPREAD, REGION_SHARE = 210.0, 0.6, 0.9
+BOIL = 0.13
+SPIN = 0.012
+LIMB = 0.54
+# How bright a place is, from 0 to 1, and its colour (red, green, blue).
+HEAT = (0.0, 0.3, 0.52, 0.72, 0.88, 1.0)
+HEAT_COLORS = ((255, 158, 24), (255, 208, 84), (255, 234, 142), (255, 247, 194), (255, 252, 232), (255, 255, 253))
+
+# The corona is worked out in rows of angle and columns of distance, then bent around the sun.
+REACH = 1.75
+ANGLES, STEPS = 1440, 320
+STREAMERS = 110
+CORONA_NEAR, CORONA_FAR = (255, 236, 176), (226, 234, 255)
 
 
-def at(radius: float, angle: float) -> tuple[float, float]:
-    """A point at `radius` (1 is the sun's edge) and `angle` in radians."""
-    return CIRCLE_R * radius * math.cos(angle), CIRCLE_R * radius * math.sin(angle)
-
-
-@cache
-def flames() -> tuple[skia.Path, skia.Path]:
-    """Curling flames, and the fine lines in and between them."""
-    bodies, veins = skia.Path(), skia.Path()
-    half = math.pi / FLAMES * 0.72
-    for i in range(FLAMES):
-        a = math.tau * i / FLAMES
-        bodies.moveTo(*at(FLAME_INNER, a - half))
-        bodies.cubicTo(*at(1.13, a - half * 1.25), *at(1.19, a + half * 0.35), *at(FLAME_TIP, a - half * 0.1))
-        bodies.cubicTo(*at(1.27, a + half * 0.75), *at(1.18, a + half * 1.45), *at(FLAME_INNER, a + half))
-        bodies.close()
-        for shift in (-0.45, 0, 0.45):
-            veins.moveTo(*at(FLAME_INNER + 0.01, a + half * shift))
-            veins.cubicTo(*at(1.12, a + half * (shift - 0.1)), *at(1.17, a + half * (shift * 0.6 + 0.5)),
-                          *at(1.28 - abs(shift) * 0.12, a + half * (shift * 0.2 + 0.28)))
-        between = a + math.pi / FLAMES
-        veins.moveTo(*at(FLAME_INNER, between))
-        veins.lineTo(*at(NEEDLE_TIP, between))
-    return bodies, veins
+def band(pace: np.ndarray, size: float, spread: float) -> np.ndarray:
+    """The strength of waves about `size` long, scaled so that together they swing by 1."""
+    strength = np.exp(-(np.log(pace * size) / spread) ** 2) / pace
+    return strength / np.sqrt((strength ** 2).sum())
 
 
 @cache
-def rosette() -> skia.Path:
-    """Two sets of fine curves that cross each other, like the engraving on an old watch."""
-    path = skia.Path()
-    for i in range(ROSETTE_LINES):
-        a = math.tau * i / ROSETTE_LINES
-        for twist in (ROSETTE_TWIST, -ROSETTE_TWIST):
-            path.moveTo(*at(ROSETTE_FROM, a))
-            path.cubicTo(*at(0.42, a + twist * 0.15), *at(0.68, a + twist * 0.55), *at(ROSETTE_TO, a + twist))
-    return path
+def waves() -> tuple[np.ndarray, np.ndarray]:
+    """The strength (with a random phase) of every wave in the surface, and how fast each one drifts."""
+    rng = np.random.default_rng(SEED)
+    steps = np.fft.fftfreq(GRID)
+    pace = np.maximum(np.hypot(steps[:, None], steps[None, :]), 1 / GRID)
+    phase, other_phase = np.exp(1j * rng.uniform(0, math.tau, (2, GRID, GRID)))
+    blots = band(pace, GRAIN, GRAIN_SPREAD) + REGION_SHARE * band(pace, REGION, REGION_SPREAD)
+    strength = band(pace, THREAD, THREAD_SPREAD) * phase + blots * other_phase
+    drift = rng.normal(0, BOIL, pace.shape) * np.sqrt(pace * THREAD)
+    return (strength * GRID * GRID).astype(np.complex64), drift.astype(np.float32)
 
 
 @cache
-def rings() -> tuple[tuple[skia.Path, float], ...]:
-    """The rings of the sun's rim, each with its line width."""
-    made = []
-    for radius, width in RINGS:
-        path = skia.Path()
-        path.addCircle(0, 0, CIRCLE_R * radius)
-        made.append((path, width))
-    return tuple(made)
+def ball() -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """For every pixel of the disc: its place in the noise (x, y), how squarely it faces us, and the disc's edge."""
+    side = 2 * CIRCLE_R + 4
+    steps = (np.arange(side, dtype=np.float32) + 0.5 - side / 2) / CIRCLE_R
+    x, y = np.meshgrid(steps, steps)
+    away = np.hypot(x, y)
+    inside = np.minimum(away, 0.9995)
+    stretch = np.arcsin(inside) / np.maximum(inside, 1e-6) * GRID / math.pi
+    facing = np.sqrt(1 - inside ** 2)
+    edge = np.clip((1 - away) * CIRCLE_R + 0.5, 0, 1)
+    return x * stretch, y * stretch, facing, edge
 
 
 @cache
-def beads() -> skia.Path:
-    path = skia.Path()
-    for i in range(BEADS):
-        path.addCircle(*at(0.94, math.tau * i / BEADS), CIRCLE_R * 0.0195)
-    return path
+def heat_table() -> np.ndarray:
+    """The colour of each of 256 levels of brightness."""
+    level = np.linspace(0, 1, 256)
+    return np.stack([np.interp(level, HEAT, channel) for channel in zip(*HEAT_COLORS, strict=True)],
+                    axis=1).astype(np.uint8)
 
 
-def draw_sun(canvas: skia.Canvas, x: float, y: float, height: float, turn: float) -> None:
-    """The sun with its middle at (x, y). Low in the sky (`height` near 0) it is a dark ember, at noon bright gold."""
-    high = ease(height * 1.2)
-    glow(canvas, x, y, CIRCLE_R * 3.4, EMBER, 0.30)
-    glow(canvas, x, y, CIRCLE_R * 2.5, LINE, mix(0.10, 0.3, high))
-    canvas.save()
-    canvas.translate(x, y)
-    disc = skia.GradientShader.MakeRadial(
-        (0, 0), CIRCLE_R, [with_alpha(color, 1) for color in DISC], [0, mix(0.12, 0.34, high), mix(0.5, 0.74, high), 1])
-    canvas.drawCircle(0, 0, CIRCLE_R, skia.Paint(Shader=disc, AntiAlias=True))
-    canvas.rotate(turn)
-    bodies, veins = flames()
-    fire = skia.GradientShader.MakeRadial((0, 0), CIRCLE_R * FLAME_TIP, [
-        with_alpha(LINE, mix(0.5, 0.95, high)), with_alpha(EMBER, 0.55), with_alpha(EMBER, 0)], [0.76, 0.88, 1])
-    canvas.drawPath(bodies, skia.Paint(Shader=fire, AntiAlias=True))
-    bright_line(canvas, bodies, 2.4, alpha=mix(0.55, 1, high))
-    canvas.drawPath(veins, skia.Paint(Color=with_alpha(WHITE, 0.55), StrokeWidth=1.3, AntiAlias=True,
-                                      Style=skia.Paint.kStroke_Style))
-    engraved = skia.GradientShader.MakeRadial((0, 0), CIRCLE_R * ROSETTE_TO, [
-        with_alpha(ENGRAVING, 0), with_alpha(ENGRAVING, 0.6)], [ROSETTE_FROM, 0.6])
-    canvas.drawPath(rosette(), skia.Paint(Shader=engraved, StrokeWidth=1.3, AntiAlias=True,
-                                          Style=skia.Paint.kStroke_Style))
-    canvas.drawPath(beads(), skia.Paint(Color=with_alpha(WHITE, mix(0.5, 0.9, high)), AntiAlias=True))
-    for path, width in rings():
-        bright_line(canvas, path, width, color=WHITE if width > 2 else GREY, alpha=mix(0.6, 0.95, high))
-    canvas.restore()
+def surface(t: float) -> np.ndarray:
+    """The disc's pixels: a net of white-hot threads over a grainy glow, dimmer towards the limb."""
+    strength, drift = waves()
+    noise = fft.ifft2(strength * np.exp(1j * drift * t))
+    x, y, facing, edge = ball()
+    turned = x + GRID / 2 + SPIN * t * GRID / math.pi
+    fields = cv2.remap(np.dstack([noise.real, noise.imag]).astype(np.float32), turned, y + GRID / 2,
+                       cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    threads, blots = np.exp(-2.2 * np.abs(fields[:, :, 0])), fields[:, :, 1]
+    level = (0.68 + 0.32 * threads + 0.08 * blots) * (1 - LIMB * (1 - facing) ** 0.8)
+    rgba = np.empty((*level.shape, 4), np.uint8)
+    rgba[:, :, :3] = heat_table()[(np.clip(level, 0, 1) * 255).astype(np.uint8)] * edge[:, :, None]
+    rgba[:, :, 3] = edge * 255
+    return rgba
+
+
+@cache
+def ripples() -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """How strong, how fast and from where each ripple runs around the corona."""
+    rng = np.random.default_rng(SEED)
+    strength = rng.normal(0, 1, STREAMERS) / np.arange(1, STREAMERS + 1) ** 0.6
+    return (strength / np.sqrt((strength ** 2).sum()), rng.normal(0, 0.35, STREAMERS),
+            rng.uniform(0, math.tau, STREAMERS))
+
+
+def corona(t: float) -> np.ndarray:
+    """A thin bright skin of light, and fine streamers that thin out into the dark."""
+    strength, speed, phase = ripples()
+    angle = np.linspace(0, math.tau, ANGLES, endpoint=False)[:, None]
+    ripple = (strength * np.cos(angle * np.arange(1, STREAMERS + 1) + phase + speed * t)).sum(axis=1)[:, None]
+    streamer = np.exp(0.38 * ripple)
+    out = np.linspace(0, REACH - 1, STEPS)[None, :]
+    ending = np.clip((REACH - 1 - out) / (REACH - 1), 0, 1) ** 2
+    skin = 0.8 * np.exp(-out / 0.022)
+    veil = 0.3 * streamer * np.exp(-out / (0.13 * streamer)) * ending
+    light = skin[:, :, None] * np.array(CORONA_NEAR) + veil[:, :, None] * np.array(CORONA_FAR)
+    return np.clip(light, 0, 255).astype(np.float32)
+
+
+@cache
+def around() -> tuple[np.ndarray, np.ndarray]:
+    """For every pixel of the corona's square: its column (distance) and row (angle) in the corona's table."""
+    side = round(2 * CIRCLE_R * REACH)
+    steps = (np.arange(side, dtype=np.float32) + 0.5 - side / 2) / CIRCLE_R
+    x, y = np.meshgrid(steps, steps)
+    distance = (np.hypot(x, y) - 1) / (REACH - 1) * (STEPS - 1)
+    row = (np.arctan2(y, x) % math.tau) / math.tau * ANGLES
+    return np.clip(distance, 0, STEPS - 1).astype(np.float32), row.astype(np.float32)
+
+
+def draw_square(canvas: skia.Canvas, rgba: np.ndarray, x: float, y: float, blend: skia.BlendMode) -> None:
+    """Draws premultiplied pixels with their middle at (x, y)."""
+    image = skia.Image.fromarray(rgba, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
+    canvas.drawImage(image, x - image.width() / 2, y - image.height() / 2, SMOOTH, skia.Paint(BlendMode=blend))
+
+
+def draw_sun(canvas: skia.Canvas, x: float, y: float, t: float) -> None:
+    """The sun with its middle at (x, y)."""
+    light = cv2.remap(corona(t), *around(), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP)
+    halo = np.zeros((*light.shape[:2], 4), np.uint8)
+    halo[:, :, :3] = light
+    draw_square(canvas, halo, x, y, skia.BlendMode.kPlus)
+    draw_square(canvas, surface(t), x, y, skia.BlendMode.kSrcOver)

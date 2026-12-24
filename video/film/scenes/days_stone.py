@@ -8,7 +8,7 @@ import numpy as np
 import skia
 
 from ..constants import ASSETS, CIRCLE_R, CIRCLE_X, CIRCLE_Y
-from ..stage import clear, ease, glow, mix, ramp
+from ..stage import clear, ease, mix, ramp
 
 STONE = "sun-stone.jpg"
 # The photograph was taken from slightly below, so no carved ring is a true circle in it. For each ring its distance from
@@ -28,16 +28,18 @@ INNER_SEAM, OUTER_SEAM = 0.447, 0.570  # the two grooves where the stone comes a
 STONE_PIXELS = 1200
 EVEN_LIGHT_BLUR, EVEN_LIGHT, OWN_LIGHT = 70, 0.92, 0.5  # OWN_LIGHT: how much of the photograph's own light stays
 RELIEF = 0.065
+CARVING = ((0.6, 0.45), (1.6, 1.0), (5, 4.0))  # blur in pixels, and depth: the stone's grain, its cuts, its forms
+COLOUR_KEPT = 0.35  # the lamps coloured the hollows and the heights differently; the rest of that is taken out
 
 RADIUS_START, RADIUS_END = CIRCLE_R, 412
 OUTER_TURN, DAY_TURN = 6.0, -5.0  # degrees a second; positive is clockwise
 LIGHT_START, LIGHT_TURN = -145.0, 34.0
-FACE_LIGHT, FACE_LIGHT_SECONDS = 0.42, 3.0  # the warm light that comes to the face at the end
+FACE_LIGHT, FACE_LIGHT_SECONDS = 0.34, 3.0  # the light that comes to the face at the end
 
 SHADER = """
 uniform shader stone; uniform shader relief;
 uniform float2 centre; uniform float radius; uniform float outer; uniform float days; uniform float2 lamp;
-uniform float warm; uniform float2 seams; uniform float size;
+uniform float face; uniform float2 seams; uniform float size;
 
 float2 turn(float2 v, float a) { float c = cos(a), s = sin(a); return float2(c * v.x - s * v.y, s * v.x + c * v.y); }
 
@@ -47,7 +49,6 @@ half4 main(float2 at) {
     float angle = r > seams.y ? outer : (r > seams.x ? days : 0.0);
     float2 place = (turn(d, -angle) * 0.5 + 0.5) * size;
     float3 colour = stone.eval(place).rgb;
-    colour = mix(colour, float3(dot(colour, float3(0.3, 0.59, 0.11))), 0.45);
     float2 slope = turn(relief.eval(place).rg * 2.0 - 1.0, angle) * 2.6;
     slope -= d / max(r, 0.001) * smoothstep(0.965, 1.0, r) * 1.3;
     float3 normal = normalize(float3(-slope, 1.0));
@@ -59,8 +60,8 @@ half4 main(float2 at) {
     float2 gap = (float2(r) - seams) / 0.0065;
     light *= 1.0 - 0.85 * exp(-gap.x * gap.x) - 0.85 * exp(-gap.y * gap.y);
     float edge = clamp((1.0 - r) * radius, 0.0, 1.0);
-    float3 lit = colour * (light * float3(1.10, 0.96, 0.77) + warm * exp(-r * r / 0.10) * float3(1.30, 0.86, 0.42));
-    return half4(half3(min(lit, float3(1.0)) * edge), edge);
+    float3 lit = colour * (light + face * exp(-r * r / 0.10));
+    return half4(half3(pow(1.0 - exp(-1.8 * lit), float3(1.3)) * edge), edge);
 }
 """
 
@@ -71,7 +72,7 @@ def image_of(rgb: np.ndarray) -> skia.Image:
 
 @cache
 def stone_and_relief() -> tuple[skia.Image, skia.Image]:
-    """The disc made truly round and evenly lit, and the slope of its carving read from light and shade."""
+    """The disc, round, evenly lit and free of the museum's yellow lamps, and the slope of its carving."""
     photo = cv2.cvtColor(cv2.imread(str(ASSETS / STONE)), cv2.COLOR_BGR2RGB)
     width, height = photo.shape[1], photo.shape[0]
     y, x = np.mgrid[0:STONE_PIXELS, 0:STONE_PIXELS].astype(np.float32) / STONE_PIXELS * 2 - 1
@@ -87,13 +88,15 @@ def stone_and_relief() -> tuple[skia.Image, skia.Image]:
         distance = np.where(part, mix(edges[i], edges[i + 1], share), distance)
     scale = distance / np.maximum(r, 1e-6)
     source_x, source_y = CENTRE[0] * width + x * scale, CENTRE[1] * height + y * scale
-    disc = cv2.remap(cv2.GaussianBlur(photo, (0, 0), 0.9), source_x.astype(np.float32), source_y.astype(np.float32),
+    disc = cv2.remap(cv2.GaussianBlur(photo, (0, 0), 0.7), source_x.astype(np.float32), source_y.astype(np.float32),
                      cv2.INTER_LINEAR).astype(np.float32)
     grey = disc.mean(axis=2)
+    disc *= grey[r < 1].mean() / disc[r < 1].mean(axis=0)  # basalt is grey
     around = cv2.GaussianBlur(grey, (0, 0), EVEN_LIGHT_BLUR) * (1 - OWN_LIGHT) + grey[r < 1].mean() * OWN_LIGHT
     disc *= (EVEN_LIGHT * 128 / around)[:, :, None]
     grey = disc.mean(axis=2) / 128
-    height_map = cv2.GaussianBlur(grey, (0, 0), 1.6) * 1.2 + cv2.GaussianBlur(grey, (0, 0), 5) * 4
+    disc = mix(grey[:, :, None] * 128, disc, COLOUR_KEPT)
+    height_map = sum(depth * cv2.GaussianBlur(grey, (0, 0), blur) for blur, depth in CARVING)
     slope = [np.clip(cv2.Sobel(height_map, cv2.CV_32F, dx, 1 - dx) * RELIEF, -1, 1) for dx in (1, 0)]
     relief = np.dstack([*slope, np.zeros_like(grey)]) * 127.5 + 127.5
     return image_of(np.clip(disc, 0, 255).astype(np.uint8)), image_of(relief.astype(np.uint8))
@@ -110,13 +113,13 @@ def sun_stone(canvas: skia.Canvas, t: float, seconds: float) -> None:
     radius = mix(RADIUS_START, RADIUS_END, ease(t / seconds))
     lamp = math.radians(LIGHT_START + LIGHT_TURN * t)
     toward = (math.cos(lamp), math.sin(lamp))
-    glow(canvas, CIRCLE_X + toward[0] * radius, CIRCLE_Y + toward[1] * radius, 620, alpha=0.20)
     builder = skia.RuntimeShaderBuilder(stone_effect())
     linear = skia.SamplingOptions(skia.FilterMode.kLinear)
     for name, image in zip(("stone", "relief"), stone_and_relief(), strict=True):
         builder.setChild(name, image.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, linear))
     values = {"centre": (CIRCLE_X, CIRCLE_Y), "radius": radius, "outer": math.radians(OUTER_TURN * t),
-              "days": math.radians(DAY_TURN * t), "lamp": toward, "warm": FACE_LIGHT * ramp(t, seconds - FACE_LIGHT_SECONDS, FACE_LIGHT_SECONDS * 0.7),
+              "days": math.radians(DAY_TURN * t), "lamp": toward,
+              "face": FACE_LIGHT * ramp(t, seconds - FACE_LIGHT_SECONDS, FACE_LIGHT_SECONDS * 0.7),
               "seams": (INNER_SEAM, OUTER_SEAM), "size": float(STONE_PIXELS)}
     for name, value in values.items():
         builder.setUniform(name, value)

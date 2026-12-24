@@ -1,4 +1,7 @@
-"""Downloads the pictures, sounds and fonts named in assets.json and checks each one's hash."""
+"""Downloads the pictures, sounds and fonts named in assets.json and checks each one's hash.
+
+An item without a download address is kept in video/models/ and only checked.
+"""
 
 import hashlib
 import json
@@ -6,7 +9,7 @@ import time
 import urllib.error
 import urllib.request
 
-from .constants import ASSETS, ASSETS_FILE
+from .constants import ASSETS, ASSETS_FILE, MODELS
 
 HEADERS = {"User-Agent": "Mozilla/5.0 film-asset-fetch/1.0"}
 TRIES, WAIT_SECONDS, TOO_MANY_REQUESTS = 12, 30, 429
@@ -28,7 +31,7 @@ def download(url: str) -> bytes:
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     for asset in json.loads(ASSETS_FILE.read_text(encoding="utf-8")):
-        path = ASSETS / asset["file"]
+        path = (ASSETS if "download" in asset else MODELS) / asset["file"]
         if not path.exists():
             path.write_bytes(download(asset["download"]))
         if hashlib.sha256(path.read_bytes()).hexdigest() != asset["sha256"]:

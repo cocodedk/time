@@ -10,7 +10,10 @@ one small caption at a time.
 **Picture idea:** the circle. The egg, Aion's ring, Yama's wheel, the Sun Stone and Brahma's sun all sit in the same place on
 the screen, so each one seems to turn into the next.
 
-**Drawn scenes:** gold lines on black, one style throughout, so nobody mistakes them for ancient pictures.
+**Pictures:** in their own true colours, with no tint over them.
+
+**Drawn scenes:** white lines on black, one style throughout, so nobody mistakes them for ancient pictures. Solid things (the
+egg, the Moon and its board, the sickle, Jupiter) are modelled in Blender.
 
 **Sound:** epic through drums, choir and one simple melody, like an old ritual. No church organ, no blaring brass, no
 ticking clock and no slowly rising string pattern, so it does not sound like *Interstellar* or *Inception*.

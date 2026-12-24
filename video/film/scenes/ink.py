@@ -1,4 +1,4 @@
-"""Gold engraving lines: smooth curves, tapered strokes, and a bloom that makes them shine."""
+"""White engraving lines: smooth curves, tapered strokes, and a bloom that makes them shine."""
 
 from collections.abc import Callable
 from functools import cache
@@ -67,9 +67,9 @@ def whole(strokes: tuple[tuple[float, Points], ...]) -> skia.Path:
     return pen(strokes)
 
 
-def nib(width: float, shown: float = 1, alpha: float = 1, ink: skia.Shader | None = None, color: int = LINE) -> skia.Paint:
+def nib(width: float, shown: float = 1, alpha: float = 1, ink: skia.Shader | None = None) -> skia.Paint:
     """A pen for even lines. `shown` from 0 to 1 draws them as if by hand."""
-    return skia.Paint(Style=skia.Paint.kStroke_Style, StrokeWidth=width, AntiAlias=True, Shader=ink, Color=color,
+    return skia.Paint(Style=skia.Paint.kStroke_Style, StrokeWidth=width, AntiAlias=True, Shader=ink, Color=LINE,
                       Alphaf=clamp(alpha), StrokeCap=skia.Paint.kRound_Cap,
                       PathEffect=skia.TrimPathEffect.Make(0, max(shown, 0.001)) if shown < 1 else None)
 

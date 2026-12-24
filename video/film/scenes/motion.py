@@ -1,7 +1,5 @@
 """Smooth ways through a few points."""
 
-from ..stage import clamp
-
 Path = tuple[tuple[float, ...], ...]
 
 
@@ -9,7 +7,7 @@ def along(path: Path, t: float) -> tuple[float, ...]:
     """A soft curve through the path's points (Catmull-Rom); the first number of each point is its second."""
     i = max(0, min(len(path) - 2, sum(p[0] <= t for p in path) - 1))
     before, a, b, after = path[max(i - 1, 0)], path[i], path[i + 1], path[min(i + 2, len(path) - 1)]
-    x = clamp((t - a[0]) / (b[0] - a[0]))
+    x = max(0.0, min(1.0, (t - a[0]) / (b[0] - a[0])))
     span = b[0] - a[0]
     found = []
     for k in range(1, len(a)):

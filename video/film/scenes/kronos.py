@@ -1,13 +1,20 @@
-"""Shot 10: Kronos comes out of the dark, his three stars turn into years, and his sickle swallows them."""
-
-import math
+"""Shot 10: Kronos comes out of the dark, his three stars turn into years, and his iron sickle puts them out."""
 
 import skia
 
-from ..constants import HEIGHT, WIDTH
+from ..constants import WIDTH
+from ..solid.sickle_path import (
+    BETWEEN,
+    FIRST_SWALLOWED,
+    SICKLE_FROM,
+    YEARS,
+    row_y,
+    swallowed,
+    year_x,
+)
+from ..solids import solid
 from ..stage import (
     camera,
-    clamp,
     clear,
     cutout,
     draw_picture,
@@ -18,17 +25,7 @@ from ..stage import (
     vignette,
     with_alpha,
 )
-from .sickle import draw_sickle
-from .years import (
-    FIRST_X,
-    STEP,
-    SWALLOW_SECONDS,
-    YEARS,
-    draw_far_years,
-    draw_year,
-    row_y,
-    year_x,
-)
+from .years import draw_sparks, draw_year
 
 # The mask leaves only his hair, brow, eyes, arm and the sky. What he holds is never in the film.
 PICTURE, SAFE_MASK = "saturn.jpg", "10-saturn.png"
@@ -37,23 +34,19 @@ STARS = ((0.392, 0.053), (0.462, 0.051), (0.531, 0.053))
 STARS_AT = (960, 215)
 ZOOM_IN, ZOOM_OUT = 1.24, 1.0
 TILT_START, TILT_SECONDS = 1.4, 2.0
-LIGHT_FROM, LIGHT_TO = (1170, 640, 760), (820, 380, 1200)
+LIGHT_FROM, LIGHT_TO = (1150, 510, 580), (820, 380, 1200)
 
 KINDLE, KINDLE_SECONDS = 2.7, 0.8
 FALL, FALL_SECONDS = 3.5, 1.1
 GOD_GONE, GOD_GONE_SECONDS = 3.4, 0.9
 OTHERS_LIT, OUTWARD = 3.9, 0.12
-FAR_LIT = 4.0
 STAR_SIZE = 0.62
+SKY = 0.45
 
-FIRST_SWALLOWED, BETWEEN = 5.4, 0.5
-MOUTH_Y = 520
-SWING = 7
-
-
-def mouth_at(t: float) -> float:
-    """Where the sickle's mouth is: over each year at the moment it goes out."""
-    return FIRST_X + (t - FIRST_SWALLOWED) / BETWEEN * STEP
+# The last year swells while it is alone, so that everybody sees it go.
+LAST = YEARS - 1
+LAST_CUT = FIRST_SWALLOWED + LAST * BETWEEN
+SWELL, SWELL_SECONDS = 0.5, 1.0
 
 
 def view(t: float) -> tuple[float, float, float, float, float]:
@@ -85,7 +78,8 @@ def place(i: int, t: float) -> tuple[float, float, float, float]:
     x, y = year_x(i), row_y(year_x(i))
     middle = i - YEARS // 2
     if abs(middle) > 1:
-        return x, y, 1, ramp(t, OTHERS_LIT + OUTWARD * (abs(middle) - 1), 0.7)
+        swell = SWELL * ramp(t, LAST_CUT - SWELL_SECONDS, SWELL_SECONDS) if i == LAST else 0
+        return x, y, 1 + swell, ramp(t, OTHERS_LIT + OUTWARD * (abs(middle) - 1), 0.7)
     art, star = picture(PICTURE), STARS[middle + 1]
     focus_x, focus_y, zoom, at_x, at_y = view(t)
     star_x = at_x + (star[0] * art.width() - focus_x) * zoom
@@ -98,16 +92,12 @@ def place(i: int, t: float) -> tuple[float, float, float, float]:
 def kronos(canvas: skia.Canvas, t: float, seconds: float) -> None:
     """The god's eyes, his stars, and the years he eats."""
     clear(canvas)
-    stars(canvas, t, 0.3 * ramp(t, GOD_GONE, GOD_GONE_SECONDS), seed=10)
+    stars(canvas, t, SKY * ramp(t, GOD_GONE, GOD_GONE_SECONDS), seed=10)
     god(canvas, t)
-    mouth = mouth_at(t)
-    draw_far_years(canvas, t, ramp(t, FAR_LIT, 0.9), mouth)
-    for i in range(YEARS):
-        draw_year(canvas, i, t, place(i, t), clamp((t - FIRST_SWALLOWED - i * BETWEEN) / SWALLOW_SECONDS))
-    across = clamp(mouth / WIDTH)
-    canvas.save()
-    canvas.translate(mouth, MOUTH_Y)
-    canvas.rotate(mix(SWING, -SWING, across))
-    draw_sickle(canvas, mix(1, 0.6, across), 0.5 + 0.5 * math.sin(t * 1.6))
-    canvas.restore()
-    vignette(canvas, 0.7, WIDTH / 2, HEIGHT / 2)
+    years = [place(i, t) for i in range(YEARS)]
+    for i, year in enumerate(years):
+        draw_year(canvas, i, t, year, swallowed(i, t))
+    if t >= SICKLE_FROM:
+        solid(canvas, "sickle", t - SICKLE_FROM)
+    for i, (x, y, _, _) in enumerate(years):
+        draw_sparks(canvas, i, t, x, y)

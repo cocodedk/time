@@ -11,6 +11,7 @@ SOLID = BUILD / "solid"
 MASKS = VIDEO / "masks"
 SHOTS_FILE = VIDEO / "shots.json"
 ASSETS_FILE = VIDEO / "assets.json"
+MODELS = VIDEO / "models"  # 3D models that cannot be fetched without a login
 SILENT_FILM = BUILD / "silent.mp4"
 SOUNDTRACK = BUILD / "soundtrack.wav"
 FILM = BUILD / "makers-of-time.mp4"
