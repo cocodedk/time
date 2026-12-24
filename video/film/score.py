@@ -109,24 +109,26 @@ def keepers(mix: Mix) -> None:
 def devourers(mix: Mix) -> None:
     """Chapter 3: one heavy beat a second, the choir an octave down, metal for every year swallowed."""
     begin, peak_at = START[10] + GOD_LATE, START[12]
+    dark = peak_at - START[10]
+    beats = int(dark)
+    beat = (peak_at - begin) / beats  # a touch under a second, so that the next chapter begins on the beat
     for i, root in enumerate((33, 31, 34, 33)):
-        at, seconds = begin + 5 * i, 5 if i < 3 else peak_at - begin - 15
+        at, seconds = begin + 5 * beat * i, 5 * beat
         for midi, gain in ((root + 12, 0.8), (root + 19, 0.6), (root + 24, 0.35 + 0.15 * i)):
             put(mix.voices, sing(midi, seconds, rise=0.5, fall=0.6), at, gain * (0.8 + 0.12 * i))
         put(mix.voices, bowed([(0, root, seconds), (0.01, root, seconds)], seed=i, bright=0.5), at, 0.4)
-    dark = peak_at - START[10]
-    put(mix.voices, swell(murk(dark, 90, 1500), ((0, 0), (3, 0.6), (dark - 0.2, 1), (dark, 0))), START[10], 0.5)
-    for i in range(int(dark)):
-        strong = 0.27 + 0.013 * i
-        put(mix.strokes, frame_drum("drum-1"), begin + i, strong, -0.2)
-        put(mix.rhythm, frame_drum("drum-2"), begin + i, 0.6 * strong, 0.3)
-        daf_beat(mix, begin + i, 0.22 + 0.016 * i, i, busy=i > 9)
+    put(mix.voices, swell(murk(dark + 1.5, 90, 1500), ((0, 0), (3, 0.6), (dark, 1), (dark + 1.5, 0))), START[10], 0.5)
+    for i in range(beats):
+        at, strong = begin + i * beat, 0.27 + 0.013 * i
+        put(mix.strokes, frame_drum("drum-1"), at, strong, -0.2)
+        put(mix.rhythm, frame_drum("drum-2"), at, 0.6 * strong, 0.3)
+        daf_beat(mix, at, 0.22 + 0.016 * i, i, busy=i > 9)
     for i in range(YEARS):
         swallowed = START[10] + FIRST_SWALLOWED + i * BETWEEN
-        on_beat = begin + round((swallowed - begin) * 2) / 2
+        on_beat = begin + round((swallowed - begin) / beat * 2) / 2 * beat
         put(mix.strokes, struck_metal(57 if i % 2 else 50), on_beat, 0.13, -0.5 + i / YEARS)
-    for shot in (10, 11):
-        put(mix.strokes, god_stroke(), START[shot] + GOD_LATE, 1.0)
+    for at in (begin, begin + beats / 2 * beat):  # Kronos, and Yama half way
+        put(mix.strokes, god_stroke(), at, 1.0)
     for i in range(12):  # a roll into the peak
         put(mix.rhythm, frame_drum("drum-2"), peak_at - 1.5 + i / 8, 0.12 + 0.035 * i, 0.4 * (-1) ** i)
 
