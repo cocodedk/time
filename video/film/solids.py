@@ -6,6 +6,7 @@ python -m film.solids egg --stills 6    six evenly spaced frames of one scene, f
 
 import argparse
 import ast
+import math
 import shutil
 import subprocess
 from functools import lru_cache
@@ -55,7 +56,7 @@ def render(scene: str, stills: int | None) -> None:
     shutil.rmtree(SOLID / scene, ignore_errors=True)
     (SOLID / scene).mkdir(parents=True)
     last = last_frame(scene)
-    step = max(1, last // stills) if stills else 1
+    step = math.ceil((last + 1) / stills) if stills else 1
     subprocess.run(["blender", "-b", "--python-exit-code", "1", "--python", str(SCENES / "run.py"), "--", scene, "0",
                     str(last), str(step)], check=True, stdout=subprocess.DEVNULL)
     print(SOLID / scene)

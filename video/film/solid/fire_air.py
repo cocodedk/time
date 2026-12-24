@@ -1,5 +1,6 @@
 """The burning air of shot 5: Blender's own fire, one box of air for each twin, worked out once and kept on disk."""
 
+import inspect
 import math
 import shutil
 from pathlib import Path
@@ -10,6 +11,7 @@ import numpy as np
 
 from ..constants import BUILD, FPS
 from . import fire_way
+from .board_moves import ease
 from .fire_way import APART, BRIGHT, DARK, hearth, strength
 
 AIR = BUILD / "fire"
@@ -101,7 +103,7 @@ def burn(twin: Twin, seconds: float) -> bpy.types.Object:
     rules.fluid_group = hearths
     rules.cache_type, rules.cache_frame_end = "ALL", frame(seconds)
     rules.cache_directory = str(kept)
-    recipe = "\n".join([f"{twin} {seconds}", *(Path(module).read_text() for module in (__file__, fire_way.__file__))])
+    recipe = "\n".join([f"{twin} {seconds}", *(Path(module).read_text() for module in (__file__, fire_way.__file__)), inspect.getsource(ease)])
     done = kept / "recipe.txt"
     if not done.exists() or done.read_text() != recipe:
         shutil.rmtree(kept, ignore_errors=True)
