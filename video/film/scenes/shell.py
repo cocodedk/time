@@ -6,7 +6,7 @@ from functools import cache
 import numpy as np
 import skia
 
-from ..constants import PALE_GOLD
+from ..constants import WHITE
 from ..stage import ease, glow, ramp
 from .ink import nib, polygon
 
@@ -76,7 +76,7 @@ def draw_crack(canvas: skia.Canvas, crack: float) -> None:
         taper = np.sin(np.linspace(0.25, math.pi, len(fine))) if i == 0 else np.linspace(1, 0, len(fine))
         off = np.stack([taper * width * (0.5 if i == 0 else 0.28), np.zeros(len(fine))], 1)
         opening = polygon(np.vstack([fine - off, (fine + off)[::-1]]))
-        for blur, color in ((26, WARM), (9, PALE_GOLD), (0, LIGHT)):
+        for blur, color in ((26, WARM), (9, WHITE), (0, LIGHT)):
             canvas.drawPath(opening, skia.Paint(Color=color, AntiAlias=True, BlendMode=skia.BlendMode.kPlus if blur else skia.BlendMode.kSrcOver,
                                                 MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, blur) if blur else None))
     canvas.restore()

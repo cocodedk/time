@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import skia
 
-from ..constants import ASSETS, CIRCLE_X, CIRCLE_Y, DEEP_GOLD, GOLD, PALE_GOLD
+from ..constants import ASSETS, CIRCLE_X, CIRCLE_Y, GREY, LINE, WHITE
 from ..stage import (
     SMOOTH,
     camera,
@@ -99,7 +99,7 @@ def title_words(canvas: skia.Canvas, spacing: float, alpha: float) -> None:
     steps = [face.measureText(letter) + spacing for letter in TITLE]
     left = CIRCLE_X - (sum(steps) - spacing) / 2
     blob = skia.TextBlob.MakeFromPosTextH(TITLE, [left + sum(steps[:i]) for i in range(len(steps))], TITLE_Y, face)
-    metal = skia.GradientShader.MakeLinear([(0, TITLE_Y - 78), (0, TITLE_Y + 4)], [0xFFFFF8E2, PALE_GOLD, GOLD], [0, 0.45, 1])
+    metal = skia.GradientShader.MakeLinear([(0, TITLE_Y - 78), (0, TITLE_Y + 4)], [0xFFFFF8E2, WHITE, LINE], [0, 0.45, 1])
     canvas.drawTextBlob(blob, 0, 0, skia.Paint(Color=0xFF000000, Alphaf=alpha,
                                                MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 16)))
     canvas.drawTextBlob(blob, 0, 0, skia.Paint(Shader=metal, AntiAlias=True, Alphaf=alpha))
@@ -115,7 +115,7 @@ def title(canvas: skia.Canvas, t: float, seconds: float) -> None:
         sparks.addCircle(CIRCLE_X + (x - CIRCLE_X) * reach, CIRCLE_Y + (y - CIRCLE_Y) * reach, min(size, 2.6))
 
     def scene(c: skia.Canvas) -> None:
-        c.drawPath(sparks, skia.Paint(Color=PALE_GOLD, AntiAlias=True, Alphaf=mix(1, 0.5, ramp(t, 1, 3))))
+        c.drawPath(sparks, skia.Paint(Color=WHITE, AntiAlias=True, Alphaf=mix(1, 0.5, ramp(t, 1, 3))))
         c.save()
         image = phanes()
         zoom = 2 * OVAL_HALF_HEIGHT / OVAL_PIXELS * (0.97 + 0.01 * t)
@@ -126,6 +126,6 @@ def title(canvas: skia.Canvas, t: float, seconds: float) -> None:
     shining(canvas, scene, 0.7)
     shade = skia.GradientShader.MakeLinear([(0, TITLE_Y - 190), (0, TITLE_Y + 120)], [0, 0xC0050408, 0xC0050408, 0], [0, 0.4, 0.66, 1])
     canvas.drawPaint(skia.Paint(Shader=shade, Alphaf=ramp(t, 1.4, 1.2)))
-    glow(canvas, CIRCLE_X, CIRCLE_Y, 1300, DEEP_GOLD, mix(1, 0.25, ramp(t, 0.8, 2.5)))
+    glow(canvas, CIRCLE_X, CIRCLE_Y, 1300, GREY, mix(1, 0.25, ramp(t, 0.8, 2.5)))
     title_words(canvas, mix(*TITLE_SPACING, clamp(t / seconds)), ramp(t, 1.5, 1.2))
     flood(canvas, mix(LIGHT_REACH[1], 500, ramp(t, 0.2, 1.8)), 1 - ramp(t, 0.5, 1.5))

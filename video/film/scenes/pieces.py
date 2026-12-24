@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import skia
 
-from ..constants import DEEP_GOLD, GOLD, PALE_GOLD
+from ..constants import GREY, LINE, WHITE
 from ..stage import ease
 from .moon_board import View, square_centre, stroke
 
@@ -55,7 +55,7 @@ def draw_shadow(canvas: skia.Canvas, view: View, x: float, z: float) -> None:
 def draw_piece(canvas: skia.Canvas, view: View, x: float, lift: float, z: float, cone: bool) -> None:
     """One turned piece with rim lines and engraved shading."""
     profile, rings = (CONE, CONE_RINGS) if cone else (REEL, REEL_RINGS)
-    light = PALE_GOLD if cone else GOLD
+    light = WHITE if cone else LINE
     size = view.scale(x, z)
     flat = math.sin(math.radians(view.pitch))
     levels = [(view.spot(x, lift + h, z), r * size) for r, h in profile]
@@ -93,7 +93,7 @@ def draw_piece(canvas: skia.Canvas, view: View, x: float, lift: float, z: float,
     lid = skia.Path()
     lid.addOval(ring(-2))
     stroke(canvas, lid, size * 0.018, light, 0.9)
-    stroke(canvas, body, size * 0.02, PALE_GOLD if cone else DEEP_GOLD, 0.8)
+    stroke(canvas, body, size * 0.02, WHITE if cone else GREY, 0.8)
 
 
 def draw_pieces(canvas: skia.Canvas, view: View, squares: tuple[int, ...], moves: tuple[Move, ...], t: float) -> None:

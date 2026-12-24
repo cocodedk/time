@@ -6,7 +6,7 @@ from functools import cache
 import numpy as np
 import skia
 
-from ..constants import CIRCLE_R, CIRCLE_X, CIRCLE_Y, GOLD, HEIGHT, PALE_GOLD, WIDTH
+from ..constants import CIRCLE_R, CIRCLE_X, CIRCLE_Y, HEIGHT, LINE, WHITE, WIDTH
 from ..stage import mix, with_alpha
 
 STAR_COUNT, STAR_SEED = 640, 19
@@ -40,17 +40,17 @@ def wheeling_stars(canvas: skia.Canvas, t: float, alpha: float = 1, trail: float
         shine = alpha * (0.75 + TWINKLE * math.sin(phase + t * 1.3))
         x = CIRCLE_X + distance * math.cos(math.radians(angle))
         y = CIRCLE_Y + distance * math.sin(math.radians(angle))
-        canvas.drawCircle(x, y, size, skia.Paint(Color=with_alpha(PALE_GOLD, shine), AntiAlias=True))
+        canvas.drawCircle(x, y, size, skia.Paint(Color=with_alpha(WHITE, shine), AntiAlias=True))
         if trail > 0:
             box = skia.Rect(CIRCLE_X - distance, CIRCLE_Y - distance, CIRCLE_X + distance, CIRCLE_Y + distance)
             canvas.drawArc(box, angle - trail, trail, False, skia.Paint(
-                Color=with_alpha(PALE_GOLD, shine * TRAIL_ALPHA), StrokeWidth=size, AntiAlias=True,
+                Color=with_alpha(WHITE, shine * TRAIL_ALPHA), StrokeWidth=size, AntiAlias=True,
                 Style=skia.Paint.kStroke_Style))
 
 
 def golden(color: int, amount: float) -> int:
     """The colour mixed with gold, so that a light growing weaker turns warm and not grey."""
-    return int.from_bytes(round(mix(a, b, amount)) for a, b in zip(color.to_bytes(4), GOLD.to_bytes(4), strict=True))
+    return int.from_bytes(round(mix(a, b, amount)) for a, b in zip(color.to_bytes(4), LINE.to_bytes(4), strict=True))
 
 
 def flood(canvas: skia.Canvas, size: float, alpha: float) -> None:
@@ -58,6 +58,6 @@ def flood(canvas: skia.Canvas, size: float, alpha: float) -> None:
     if alpha <= 0:
         return
     radius, stops = mix(FLOOD_SMALL, FLOOD_FULL, size), (0, FLOOD_CREAM * size, FLOOD_SOLID * size, 1)
-    colors = [*(golden(color, 1 - size) for color in FLOOD_COLORS), with_alpha(GOLD, 0)]
+    colors = [*(golden(color, 1 - size) for color in FLOOD_COLORS), with_alpha(LINE, 0)]
     light = skia.GradientShader.MakeRadial((CIRCLE_X, CIRCLE_Y), radius, colors, stops)
     canvas.drawPaint(skia.Paint(Shader=light, Alphaf=alpha))

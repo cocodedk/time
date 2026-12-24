@@ -5,7 +5,7 @@ import math
 import numpy as np
 import skia
 
-from ..constants import CIRCLE_X, EMBER, GOLD
+from ..constants import CIRCLE_X, EMBER, LINE
 from ..stage import clamp, clear, ease, glow, mix, ramp, with_alpha
 from .ink import nib, polygon, shining
 
@@ -88,7 +88,7 @@ def sparks(canvas: skia.Canvas, t: float, split: float, birth: float) -> None:
         side = -1 if i % 2 else 1
         drift = 120 * math.sin(i * 5.3) + 30 * math.sin(t * 1.3 + i)
         x = CIRCLE_X + side * (APART + LEAN * life) * split + drift * (0.4 + life)
-        color = EMBER if side > 0 and split > 0.5 else GOLD
+        color = EMBER if side > 0 and split > 0.5 else LINE
         canvas.drawCircle(x, BASE_Y - 60 - 840 * life, 1.1 + 1.6 * (math.sin(i * 1.9) ** 2), skia.Paint(
             Color=with_alpha(color, birth * math.sin(math.pi * life) ** 1.5), AntiAlias=True))
 

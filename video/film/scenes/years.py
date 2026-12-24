@@ -6,8 +6,8 @@ from functools import cache
 import numpy as np
 import skia
 
-from ..constants import DEEP_GOLD, EMBER, GOLD, WIDTH
-from ..stage import SMOOTH, clamp, ease, glow, gold_line, mix, with_alpha
+from ..constants import EMBER, GREY, LINE, WIDTH
+from ..stage import SMOOTH, bright_line, clamp, ease, glow, mix, with_alpha
 
 YEARS, FIRST_X, STEP = 9, 200, 190
 ROW_Y, ROW_SAG = 560, 46
@@ -59,16 +59,16 @@ def sun_sheet(lit: bool) -> skia.Image:
     canvas = surface.getCanvas()
     canvas.scale(SHEET_SCALE, SHEET_SCALE)
     canvas.translate(SHEET_R, SHEET_R)
-    color, alpha = (GOLD, 1.0) if lit else (DEEP_GOLD, 0.3)
+    color, alpha = (LINE, 1.0) if lit else (GREY, 0.3)
     for r, width in ((SUN_R * 0.76, 1.6), (SUN_R, 2.4)):
-        gold_line(canvas, skia.Path.Circle(0, 0, r), width, alpha=alpha, color=color)
+        bright_line(canvas, skia.Path.Circle(0, 0, r), width, alpha=alpha, color=color)
     for month in range(MONTHS):
         angle = month * math.tau / MONTHS
         c, s = math.cos(angle), math.sin(angle)
-        gold_line(canvas, skia.Path().moveTo(c * SUN_R * 0.76, s * SUN_R * 0.76).lineTo(c * SUN_R * 0.96, s * SUN_R * 0.96),
+        bright_line(canvas, skia.Path().moveTo(c * SUN_R * 0.76, s * SUN_R * 0.76).lineTo(c * SUN_R * 0.96, s * SUN_R * 0.96),
                   1.8, alpha=alpha, color=color)
         long = month % 2 == 0
-        gold_line(canvas, ray(angle, SUN_R + 5, SUN_R + (36 if long else 22), 5 if long else 0), 1.5, alpha=alpha,
+        bright_line(canvas, ray(angle, SUN_R + 5, SUN_R + (36 if long else 22), 5 if long else 0), 1.5, alpha=alpha,
                   color=color)
     if lit:
         core = skia.GradientShader.MakeRadial((0, 0), CORE_R, list(CORE), [0, 0.5, 1])
@@ -106,7 +106,7 @@ def draw_year(canvas: skia.Canvas, i: int, t: float, place: tuple[float, float, 
             age = clamp((gone - late * 0.3) / 0.7)
             away = ease(age) * (60 + 230 * reach)
             glow(canvas, x - away, y + (height - 0.5) * 70 * (1 - age * 0.6), 3 + 6 * grain,
-                 EMBER if grain > 0.6 else GOLD, math.sin(math.pi * age))
+                 EMBER if grain > 0.6 else LINE, math.sin(math.pi * age))
 
 
 def draw_far_years(canvas: skia.Canvas, t: float, lit: float, mouth_x: float) -> None:

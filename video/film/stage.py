@@ -14,10 +14,10 @@ from .constants import (
     CAPTION_IN,
     CAPTION_SIZE,
     CAPTION_X,
-    GOLD,
     HEIGHT,
+    LINE,
     MASKS,
-    PALE_GOLD,
+    WHITE,
     WIDTH,
 )
 
@@ -83,14 +83,14 @@ def draw_picture(canvas: skia.Canvas, image: skia.Image, alpha: float = 1) -> No
     canvas.drawImage(image, 0, 0, SMOOTH, skia.Paint(Alphaf=clamp(alpha)))
 
 
-def glow(canvas: skia.Canvas, x: float, y: float, radius: float, color: int = GOLD, alpha: float = 1) -> None:
+def glow(canvas: skia.Canvas, x: float, y: float, radius: float, color: int = LINE, alpha: float = 1) -> None:
     """A soft round light that adds to what is under it."""
     shader = skia.GradientShader.MakeRadial((x, y), max(radius, 1), [with_alpha(color, alpha), with_alpha(color, 0)])
     canvas.drawCircle(x, y, radius, skia.Paint(Shader=shader, BlendMode=skia.BlendMode.kPlus, AntiAlias=True))
 
 
-def gold_line(canvas: skia.Canvas, path: skia.Path, width: float = 4, shown: float = 1, alpha: float = 1,
-              color: int = GOLD) -> None:
+def bright_line(canvas: skia.Canvas, path: skia.Path, width: float = 4, shown: float = 1, alpha: float = 1,
+              color: int = LINE) -> None:
     """A glowing line. `shown` from 0 to 1 draws it as if by hand."""
     if shown <= 0 or alpha <= 0:
         return
@@ -114,7 +114,7 @@ def stars(canvas: skia.Canvas, t: float, alpha: float = 1, seed: int = 1, count:
     """A quiet, slightly twinkling sky."""
     for x, y, size, phase in star_field(seed, count):
         shine = alpha * (0.45 + 0.3 * math.sin(phase + t * 1.3))
-        canvas.drawCircle(x, y, min(size, 3), skia.Paint(Color=with_alpha(PALE_GOLD, shine), AntiAlias=True))
+        canvas.drawCircle(x, y, min(size, 3), skia.Paint(Color=with_alpha(WHITE, shine), AntiAlias=True))
 
 
 def vignette(canvas: skia.Canvas, strength: float = 0.75, x: float = WIDTH / 2, y: float = HEIGHT / 2,
@@ -137,7 +137,7 @@ def font(size: float, italic: bool = False, weight: int = 500) -> skia.Font:
 
 
 def text(canvas: skia.Canvas, words: str, x: float, y: float, size: float, alpha: float = 1, centered: bool = True,
-         italic: bool = False, color: int = PALE_GOLD) -> None:
+         italic: bool = False, color: int = WHITE) -> None:
     """One line of text on a soft shadow. (x, y) is the baseline's middle, or its left end."""
     if alpha <= 0:
         return

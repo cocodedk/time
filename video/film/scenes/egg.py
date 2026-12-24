@@ -6,7 +6,7 @@ from itertools import pairwise
 import numpy as np
 import skia
 
-from ..constants import CIRCLE_X, CIRCLE_Y, DEEP_GOLD, GOLD, PALE_GOLD
+from ..constants import CIRCLE_X, CIRCLE_Y, GREY, LINE, WHITE
 from ..stage import clamp, ease, glow, mix, ramp
 from .heads import head
 from .ink import polygon, shining, smooth
@@ -88,11 +88,11 @@ def draw_body(canvas: skia.Canvas, coil: float, t: float, shown: float, ink: ski
 def draw_egg(canvas: skia.Canvas, t: float, coil: float, crack: float, alpha: float = 1, shown: float = 1) -> None:
     """The egg on the shared circle. `coil` 0 to 1 tightens the snake, `crack` 0 to 1 opens the egg until light fills
     the frame, and `shown` 0 to 1 draws the lines as if by hand. Draws over what is there; clear the canvas first."""
-    ink = skia.GradientShader.MakeRadial((0, -60), 1000, [PALE_GOLD, GOLD, 0xFFB57F33, DEEP_GOLD], [0, 0.35, 0.7, 1])
+    ink = skia.GradientShader.MakeRadial((0, -60), 1000, [WHITE, LINE, 0xFFB57F33, GREY], [0, 0.35, 0.7, 1])
 
     def scene(c: skia.Canvas) -> None:
         c.translate(CIRCLE_X, EGG_Y)
-        glow(c, 0, 0, 760, GOLD, 0.16 * shown)
+        glow(c, 0, 0, 760, LINE, 0.16 * shown)
         wings(c, t, shown * 1.6 - 0.35 if shown < 1 else 2, ink)
         draw_body(c, coil, t, shown * 1.5, ink, in_front=False)
         sway = 3 * math.sin(t * 0.7)

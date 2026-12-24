@@ -12,7 +12,7 @@ import bpy
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from film.constants import FPS, HEIGHT, SOLID, WIDTH  # noqa: E402
+from film.constants import FPS, HEIGHT, SOLID, WIDTH
 
 SAMPLES = 48
 

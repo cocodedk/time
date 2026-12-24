@@ -6,8 +6,8 @@ from itertools import pairwise
 import numpy as np
 import skia
 
-from ..constants import DEEP_GOLD, GOLD, PALE_GOLD
-from ..stage import SMOOTH, gold_line, with_alpha
+from ..constants import GREY, LINE, WHITE
+from ..stage import SMOOTH, bright_line, with_alpha
 
 # The blade is two chains of cubic curves from the handle to the tip. (0, 0) is the middle of its mouth.
 BACK = (((-30, -462), (-270, -455), (-455, -260), (-450, -20)), ((-444, 220), (-190, 400), (215, 318)))
@@ -71,7 +71,7 @@ def bare_blade() -> skia.Path:
 def engrave(canvas: skia.Canvas) -> None:
     """Rules, a band of scales and fine strokes that follow the curve."""
     for share, width in ((SPINE, 2.2), (BAND, 2.2), (BAND + 0.045, 1)):
-        gold_line(canvas, line(across(share)[30:-round(SAMPLES * 0.1)]), width, alpha=0.9)
+        bright_line(canvas, line(across(share)[30:-round(SAMPLES * 0.1)]), width, alpha=0.9)
     upper, lower = across(SPINE), across(BAND)
     steps = np.linspace(30, len(upper) * 0.88, SCALES).astype(int)
     for here, there in pairwise(steps):
@@ -79,14 +79,14 @@ def engrave(canvas: skia.Canvas) -> None:
         bend = skia.Path().moveTo(*top)
         bend.cubicTo(*(top * 0.3 + upper[there] * 0.7), *(end * 0.9 + upper[there] * 0.1), *end)
         bend.cubicTo(*(end * 0.9 + lower[there] * 0.1), *(bottom * 0.3 + lower[there] * 0.7), *bottom)
-        gold_line(canvas, bend, 1.5, alpha=0.85)
-        gold_line(canvas, line(np.array([(top + bottom) / 2, end * 0.75 + (top + bottom) / 2 * 0.25])), 1, alpha=0.6)
+        bright_line(canvas, bend, 1.5, alpha=0.85)
+        bright_line(canvas, line(np.array([(top + bottom) / 2, end * 0.75 + (top + bottom) / 2 * 0.25])), 1, alpha=0.6)
     for n, share in enumerate(CONTOURS):
-        gold_line(canvas, line(across(share)[60 + 50 * n:-round(SAMPLES * (0.12 + 0.05 * n))]), 1, alpha=0.6 - 0.1 * n)
+        bright_line(canvas, line(across(share)[60 + 50 * n:-round(SAMPLES * (0.12 + 0.05 * n))]), 1, alpha=0.6 - 0.1 * n)
     deep, edge = across(0.56), toothed_edge()
     for n, i in enumerate(np.linspace(40, len(deep) * 0.95, HATCHES).astype(int)):
         reach = 0.5 + 0.5 * (n % 2) * np.sin(n * 0.37) ** 2
-        gold_line(canvas, line(np.array([edge[i], edge[i] + (deep[i] - edge[i]) * reach])), 1, alpha=0.5)
+        bright_line(canvas, line(np.array([edge[i], edge[i] + (deep[i] - edge[i]) * reach])), 1, alpha=0.5)
 
 
 def handle(canvas: skia.Canvas) -> None:
@@ -98,12 +98,12 @@ def handle(canvas: skia.Canvas) -> None:
     shade = skia.GradientShader.MakeLinear([skia.Point(*(start - b)), skia.Point(*(start + b))],
                                            [BLADE_DARK, BLADE_LIGHT, BLADE_DARK])
     canvas.drawPath(shape, skia.Paint(Shader=shade, AntiAlias=True))
-    gold_line(canvas, shape, 3)
+    bright_line(canvas, shape, 3)
     for share in COLLARS:
         middle, half = start + (end - start) * share, a + (b - a) * share
         ring = skia.Path().moveTo(*(middle - half * 1.12))
         ring.quadTo(*(middle + (start - end) * 0.03), *(middle + half * 1.12))
-        gold_line(canvas, ring, 3.5)
+        bright_line(canvas, ring, 3.5)
 
 
 @cache
@@ -115,8 +115,8 @@ def sheet() -> skia.Image:
     fill = skia.GradientShader.MakeRadial((-40, -60), 480, [BLADE_LIGHT, BLADE_LIGHT, BLADE_DARK], [0, 0.45, 1])
     canvas.drawPath(blade(), skia.Paint(Shader=fill, AntiAlias=True))
     engrave(canvas)
-    gold_line(canvas, line(across(0)), 5)
-    gold_line(canvas, line(toothed_edge()), 2.6, color=PALE_GOLD)
+    bright_line(canvas, line(across(0)), 5)
+    bright_line(canvas, line(toothed_edge()), 2.6, color=WHITE)
     handle(canvas)
     return surface.makeImageSnapshot().withDefaultMipmaps()
 
@@ -128,5 +128,5 @@ def draw_sickle(canvas: skia.Canvas, light: float, sheen: float) -> None:
     y = SHEET.top() / 2 + (SHEET.bottom() - SHEET.top() / 2) * sheen
     gleam = skia.GradientShader.MakeLinear(
         [skia.Point(-450, y - SHEEN_WIDTH), skia.Point(-300, y + SHEEN_WIDTH)],
-        [with_alpha(DEEP_GOLD, 0), with_alpha(GOLD, 0.32 * light), with_alpha(DEEP_GOLD, 0)])
+        [with_alpha(GREY, 0), with_alpha(LINE, 0.32 * light), with_alpha(GREY, 0)])
     canvas.drawPath(bare_blade(), skia.Paint(Shader=gleam, BlendMode=skia.BlendMode.kPlus, AntiAlias=True))

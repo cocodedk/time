@@ -2,7 +2,7 @@
 
 import skia
 
-from ..constants import GOLD, HEIGHT, WIDTH
+from ..constants import HEIGHT, LINE, WIDTH
 from ..stage import clamp, clear, glow, ramp, vignette
 from .brahma import brahma
 from .credits import credits
@@ -35,7 +35,7 @@ def triumph(canvas: skia.Canvas, t: float, seconds: float) -> None:
     image = toned("triumph.jpg", 0.12, 0.95, (0.024, 0.03, 0.982, 0.962), 0.05)
     *view, light = journey(TRIUMPH_PATH)(t)
     draw_relief(canvas, image, "16-near.png", view, TRIUMPH_DEPTH)
-    glow(canvas, WIDTH * light, HEIGHT * 0.4, 900, GOLD, 0.10)
+    glow(canvas, WIDTH * light, HEIGHT * 0.4, 900, LINE, 0.10)
     vignette(canvas, 0.9, WIDTH * light, HEIGHT * 0.45, 1120)
     dust(canvas, t, 0.5)
 

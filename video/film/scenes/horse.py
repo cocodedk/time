@@ -5,7 +5,7 @@ import math
 import numpy as np
 import skia
 
-from ..constants import DEEP_GOLD, GOLD, NIGHT_BLUE, PALE_GOLD
+from ..constants import GREY, LINE, NIGHT_BLUE, WHITE
 from ..stage import camera, clear, glow, mix, ramp, stars, with_alpha
 from .horse_eyes import Bare, eye, star_places, tiny_eyes
 from .ink import Points, nib, polygon, shining, smooth
@@ -52,7 +52,7 @@ INSIDE = 0xFF090B18
 HIDDEN_NODES = 8
 # Dim clouds of light in the sky: x, y, size, colour, strength.
 CLOUDS = ((300, 760, 620, 0xFF5A3A78, 0.20), (820, 560, 560, 0xFF8A5A1E, 0.14), (1500, 240, 700, 0xFF2C4A8C, 0.30), (1880, 60, 520, 0xFF8A5A1E, 0.18))
-HAIR = ((1.5, PALE_GOLD), (0.7, DEEP_GOLD), (0.7, GOLD))
+HAIR = ((1.5, WHITE), (0.7, GREY), (0.7, LINE))
 
 
 def running(points: np.ndarray, t: float) -> np.ndarray:
@@ -104,7 +104,7 @@ def draw_lines(canvas: skia.Canvas, t: float) -> None:
                 continue
             lit = ramp(t, 0.6 + 0.045 * k, 0.8)
             size = 1.2 + 1.7 * (math.sin(k * 7.3 + i) ** 2)
-            canvas.drawCircle(x, y, size * (0.5 + 0.5 * lit), skia.Paint(Color=with_alpha(PALE_GOLD, 0.35 + 0.65 * lit), AntiAlias=True))
+            canvas.drawCircle(x, y, size * (0.5 + 0.5 * lit), skia.Paint(Color=with_alpha(WHITE, 0.35 + 0.65 * lit), AntiAlias=True))
     for i, line in enumerate(MUSCLES):
         canvas.drawPath(polygon(running(smooth(line), t), closed=False), nib(1, ramp(t, 2.2 + 0.1 * i, 1.4), 0.5))
 
@@ -130,7 +130,7 @@ def star_horse(canvas: skia.Canvas, t: float, seconds: float) -> None:
             twinkle = shine * (0.42 + 0.3 * math.sin(t * 1.7 + group * 1.6))
             spots = [skia.Point(x, y) for x, y in running(dust[group::4], t).tolist()]
             c.drawPoints(skia.Canvas.PointMode.kPoints_PointMode, spots, skia.Paint(
-                Color=with_alpha(PALE_GOLD, twinkle), StrokeWidth=0.9 + 0.35 * group, StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
+                Color=with_alpha(WHITE, twinkle), StrokeWidth=0.9 + 0.35 * group, StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
         tiny_eyes(c, running(tiny, t), t)
         places = running(np.vstack([[HEAD_EYE], eyes]), t)
         for i, (x, y) in enumerate(places.tolist()):
@@ -139,6 +139,6 @@ def star_horse(canvas: skia.Canvas, t: float, seconds: float) -> None:
             if opened > 0:
                 eye(c, x, y, size * (0.5 + 0.5 * opened), opened, 20 * math.sin(i * 1.3))
             else:
-                c.drawCircle(x, y, 1.6, skia.Paint(Color=with_alpha(PALE_GOLD, shine), AntiAlias=True))
+                c.drawCircle(x, y, 1.6, skia.Paint(Color=with_alpha(WHITE, shine), AntiAlias=True))
 
     shining(canvas, scene, 0.65)

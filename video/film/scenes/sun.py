@@ -5,8 +5,8 @@ from functools import cache
 
 import skia
 
-from ..constants import CIRCLE_R, DEEP_GOLD, EMBER, GOLD, PALE_GOLD
-from ..stage import ease, glow, gold_line, mix, with_alpha
+from ..constants import CIRCLE_R, EMBER, GREY, LINE, WHITE
+from ..stage import bright_line, ease, glow, mix, with_alpha
 
 FLAMES = 28
 FLAME_INNER, FLAME_TIP, NEEDLE_TIP = 1.05, 1.30, 1.20
@@ -79,7 +79,7 @@ def draw_sun(canvas: skia.Canvas, x: float, y: float, height: float, turn: float
     """The sun with its middle at (x, y). Low in the sky (`height` near 0) it is a dark ember, at noon bright gold."""
     high = ease(height * 1.2)
     glow(canvas, x, y, CIRCLE_R * 3.4, EMBER, 0.30)
-    glow(canvas, x, y, CIRCLE_R * 2.5, GOLD, mix(0.10, 0.3, high))
+    glow(canvas, x, y, CIRCLE_R * 2.5, LINE, mix(0.10, 0.3, high))
     canvas.save()
     canvas.translate(x, y)
     disc = skia.GradientShader.MakeRadial(
@@ -88,16 +88,16 @@ def draw_sun(canvas: skia.Canvas, x: float, y: float, height: float, turn: float
     canvas.rotate(turn)
     bodies, veins = flames()
     fire = skia.GradientShader.MakeRadial((0, 0), CIRCLE_R * FLAME_TIP, [
-        with_alpha(GOLD, mix(0.5, 0.95, high)), with_alpha(EMBER, 0.55), with_alpha(EMBER, 0)], [0.76, 0.88, 1])
+        with_alpha(LINE, mix(0.5, 0.95, high)), with_alpha(EMBER, 0.55), with_alpha(EMBER, 0)], [0.76, 0.88, 1])
     canvas.drawPath(bodies, skia.Paint(Shader=fire, AntiAlias=True))
-    gold_line(canvas, bodies, 2.4, alpha=mix(0.55, 1, high))
-    canvas.drawPath(veins, skia.Paint(Color=with_alpha(PALE_GOLD, 0.55), StrokeWidth=1.3, AntiAlias=True,
+    bright_line(canvas, bodies, 2.4, alpha=mix(0.55, 1, high))
+    canvas.drawPath(veins, skia.Paint(Color=with_alpha(WHITE, 0.55), StrokeWidth=1.3, AntiAlias=True,
                                       Style=skia.Paint.kStroke_Style))
     engraved = skia.GradientShader.MakeRadial((0, 0), CIRCLE_R * ROSETTE_TO, [
         with_alpha(ENGRAVING, 0), with_alpha(ENGRAVING, 0.6)], [ROSETTE_FROM, 0.6])
     canvas.drawPath(rosette(), skia.Paint(Shader=engraved, StrokeWidth=1.3, AntiAlias=True,
                                           Style=skia.Paint.kStroke_Style))
-    canvas.drawPath(beads(), skia.Paint(Color=with_alpha(PALE_GOLD, mix(0.5, 0.9, high)), AntiAlias=True))
+    canvas.drawPath(beads(), skia.Paint(Color=with_alpha(WHITE, mix(0.5, 0.9, high)), AntiAlias=True))
     for path, width in rings():
-        gold_line(canvas, path, width, color=PALE_GOLD if width > 2 else DEEP_GOLD, alpha=mix(0.6, 0.95, high))
+        bright_line(canvas, path, width, color=WHITE if width > 2 else GREY, alpha=mix(0.6, 0.95, high))
     canvas.restore()

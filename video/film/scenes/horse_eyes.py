@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import skia
 
-from ..constants import GOLD, PALE_GOLD
+from ..constants import LINE, WHITE
 from ..stage import ramp, with_alpha
 from .ink import Points, smooth
 
@@ -71,12 +71,12 @@ def eye(canvas: skia.Canvas, x: float, y: float, size: float, opened: float, til
     canvas.drawPath(shape, skia.Paint(Color=0xFF0B0A12, AntiAlias=True))
     canvas.save()
     canvas.clipPath(shape, doAntiAlias=True)
-    iris = skia.GradientShader.MakeRadial((0, -0.04), 0.46, [0xFFFFF3CF, GOLD, 0xFF7A4A14], [0.35, 0.65, 1])
+    iris = skia.GradientShader.MakeRadial((0, -0.04), 0.46, [0xFFFFF3CF, LINE, 0xFF7A4A14], [0.35, 0.65, 1])
     canvas.drawCircle(0, -0.04, 0.46, skia.Paint(Shader=iris, AntiAlias=True))
     canvas.drawCircle(0, -0.04, 0.2, skia.Paint(Color=PUPIL, AntiAlias=True))
     canvas.drawCircle(-0.1, -0.16, 0.08, skia.Paint(Color=0xFFFFFFFF, AntiAlias=True))
     canvas.restore()
-    canvas.drawPath(shape, skia.Paint(Color=PALE_GOLD, Style=skia.Paint.kStroke_Style, StrokeWidth=0.1, AntiAlias=True))
+    canvas.drawPath(shape, skia.Paint(Color=WHITE, Style=skia.Paint.kStroke_Style, StrokeWidth=0.1, AntiAlias=True))
     canvas.restore()
 
 
@@ -92,8 +92,8 @@ def tiny_eyes(canvas: skia.Canvas, places: np.ndarray, t: float) -> None:
             lids(shapes, x, y, size, opened)
         middles = [skia.Point(x, y) for x, y in spots]
         canvas.drawPath(shapes, skia.Paint(Color=with_alpha(PUPIL, opened), AntiAlias=True))
-        for width, color in ((0.95, GOLD), (0.4, PUPIL)):
+        for width, color in ((0.95, LINE), (0.4, PUPIL)):
             canvas.drawPoints(skia.Canvas.PointMode.kPoints_PointMode, middles, skia.Paint(
                 Color=with_alpha(color, opened), StrokeWidth=width * size * opened, StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
-        canvas.drawPath(shapes, skia.Paint(Color=with_alpha(PALE_GOLD, opened), Style=skia.Paint.kStroke_Style,
+        canvas.drawPath(shapes, skia.Paint(Color=with_alpha(WHITE, opened), Style=skia.Paint.kStroke_Style,
                                            StrokeWidth=0.45, AntiAlias=True))

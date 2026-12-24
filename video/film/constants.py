@@ -7,6 +7,7 @@ BUILD = VIDEO / "build"
 ASSETS = BUILD / "assets"
 CLIPS = BUILD / "clips"
 STILLS = BUILD / "stills"
+SOLID = BUILD / "solid"
 MASKS = VIDEO / "masks"
 SHOTS_FILE = VIDEO / "shots.json"
 ASSETS_FILE = VIDEO / "assets.json"
@@ -21,10 +22,10 @@ FILM_SECONDS = 180
 # The circle that every round thing in the film shares: egg, ring, wheel, stone, sun.
 CIRCLE_X, CIRCLE_Y, CIRCLE_R = 960, 500, 380
 
-BLACK = 0xFF07060A
-GOLD = 0xFFE8B95A
-PALE_GOLD = 0xFFFFE9B8
-DEEP_GOLD = 0xFF8A5A1E
+BLACK = 0xFF000000
+LINE = 0xFFE9EAEC
+WHITE = 0xFFFFFFFF
+GREY = 0xFF70757E
 NIGHT_BLUE = 0xFF16203A
 EMBER = 0xFFC2451E
 

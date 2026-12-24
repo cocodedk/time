@@ -5,7 +5,7 @@ from functools import cache
 
 import skia
 
-from ..constants import ASSETS_FILE, CIRCLE_X, CIRCLE_Y, GOLD, HEIGHT, WIDTH
+from ..constants import ASSETS_FILE, CIRCLE_X, CIRCLE_Y, HEIGHT, LINE, WIDTH
 from ..stage import clamp, clear, font, mix, ramp, stars, text, with_alpha
 from .night import flood
 
@@ -56,9 +56,9 @@ def page(canvas: skia.Canvas, alpha: float) -> None:
     y = (HEIGHT + capitals - (lines - 1) * LINE_STEP - (len(HEADINGS) - 1) * GROUP_GAP) / 2
     for kind, heading in HEADINGS.items():
         rows = credit_lines(kind)
-        text(canvas, heading, heading_x, y, HEADING_SIZE, alpha, centered=False, italic=True, color=GOLD)
+        text(canvas, heading, heading_x, y, HEADING_SIZE, alpha, centered=False, italic=True, color=LINE)
         rule = skia.Rect.MakeXYWH(title_x - RULE_GAP, y - capitals, 1.5, (len(rows) - 1) * LINE_STEP + capitals)
-        canvas.drawRect(rule, skia.Paint(Color=with_alpha(GOLD, 0.7 * alpha), AntiAlias=True))
+        canvas.drawRect(rule, skia.Paint(Color=with_alpha(LINE, 0.7 * alpha), AntiAlias=True))
         for title, maker in rows:
             text(canvas, title, title_x, y, LINE_SIZE, alpha, centered=False)
             text(canvas, maker, maker_x, y, LINE_SIZE, alpha, centered=False, italic=True)

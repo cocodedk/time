@@ -5,7 +5,7 @@ import math
 import numpy as np
 import skia
 
-from ..constants import DEEP_GOLD, GOLD, PALE_GOLD
+from ..constants import GREY, LINE, WHITE
 from .ink import nib, normals, polygon
 
 ACROSS = 9
@@ -13,7 +13,7 @@ SCALE_LONG = 15
 ROWS_AROUND = 9
 EDGE_FADES = 0.4
 LIGHT = np.array([-0.45, -0.62, 0.64])
-SHADES = ((0.0, DEEP_GOLD, 1.1, 0.55), (0.35, GOLD, 1.5, 0.8), (0.72, PALE_GOLD, 1.9, 1.0))
+SHADES = ((0.0, GREY, 1.1, 0.55), (0.35, LINE, 1.5, 0.8), (0.72, WHITE, 1.9, 1.0))
 
 
 def lit(side: np.ndarray, across: np.ndarray) -> np.ndarray:

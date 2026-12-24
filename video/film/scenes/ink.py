@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import skia
 
-from ..constants import GOLD, HEIGHT, WIDTH
+from ..constants import HEIGHT, LINE, WIDTH
 from ..stage import clamp, ease
 
 BLOOM_SCALE = 4
@@ -67,7 +67,7 @@ def whole(strokes: tuple[tuple[float, Points], ...]) -> skia.Path:
     return pen(strokes)
 
 
-def nib(width: float, shown: float = 1, alpha: float = 1, ink: skia.Shader | None = None, color: int = GOLD) -> skia.Paint:
+def nib(width: float, shown: float = 1, alpha: float = 1, ink: skia.Shader | None = None, color: int = LINE) -> skia.Paint:
     """A pen for even lines. `shown` from 0 to 1 draws them as if by hand."""
     return skia.Paint(Style=skia.Paint.kStroke_Style, StrokeWidth=width, AntiAlias=True, Shader=ink, Color=color,
                       Alphaf=clamp(alpha), StrokeCap=skia.Paint.kRound_Cap,

@@ -7,7 +7,7 @@ from functools import cache
 
 import skia
 
-from ..constants import DEEP_GOLD, GOLD, PALE_GOLD
+from ..constants import GREY, LINE, WHITE
 from ..stage import with_alpha
 
 COLUMNS, ROWS = 10, 3
@@ -95,7 +95,7 @@ def outline(half_long: float, half_wide: float, y: float) -> list[Spot]:
             (-half_long, y, half_wide)]
 
 
-def stroke(canvas: skia.Canvas, path: skia.Path, width: float, color: int = GOLD, alpha: float = 1,
+def stroke(canvas: skia.Canvas, path: skia.Path, width: float, color: int = LINE, alpha: float = 1,
            blur: float = 0) -> None:
     canvas.drawPath(path, skia.Paint(
         Style=skia.Paint.kStroke_Style, StrokeWidth=width, Color=with_alpha(color, alpha), AntiAlias=True,
@@ -112,18 +112,18 @@ def draw_box(canvas: skia.Canvas, view: View) -> None:
     shader = skia.GradientShader.MakeLinear(
         [skia.Point(*view.spot(*front[0])), skia.Point(*view.spot(*front[3]))], [LIT_WOOD, DARK_WOOD])
     canvas.drawPath(face, skia.Paint(Shader=shader, AntiAlias=True))
-    stroke(canvas, view.path([[(-long, y, -wide), (long, y, -wide)] for y in GROOVES]), 1.6, DEEP_GOLD)
+    stroke(canvas, view.path([[(-long, y, -wide), (long, y, -wide)] for y in GROOVES]), 1.6, GREY)
     petals, veins, step = [], [], 2 * long / PETALS
     for i in range(PETALS):
         middle = -long + (i + 0.5) * step
         petals.append([(middle + a * step * 0.46, PETAL_FOOT + b, -wide) for a, b in petal()])
         veins.append([(middle + a * step * 0.2, PETAL_FOOT + b * 0.85, -wide) for a, b in petal()])
-    stroke(canvas, view.path(petals), 1.6, GOLD, 0.8)
-    stroke(canvas, view.path(veins), 1.1, DEEP_GOLD, 0.9)
+    stroke(canvas, view.path(petals), 1.6, LINE, 0.8)
+    stroke(canvas, view.path(veins), 1.1, GREY, 0.9)
     bars = [[(-long + BAR_STEP * i, -0.87, -wide), (-long + BAR_STEP * i, -1.09, -wide)]
             for i in range(1, int(2 * long / BAR_STEP) + 1)]
-    stroke(canvas, view.path(bars), 1.2, DEEP_GOLD, 0.8)
-    stroke(canvas, face, 2.4, GOLD, 0.95)
+    stroke(canvas, view.path(bars), 1.2, GREY, 0.8)
+    stroke(canvas, face, 2.4, LINE, 0.95)
 
 
 def draw_top(canvas: skia.Canvas, view: View, moon_x: float, lit: dict[int, float]) -> None:
@@ -139,14 +139,14 @@ def draw_top(canvas: skia.Canvas, view: View, moon_x: float, lit: dict[int, floa
         face = [(x + a * half, 0, z + b * half) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
         squares.append(face)
         shine = lit.get(number, 0)
-        fill = with_alpha(GOLD, 0.6 * shine) if shine > 0 else 0x70060402
+        fill = with_alpha(LINE, 0.6 * shine) if shine > 0 else 0x70060402
         canvas.drawPath(view.path([face], True), skia.Paint(Color=fill, AntiAlias=True))
     drawn = view.path(squares, True)
-    stroke(canvas, drawn, 9, GOLD, 0.16, blur=7)
+    stroke(canvas, drawn, 9, LINE, 0.16, blur=7)
     stroke(canvas, drawn, 2.0)
     marks = [[(square_centre(n)[0] + a, 0, square_centre(n)[1] + b) for a, b in line]
              for n, lines in signs().items() for line in lines]
-    stroke(canvas, view.path(marks), 2.6, PALE_GOLD)
-    stroke(canvas, view.path([outline(HALF_LENGTH + 0.08, HALF_WIDTH + 0.08, 0)], True), 1.4, DEEP_GOLD)
-    stroke(canvas, top, 7, GOLD, 0.2, blur=6)
+    stroke(canvas, view.path(marks), 2.6, WHITE)
+    stroke(canvas, view.path([outline(HALF_LENGTH + 0.08, HALF_WIDTH + 0.08, 0)], True), 1.4, GREY)
+    stroke(canvas, top, 7, LINE, 0.2, blur=6)
     stroke(canvas, top, 2.8)
