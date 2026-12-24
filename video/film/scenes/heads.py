@@ -5,7 +5,7 @@ from functools import cache
 
 import skia
 
-from ..stage import ease, mix
+from ..stage import clamp, ease, mix, ramp
 from .ink import Points, mirror, pen, polygon, smooth, whole
 
 Strokes = tuple[tuple[float, Points], ...]
@@ -13,6 +13,8 @@ Layer = tuple[Points, Strokes]
 Head = tuple[tuple[Layer, ...], Points]
 SKIN_LIGHT, SKIN_DARK = 0xFF4A2D10, 0xFF0B0604
 EYE = 0xFFFFE9B8
+# The lines of each layer are drawn after those of the layer behind it, and its dark skin comes in with the last of them.
+LAYER_LINES, SKIN_AT = 0.6, 0.72
 MANE = ((26, 84, 134), (24, 64, 108), (20, 46, 82))
 
 
@@ -25,11 +27,6 @@ def both(*strokes: tuple[float, Points]) -> Strokes:
 def man() -> Head:
     face = both(
         (3.2, ((-45, -42), (-47, -15), (-42, 8), (-37, 22))),
-        (5.5, ((-39, -20), (-29, -31), (-17, -30), (-6, -21))),
-        (4.0, ((-37, -8), (-28, -17), (-18, -17), (-9, -8))),
-        (1.8, ((-36, -7), (-26, -1), (-16, -2), (-9, -7))),
-        (1.4, ((-36, -15), (-26, -23), (-14, -22), (-8, -15))),
-        (1.5, ((-35, 1), (-26, 7), (-15, 5))),
         (2.4, ((-6, -20), (-6, -4), (-8, 8), (-12, 14), (-10, 20), (-4, 19))),
         (1.3, ((-30, 14), (-22, 20), (-17, 28))),
         (5.0, ((0, 27), (-12, 26), (-24, 34), (-34, 48), (-46, 52))),
@@ -44,6 +41,11 @@ def man() -> Head:
         (1.6, ((-10, -72), (-6, -84), (0, -94))),
         (2.0, ((0, -64), (-6, -59), (0, -54))),
         (1.6, ((-26, -61), (-31, -56), (-26, -51), (-21, -56), (-26, -61))),
+        (5.5, ((-39, -20), (-29, -31), (-17, -30), (-6, -21))),
+        (4.0, ((-37, -8), (-28, -17), (-18, -17), (-9, -8))),
+        (1.8, ((-36, -7), (-26, -1), (-16, -2), (-9, -7))),
+        (1.4, ((-36, -15), (-26, -23), (-14, -22), (-8, -15))),
+        (1.5, ((-35, 1), (-26, 7), (-15, 5))),
     )
     beard = tuple((3.4 - 0.22 * i, ((-43 + 5 * i, 12 + 5.5 * i), (-47 + 6 * i, 40 + 4 * i), (-37 + 4.6 * i, 66 + 5 * i),
                                     (-35 + 4.4 * i, 86 + 5 * i), (-24 + 3.2 * i, 102 + 6 * i), (-26 + 4 * i, 112 + 6 * i)))
@@ -144,9 +146,12 @@ def head(canvas: skia.Canvas, kind: str, x: float, y: float, size: float, turn: 
     canvas.rotate(turn)
     canvas.scale(size / 200, size / 200)
     skin = skia.GradientShader.MakeRadial((-12, -10), 120, [SKIN_LIGHT, SKIN_DARK])
-    for shape, strokes in layers:
-        canvas.drawPath(polygon(smooth(shape, closed=True)), skia.Paint(Shader=skin, AntiAlias=True, Alphaf=ease(shown * 2)))
-        canvas.drawPath(whole(strokes) if shown >= 1 else pen(strokes, shown), skia.Paint(Shader=ink, AntiAlias=True))
+    for i, (shape, strokes) in enumerate(layers):
+        lines = LAYER_LINES if len(layers) > 1 else 1
+        drawn = clamp((shown - (1 - lines) * i / max(1, len(layers) - 1)) / lines)
+        canvas.drawPath(polygon(smooth(shape, closed=True)), skia.Paint(
+            Shader=skin, AntiAlias=True, Alphaf=ramp(drawn, SKIN_AT, 1 - SKIN_AT)))
+        canvas.drawPath(whole(strokes) if drawn >= 1 else pen(strokes, drawn), skia.Paint(Shader=ink, AntiAlias=True))
     for ex, ey in eyes:
         canvas.drawCircle(ex, ey, 4.4, skia.Paint(Color=EYE, AntiAlias=True, Alphaf=ease(shown * 3 - 2)))
         canvas.drawCircle(ex, ey, 1.8, skia.Paint(Color=SKIN_DARK, AntiAlias=True, Alphaf=ease(shown * 3 - 2)))

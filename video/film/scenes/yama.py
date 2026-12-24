@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import skia
 
-from ..constants import CIRCLE_R, CIRCLE_X, CIRCLE_Y, HEIGHT, MASKS
+from ..constants import CIRCLE_X, CIRCLE_Y, HEIGHT, MASKS
 from ..stage import (
     SMOOTH,
     camera,
@@ -30,20 +30,21 @@ WHEEL_RX, WHEEL_RY = 0.3537, 0.2632
 
 # What his fingers, teeth and legs hide of the wheel is filled from a clean stretch of the same rim:
 # (from angle, to angle, degrees to turn the clean stretch).
-FILLS = ((30, 75, -34), (105, 145, -30), (205, 238, -24), (300, 338, 27), (250, 290, 21))
+FILLS = ((30, 75, -34), (105, 145, -30), (205, 238, -24), (300, 338, 27), (250, 268, 21), (268, 290, 27))
 SHADOW_SOFT, SHADOW_DARK = 0.006, 0.85
 FILL_MARGIN, FILL_SOFT = 0.006, 0.0015
 
 TURN_SPEED = 6.0
 UPRIGHT_AT = 7.4
-START_R = 1120
-PULL_START, PULL_SECONDS = 1.2, 5.6
-REVEAL_START, REVEAL_SECONDS = 2.8, 4.0
+# This shot ends wider and lower than the film's circle, so that his whole head with its crown is in the picture.
+START_R, END_R, END_Y = 1120, 290, 532
+PULL_START, PULL_SECONDS = 0.6, 4.0
+REVEAL_START, REVEAL_SECONDS = 1.7, 2.2
 UNSEEN = 0.07
 PAINTED_BLUE = 0xFF1B2FA0
 WARM, NEUTRAL = 0xFFB49A7C, 0xFF808080
 LIGHT_R, LIGHT_Y = 1050, 420
-HEAD_Y, GLOW_R = 190, 1000
+HEAD_Y, GLOW_R = 230, 1000
 DRIFT = 0.025
 EMBERS, EMBER_SEED, EMBER_RISE, EMBER_SWAY = 70, 12, 38, 18
 EMBER_R, EMBER_LIGHT = 9, 0xFFFF9A40
@@ -128,14 +129,14 @@ def yama(canvas: skia.Canvas, t: float, seconds: float) -> None:
     art = picture(PICTURE)
     wide, high = art.width(), art.height()
     back = ramp(t, PULL_START, PULL_SECONDS)
-    radius = START_R * (CIRCLE_R / START_R) ** back * mix(1 + DRIFT, 1 - DRIFT, t / seconds)
+    radius = START_R * (END_R / START_R) ** back * mix(1 + DRIFT, 1 - DRIFT, t / seconds)
     zoom = radius / (wide * WHEEL_RX)
     seen = ramp(t, REVEAL_START, REVEAL_SECONDS)
     stars(canvas, t, 0.8 * seen, seed=11)
     glow(canvas, CIRCLE_X, HEAD_Y, GLOW_R, PAINTED_BLUE, 0.5 * seen)
     embers(canvas, t, seen)
     canvas.save()
-    camera(canvas, WHEEL_X * wide, WHEEL_Y * high, zoom, CIRCLE_X, CIRCLE_Y)
+    camera(canvas, WHEEL_X * wide, WHEEL_Y * high, zoom, CIRCLE_X, mix(CIRCLE_Y, END_Y, back))
     body = skia.Paint(ColorFilter=skia.ColorFilters.Blend(grey(mix(UNSEEN, 1, seen)), skia.BlendMode.kModulate))
     canvas.drawImage(cutout(PICTURE, FIGURE_MASK), 0, 0, SMOOTH, body)
     draw_wheel(canvas, TURN_SPEED * (t - UPRIGHT_AT))

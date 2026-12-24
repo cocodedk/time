@@ -1,14 +1,13 @@
 """Shot 4: Time as a horse of stars whose stars open like eyes. The horse runs to the right."""
 
 import math
-from functools import cache
 
-import cv2
 import numpy as np
 import skia
 
 from ..constants import DEEP_GOLD, GOLD, NIGHT_BLUE, PALE_GOLD
 from ..stage import camera, clear, glow, mix, ramp, stars, with_alpha
+from .horse_eyes import Bare, eye, star_places, tiny_eyes
 from .ink import Points, nib, polygon, shining, smooth
 
 # The camera starts on the whole horse and moves in on its shoulder as the eyes open: zoom, x, y.
@@ -34,8 +33,10 @@ LEGS: tuple[Points, ...] = (
      (80, 394), (86, 389), (106, 382), (115, 369), (128, 362), (156, 349), (186, 331), (199, 312), (212, 304), (232, 308),
      (262, 304), (290, 300)),
 )
+# The far ear stands behind the near one, closed along the line of the forehead.
+FAR_EAR: Points = ((756, 46), (763, 32), (773, 23), (777, 38), (776, 53), (770, 64))
 MUSCLES: tuple[Points, ...] = (
-    ((734, 168), (756, 156), (764, 130), (752, 100)), ((754, 48), (768, 28), (768, 56)), ((816, 176), (806, 178), (798, 184)),
+    ((734, 168), (756, 156), (764, 130), (752, 100)), ((816, 176), (806, 178), (798, 184)),
     ((690, 92), (672, 134), (640, 176), (622, 214)), ((572, 182), (596, 218), (628, 246), (664, 262)),
     ((572, 188), (570, 230), (590, 276), (622, 304)), ((640, 268), (672, 284), (726, 296), (786, 302)),
     ((330, 196), (352, 226), (356, 268), (330, 306)), ((390, 312), (400, 280), (420, 250), (450, 228)),
@@ -45,7 +46,8 @@ MANE_ROOTS: Points = ((750, 42), (735, 46), (716, 58), (696, 74), (676, 90), (65
 TAIL_ROOT = (276, 220)
 HEAD_EYE = (772, 92)
 OPENING, OPENING_SPREAD = 5.0, 2.6
-EYES = 150
+# No eyes here: the muzzle with the lips, and the four hooves. x, y, radius.
+BARE: Bare = ((815, 172, 46), (915, 368, 30), (628, 450, 27), (122, 484, 27), (97, 401, 27))
 INSIDE = 0xFF090B18
 HIDDEN_NODES = 8
 # Dim clouds of light in the sky: x, y, size, colour, strength.
@@ -80,47 +82,6 @@ def strands(t: float) -> list[np.ndarray]:
     return hairs
 
 
-@cache
-def star_places() -> tuple[np.ndarray, np.ndarray]:
-    """Small stars that fill the horse, thicker near its edges, and among them the ones that become eyes."""
-    inside = np.zeros((560, 1000), np.uint8)
-    for part in (BODY, *LEGS):
-        cv2.fillPoly(inside, [smooth(part, closed=True).astype(np.int32)], 255)
-    depth = cv2.distanceTransform(inside, cv2.DIST_L2, 5)
-    rng = np.random.default_rng(5)
-    spots = rng.uniform((60, 10), (960, 500), (26000, 2))
-    deep = depth[spots[:, 1].astype(int), spots[:, 0].astype(int)]
-    dust = spots[(deep > 1) & (rng.random(len(spots)) < 0.10 + 0.55 * np.exp(-deep / 9))]
-    eyes: list[np.ndarray] = []
-    for spot, room in zip(spots, deep, strict=True):
-        if room > 9 and len(eyes) < EYES and all(np.hypot(*(spot - e)) > 21 for e in eyes) and np.hypot(*(spot - HEAD_EYE)) > 30:
-            eyes.append(spot)
-    return dust, np.array(eyes)
-
-
-def eye(canvas: skia.Canvas, x: float, y: float, size: float, opened: float, tilt: float) -> None:
-    """A star that opens: two lids, a golden iris and a dark pupil with a spark in it."""
-    canvas.save()
-    canvas.translate(x, y)
-    canvas.rotate(tilt)
-    canvas.scale(size, size)
-    lid, low = 0.62 * opened, 0.44 * opened
-    shape = skia.Path()
-    shape.moveTo(-1, 0.05)
-    shape.cubicTo(-0.5, -lid * 1.35, 0.45, -lid * 1.35, 1, 0)
-    shape.cubicTo(0.5, low * 1.2, -0.45, low * 1.3, -1, 0.05)
-    canvas.drawPath(shape, skia.Paint(Color=0xFF0B0A12, AntiAlias=True))
-    canvas.save()
-    canvas.clipPath(shape, doAntiAlias=True)
-    iris = skia.GradientShader.MakeRadial((0, -0.04), 0.46, [0xFFFFF3CF, GOLD, 0xFF7A4A14], [0.35, 0.65, 1])
-    canvas.drawCircle(0, -0.04, 0.46, skia.Paint(Shader=iris, AntiAlias=True))
-    canvas.drawCircle(0, -0.04, 0.2, skia.Paint(Color=0xFF050308, AntiAlias=True))
-    canvas.drawCircle(-0.1, -0.16, 0.08, skia.Paint(Color=0xFFFFFFFF, AntiAlias=True))
-    canvas.restore()
-    canvas.drawPath(shape, skia.Paint(Color=PALE_GOLD, Style=skia.Paint.kStroke_Style, StrokeWidth=0.1, AntiAlias=True))
-    canvas.restore()
-
-
 def draw_lines(canvas: skia.Canvas, t: float) -> None:
     """Fine gold lines run from star to star until the horse is there."""
     body = skia.GradientShader.MakeRadial((560, 190), 470, [0xA0375694, 0x70243766, 0x38182448], [0, 0.55, 1])
@@ -129,7 +90,7 @@ def draw_lines(canvas: skia.Canvas, t: float) -> None:
         canvas.drawPath(polygon(running(smooth(hair, samples=4), t), closed=False),
                         nib(width, ramp(t, 1.6 + 0.02 * i, 2), 0.75, color=color))
     near_fore, far_fore, near_hind, far_hind = LEGS
-    for i, parts in enumerate(((far_hind,), (far_fore,), (BODY, near_hind, near_fore))):
+    for i, parts in enumerate(((far_hind,), (far_fore, FAR_EAR), (BODY, near_hind, near_fore))):
         joined = [np.array(part, float) for part in parts]
         shape = polygon(running(smooth(joined[0], closed=True), t))
         for part in joined[1:]:
@@ -158,7 +119,7 @@ def star_horse(canvas: skia.Canvas, t: float, seconds: float) -> None:
     canvas.translate(-9 * t, 0)
     stars(canvas, t, ramp(t, 0, 1.5), seed=4, count=520)
     canvas.restore()
-    dust, eyes = star_places()
+    dust, eyes, tiny = star_places((BODY, *LEGS), HEAD_EYE, BARE)
 
     def scene(c: skia.Canvas) -> None:
         zoom, x, y = (mix(a, b, ramp(t, 4, 6.5)) for a, b in zip(FAR, NEAR, strict=True))
@@ -170,6 +131,7 @@ def star_horse(canvas: skia.Canvas, t: float, seconds: float) -> None:
             spots = [skia.Point(x, y) for x, y in running(dust[group::4], t).tolist()]
             c.drawPoints(skia.Canvas.PointMode.kPoints_PointMode, spots, skia.Paint(
                 Color=with_alpha(PALE_GOLD, twinkle), StrokeWidth=0.9 + 0.35 * group, StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
+        tiny_eyes(c, running(tiny, t), t)
         places = running(np.vstack([[HEAD_EYE], eyes]), t)
         for i, (x, y) in enumerate(places.tolist()):
             opened = ramp(t, OPENING - 0.8 if i == 0 else OPENING + OPENING_SPREAD * (i * 0.618 % 1), 1.3)

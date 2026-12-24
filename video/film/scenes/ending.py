@@ -7,23 +7,25 @@ from ..stage import clamp, clear, glow, ramp, vignette
 from .brahma import brahma
 from .credits import credits
 from .egg import draw_egg
-from .night import wheeling_stars
+from .night import flood, wheeling_stars
 from .relief import draw_relief, dust, journey, toned
 
 __all__ = ["begins_again", "brahma", "credits", "father_time", "triumph"]
 
 # Camera stops: second, focus x, focus y, how much of the picture's width fills the screen, and where the light falls.
-TRIUMPH_PATH = ((0, 0.72, 0.49, 0.50, 0.56), (2.3, 0.62, 0.38, 0.56, 0.54), (4.4, 0.41, 0.318, 0.62, 0.42),
-                (7.3, 0.335, 0.83, 0.60, 0.44), (9, 0.335, 0.855, 0.56, 0.46))
+TRIUMPH_PATH = ((0, 0.795, 0.41, 0.38, 0.52), (1.1, 0.735, 0.385, 0.46, 0.53), (2.3, 0.62, 0.375, 0.56, 0.54),
+                (4.4, 0.41, 0.318, 0.62, 0.42), (7.3, 0.335, 0.83, 0.60, 0.44), (9, 0.335, 0.855, 0.56, 0.46))
 TRIUMPH_DEPTH = 0.07
-FATHER_PATH = ((0, 0.34, 0.27, 0.74, 0.40), (3.2, 0.60, 0.335, 0.66, 0.58), (5.3, 0.67, 0.56, 0.61, 0.58),
-               (7.1, 0.64, 0.80, 0.60, 0.58), (9, 0.43, 0.89, 0.72, 0.44))
+FATHER_PATH = ((0, 0.34, 0.27, 0.74, 0.40), (2.5, 0.60, 0.335, 0.66, 0.58), (5.1, 0.565, 0.77, 0.61, 0.50),
+               (6.5, 0.42, 0.85, 0.62, 0.50), (9, 0.375, 0.86, 0.60, 0.48))
 FATHER_DEPTH = 0.06
 
-# Shot 19, in seconds: when the egg comes out of the night, and when the crack opens until only light is left.
+# Shot 19, in seconds: when the egg comes out of the night, and when the crack opens, and how long its light takes to
+# fill the frame, which it does at the very end.
 EGG_IN, EGG_IN_SECONDS = 2.2, 2
 COIL_IN, COIL_SECONDS = 3.0, 4.5
-CRACK_IN, CRACK_SECONDS = 5.6, 3.7
+CRACK_IN, CRACK_SECONDS = 5.6, 4.6
+FLOOD_SECONDS = 1.5
 LONGEST_TRAIL = 26
 
 
@@ -55,3 +57,4 @@ def begins_again(canvas: skia.Canvas, t: float, seconds: float) -> None:
     egg = ramp(t, EGG_IN, EGG_IN_SECONDS)
     if egg > 0:
         draw_egg(canvas, t, ramp(t, COIL_IN, COIL_SECONDS), clamp((t - CRACK_IN) / CRACK_SECONDS), egg)
+    flood(canvas, 1, clamp(1 - (seconds - t) / FLOOD_SECONDS) ** 2)

@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 import skia
 
-from ..constants import ASSETS, CIRCLE_X, CIRCLE_Y
+from ..constants import ASSETS, CIRCLE_R, CIRCLE_X, CIRCLE_Y
 from ..stage import clear, ease, glow, mix, ramp
 
 STONE = "sun-stone.jpg"
@@ -26,17 +26,18 @@ CARVED_RINGS = (
 )
 INNER_SEAM, OUTER_SEAM = 0.447, 0.570  # the two grooves where the stone comes apart, as parts of its radius
 STONE_PIXELS = 1200
-EVEN_LIGHT_BLUR, EVEN_LIGHT = 70, 0.8
-RELIEF = 0.13
+EVEN_LIGHT_BLUR, EVEN_LIGHT, OWN_LIGHT = 70, 0.92, 0.5  # OWN_LIGHT: how much of the photograph's own light stays
+RELIEF = 0.065
 
-RADIUS_START, RADIUS_END = 440, 500
+RADIUS_START, RADIUS_END = CIRCLE_R, 412
 OUTER_TURN, DAY_TURN = 6.0, -5.0  # degrees a second; positive is clockwise
 LIGHT_START, LIGHT_TURN = -145.0, 34.0
+FACE_LIGHT, FACE_LIGHT_SECONDS = 0.42, 3.0  # the warm light that comes to the face at the end
 
 SHADER = """
 uniform shader stone; uniform shader relief;
 uniform float2 centre; uniform float radius; uniform float outer; uniform float days; uniform float2 lamp;
-uniform float shown; uniform float2 seams; uniform float size;
+uniform float warm; uniform float2 seams; uniform float size;
 
 float2 turn(float2 v, float a) { float c = cos(a), s = sin(a); return float2(c * v.x - s * v.y, s * v.x + c * v.y); }
 
@@ -46,16 +47,19 @@ half4 main(float2 at) {
     float angle = r > seams.y ? outer : (r > seams.x ? days : 0.0);
     float2 place = (turn(d, -angle) * 0.5 + 0.5) * size;
     float3 colour = stone.eval(place).rgb;
+    colour = mix(colour, float3(dot(colour, float3(0.3, 0.59, 0.11))), 0.45);
     float2 slope = turn(relief.eval(place).rg * 2.0 - 1.0, angle) * 2.6;
     slope -= d / max(r, 0.001) * smoothstep(0.965, 1.0, r) * 1.3;
     float3 normal = normalize(float3(-slope, 1.0));
     float3 toward = normalize(float3(lamp, 0.42));
     float near = exp(-dot(d - lamp * 0.8, d - lamp * 0.8) * 0.55);
-    float light = 0.13 + 2.5 * max(dot(normal, toward), 0.0) * (0.22 + 0.78 * near);
+    float inner = exp(-r * r / 0.11);
+    float shade = mix(max(dot(normal, toward), 0.0), toward.z, 0.35 + 0.5 * inner);
+    float light = 0.13 + 2.5 * shade * (0.30 + 0.70 * near) + 0.12 * inner;
     float2 gap = (float2(r) - seams) / 0.0065;
     light *= 1.0 - 0.85 * exp(-gap.x * gap.x) - 0.85 * exp(-gap.y * gap.y);
-    float edge = clamp((1.0 - r) * radius, 0.0, 1.0) * shown;
-    float3 lit = colour * light * float3(1.12, 0.93, 0.70);
+    float edge = clamp((1.0 - r) * radius, 0.0, 1.0);
+    float3 lit = colour * (light * float3(1.10, 0.96, 0.77) + warm * exp(-r * r / 0.10) * float3(1.30, 0.86, 0.42));
     return half4(half3(min(lit, float3(1.0)) * edge), edge);
 }
 """
@@ -86,7 +90,8 @@ def stone_and_relief() -> tuple[skia.Image, skia.Image]:
     disc = cv2.remap(cv2.GaussianBlur(photo, (0, 0), 0.9), source_x.astype(np.float32), source_y.astype(np.float32),
                      cv2.INTER_LINEAR).astype(np.float32)
     grey = disc.mean(axis=2)
-    disc *= (EVEN_LIGHT * 128 / cv2.GaussianBlur(grey, (0, 0), EVEN_LIGHT_BLUR))[:, :, None]
+    around = cv2.GaussianBlur(grey, (0, 0), EVEN_LIGHT_BLUR) * (1 - OWN_LIGHT) + grey[r < 1].mean() * OWN_LIGHT
+    disc *= (EVEN_LIGHT * 128 / around)[:, :, None]
     grey = disc.mean(axis=2) / 128
     height_map = cv2.GaussianBlur(grey, (0, 0), 1.6) * 1.2 + cv2.GaussianBlur(grey, (0, 0), 5) * 4
     slope = [np.clip(cv2.Sobel(height_map, cv2.CV_32F, dx, 1 - dx) * RELIEF, -1, 1) for dx in (1, 0)]
@@ -111,7 +116,7 @@ def sun_stone(canvas: skia.Canvas, t: float, seconds: float) -> None:
     for name, image in zip(("stone", "relief"), stone_and_relief(), strict=True):
         builder.setChild(name, image.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, linear))
     values = {"centre": (CIRCLE_X, CIRCLE_Y), "radius": radius, "outer": math.radians(OUTER_TURN * t),
-              "days": math.radians(DAY_TURN * t), "lamp": toward, "shown": ramp(t, 0, 1),
+              "days": math.radians(DAY_TURN * t), "lamp": toward, "warm": FACE_LIGHT * ramp(t, seconds - FACE_LIGHT_SECONDS, FACE_LIGHT_SECONDS * 0.7),
               "seams": (INNER_SEAM, OUTER_SEAM), "size": float(STONE_PIXELS)}
     for name, value in values.items():
         builder.setUniform(name, value)

@@ -23,9 +23,11 @@ from ..stage import (
 )
 
 GOD, GOD_MASK = "brihaspati.jpg", "14-brihaspati.png"
-GOD_WIDTH_START, GOD_WIDTH_END = 0.335, 0.350  # parts of the screen's width
+GOD_WIDTH_START, GOD_WIDTH_END = 0.312, 0.328  # parts of the screen's width
 GOD_FOCUS = (0.487, 0.42)  # the point of the painting that ends up on the planet's centre
-RISE = 170
+LIFT, RISE = 48, 110  # where he ends above the planet's centre, and how far below that he starts
+PAPER_EDGE = 5  # pixels of the painting along the outline that still hold the light of the paper
+CALM = 0.85  # how much of the painting's strong colour is kept
 SHADOW_BLUR, SHADOW_STRENGTH, SHADOW_PIXELS = 11, 0.62, 400
 
 MAP_WIDTH, MAP_HEIGHT = 1600, 800
@@ -111,9 +113,26 @@ def planet(canvas: skia.Canvas, t: float) -> None:
 
 
 @cache
+def brihaspati_cutout() -> skia.Image:
+    """The god without the paper's pale rim: a slightly smaller outline, its colour taken from just inside, and calmer."""
+    whole = cutout(GOD, GOD_MASK).toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType)
+    colour, alpha = whole[:, :, :3].astype(np.float32), whole[:, :, 3]
+    small = cv2.erode(alpha, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (PAPER_EDGE, PAPER_EDGE)))
+    inside = cv2.erode(small, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3))).astype(np.float32) / 255
+    near = cv2.GaussianBlur(inside, (0, 0), 1.5)[:, :, None]
+    spread = cv2.GaussianBlur(colour * inside[:, :, None], (0, 0), 1.5) / np.maximum(near, 1e-3)
+    colour += (np.minimum(spread, colour) - colour) * (1 - inside[:, :, None])
+    grey = colour @ np.array((0.299, 0.587, 0.114), np.float32)
+    colour = np.clip(mix(grey[:, :, None], colour, CALM), 0, 255) * (small[:, :, None] / 255)
+    rgba = np.dstack([colour, small]).astype(np.uint8)
+    info = skia.ImageInfo.Make(rgba.shape[1], rgba.shape[0], skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
+    return skia.Image.MakeRasterCopy(skia.Pixmap(info, rgba, rgba.shape[1] * 4)).withDefaultMipmaps()
+
+
+@cache
 def shadow() -> skia.Image:
     """The god's soft shadow on the planet, small, because it has no detail."""
-    god = cutout(GOD, GOD_MASK)
+    god = brihaspati_cutout()
     size = (SHADOW_PIXELS, round(SHADOW_PIXELS * god.height() / god.width()))
     alpha = cv2.resize(god.toarray()[:, :, 3], size, interpolation=cv2.INTER_AREA)
     black = np.zeros((*alpha.shape, 4), np.uint8)
@@ -139,7 +158,7 @@ def brihaspati(canvas: skia.Canvas, t: float, seconds: float) -> None:
     canvas.drawImage(night(), 0, 0)
     stars(canvas, t, 0.7, seed=14)
     planet(canvas, t)
-    god, rise = cutout(GOD, GOD_MASK), RISE * (1 - ease(t / (seconds * 1.05)))
+    god, rise = brihaspati_cutout(), RISE * (1 - ease(t / (seconds * 1.05))) - LIFT
     zoom = mix(GOD_WIDTH_START, GOD_WIDTH_END, ease(t / seconds)) * WIDTH / god.width()
     disc = skia.Path()
     disc.addCircle(CIRCLE_X, CIRCLE_Y, CIRCLE_R)

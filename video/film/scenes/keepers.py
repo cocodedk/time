@@ -21,10 +21,11 @@ AION_RADIUS = 0.309  # the ring's radius in parts of the picture's width
 AION_NEAR, AION_FAR = 1.24, 1.0  # the ring's size at the start and end, in parts of the shared circle
 
 # The flame's way over the lion-headed god: second, x and y in parts of the picture's width and height.
-FLAME_PATH = ((0, 0.52, 0.86), (1.8, 0.58, 0.70), (3.4, 0.49, 0.56), (4.8, 0.37, 0.40), (6.2, 0.39, 0.19),
-              (7.8, 0.50, 0.11), (10, 0.52, 0.15))
+FLAME_PATH = ((0, 0.60, 0.60), (1.4, 0.50, 0.50), (2.8, 0.42, 0.30), (3.9, 0.47, 0.13), (5.4, 0.49, 0.11),
+              (10, 0.53, 0.13))
 # The camera's way: second, focus x and y, and its nearness (1 shows the whole width of the picture).
-CAMERA_PATH = ((0, 0.52, 0.70, 1.45), (4, 0.47, 0.47, 1.35), (7.4, 0.49, 0.23, 1.8), (10, 0.50, 0.215, 2.0))
+CAMERA_PATH = ((0, 0.53, 0.56, 1.85), (1, 0.525, 0.53, 1.8), (3.7, 0.51, 0.25, 1.7), (5.2, 0.513, 0.212, 1.76),
+               (10, 0.54, 0.205, 2.3))
 
 # The game: where the pieces stand (cone, reel, cone, ...) and their moves in the two shots.
 FIRST_SQUARES = (3, 5, 6, 10, 9, 12, 14, 17, 21, 23)
@@ -38,7 +39,8 @@ FIRST_SLIVER, SLIVER_EVERY, SLIVER_WAY = 0.9, 1.12, 2.1  # seconds: first start,
 SLIVER_LENGTH, SLIVER_POINTS, SLIVER_WIDTH = 0.26, 40, 10
 EDGE_WAY = ((0, -78), (0.08, -54), (0.16, -30))  # when a sliver passes which angle of the Moon's edge
 LOST_LIGHT = 0.024  # of the Moon's width, for each sliver
-SUN_X, SUN_STEP, SUN_Y, SUN_RADIUS = 660, 168, 345, 25
+SUN_X, SUN_STEP, SUN_Y, SUN_RADIUS = 625, 152, 345, 25
+THOTH_FOOT, THOTH_TALL = 888, 845  # he stands behind the right end of the board
 
 
 def aion(canvas: skia.Canvas, t: float, seconds: float) -> None:
@@ -102,7 +104,7 @@ def five_days(canvas: skia.Canvas, t: float, seconds: float) -> None:
     stars(canvas, t, 0.55, seed=8)
     way = t / seconds
     moon_x, moon_y, radius = mix(345, 315, way), 262, 172
-    view = View(mix(860, 825, way), 668, mix(17, 11, way), 31, 84)
+    view = View(mix(980, 945, way), 668, mix(17, 11, way), 31, 84)
     ages = [(t - FIRST_SLIVER - i * SLIVER_EVERY) / SLIVER_WAY for i in range(SUNS)]
     moon(canvas, moon_x, moon_y, radius, LOST_LIGHT * sum(ramp(age, 0, 0.35) for age in ages))
     ribbons, lit = [], {}
@@ -116,10 +118,10 @@ def five_days(canvas: skia.Canvas, t: float, seconds: float) -> None:
         near = min((math.hypot(x - r[len(r) // 2][0], y - r[len(r) // 2][1]) for r in ribbons), default=math.inf)
         lit[number] = max(0, 1 - near / (view.size * 1.5))
     won = sum(ramp(age, 0.95, 0.4) for age in ages) / SUNS
+    thoth(canvas, mix(1452, 1430, way), THOTH_FOOT, THOTH_TALL, ramp(t, 0.2, 1.8), won)
     draw_box(canvas, view)
     draw_top(canvas, view, -4, lit)
     draw_pieces(canvas, view, NEXT_SQUARES, NEXT_MOVES, t)
-    thoth(canvas, mix(1625, 1605, way), 1030, 960, ramp(t, 0.2, 1.8), won)
     for i, age in enumerate(ages):
         small_sun(canvas, SUN_X + i * SUN_STEP, SUN_Y, SUN_RADIUS, ramp(age, 0.93, 0.35), 4 * t + 9 * i)
     for ribbon in ribbons:

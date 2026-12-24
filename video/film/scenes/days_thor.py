@@ -24,9 +24,11 @@ from ..stage import (
 PAINTING, THOR_MASK = "thor.jpg", "15-thor.png"
 SKY_PART = 0.42  # the part of the painting's height that the camera ever sees, with room to spare
 FILL_WIDTH = 480  # the sky behind Thor is guessed at this small width: only its soft colour is needed
-# The camera: focus and width of view, as parts of the painting's width and height. The view stays above Thor's belt.
-THOR_START, THOR_END = (0.460, 0.1665, 0.80), (0.437, 0.1085, 0.50)
-SKY_START, SKY_END = (0.460, 0.1665, 0.80), (0.446, 0.1225, 0.565)
+# The camera: focus and width of view, as parts of the painting's width and height. The view always ends above Thor's belt,
+# whose ornament must never be seen, and his face stays to the right of the caption. At the start the view of Thor reaches
+# higher than the painting; the sky is a layer of its own and does not, so the picture frame stays out.
+THOR_START, THOR_END = (0.4355, 0.1422, 0.75), (0.438, 0.1597, 0.66)
+SKY_START, SKY_END = (0.4355, 0.1555, 0.75), (0.437, 0.1590, 0.69)
 
 LAST_FLASH_BEFORE_END = 0.7
 FLASHES = (1.5, 4.0)  # seconds; the third and last is counted from the end of the shot

@@ -43,6 +43,16 @@ OVAL = (
     0.500), (0.932, 0.429), (0.918, 0.357), (0.871, 0.268), (0.789, 0.189), (0.699, 0.139), (0.611, 0.118),
 )
 OVAL_PIXELS, OVAL_HALF_HEIGHT = 1100, 455
+# A broken inscription beside the god's legs, painted out: its outline on the oval, in pixels.
+INSCRIPTION = ((154, 673), (289, 673), (291, 684), (297, 698), (299, 712), (300, 741), (165, 741))
+# The light that ends shot 2 and begins shot 3: when it breaks out, how long it grows, and how far it reaches.
+LIGHT_AT, LIGHT_SECONDS, LIGHT_REACH = 10.15, 0.75, (300, 2400)
+
+
+def flood(canvas: skia.Canvas, reach: float, alpha: float) -> None:
+    """Golden-white light out of the shared circle."""
+    light = skia.GradientShader.MakeRadial((CIRCLE_X, CIRCLE_Y), reach, [0xFFFFFFFF, LIGHT, 0xFFE9A94A, 0x00A8641E], [0, 0.3, 0.65, 1])
+    canvas.drawPaint(skia.Paint(Shader=light, Alphaf=alpha))
 
 
 def who_made_time(canvas: skia.Canvas, t: float, seconds: float) -> None:
@@ -54,12 +64,16 @@ def who_made_time(canvas: skia.Canvas, t: float, seconds: float) -> None:
 
 
 def serpent_and_egg(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """The serpent draws itself around the egg, tightens, and the egg cracks."""
+    """The serpent draws itself around the egg, tightens, and the egg cracks until its light fills the frame."""
     clear(canvas)
     stars(canvas, t, 0.3 * ramp(t, 2, 4))
+    canvas.save()
     camera(canvas, CIRCLE_X, CIRCLE_Y, mix(*EGG_ZOOM, ramp(t, 0, 6)), CIRCLE_X, CIRCLE_Y)
     crack = CRACK_AT_END * ramp(t, seconds - CRACK_SECONDS, CRACK_SECONDS)
     draw_egg(canvas, t, ramp(t, 4.5, 4.5), crack, shown=clamp((t - 0.3) / DRAWING_SECONDS))
+    canvas.restore()
+    light = ramp(t, LIGHT_AT, LIGHT_SECONDS)
+    flood(canvas, mix(*LIGHT_REACH, light), clamp(light * 3))
 
 
 @cache
@@ -72,6 +86,7 @@ def phanes() -> skia.Image:
     paper = cv2.GaussianBlur(cv2.dilate(page, np.ones((51, 51))), (0, 0), 50).astype(np.float32)
     line = np.clip((0.77 - page / paper) / 0.45, 0, 1) * (cv2.GaussianBlur(inside, (0, 0), 3) / 255)
     line = cv2.resize(line[y:y + h, x:x + w], (round(OVAL_PIXELS * w / h), OVAL_PIXELS), interpolation=cv2.INTER_AREA)
+    cv2.fillPoly(line, [np.array(INSCRIPTION)], 0)
     gold = np.array([255, 205, 120], np.float32)
     pixels = np.dstack([line[..., None] * gold, line * 255]).astype(np.uint8)
     info = skia.ImageInfo.Make(line.shape[1], line.shape[0], skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
@@ -113,6 +128,4 @@ def title(canvas: skia.Canvas, t: float, seconds: float) -> None:
     canvas.drawPaint(skia.Paint(Shader=shade, Alphaf=ramp(t, 1.4, 1.2)))
     glow(canvas, CIRCLE_X, CIRCLE_Y, 1300, DEEP_GOLD, mix(1, 0.25, ramp(t, 0.8, 2.5)))
     title_words(canvas, mix(*TITLE_SPACING, clamp(t / seconds)), ramp(t, 1.5, 1.2))
-    light = skia.GradientShader.MakeRadial((CIRCLE_X, CIRCLE_Y), mix(1500, 500, ramp(t, 0.2, 1.8)),
-                                           [0xFFFFFFFF, LIGHT, 0xF0E9A94A, 0x00A8641E], [0, 0.3, 0.65, 1])
-    canvas.drawPaint(skia.Paint(Shader=light, Alphaf=1 - ramp(t, 0.5, 1.5)))
+    flood(canvas, mix(LIGHT_REACH[1], 500, ramp(t, 0.2, 1.8)), 1 - ramp(t, 0.5, 1.5))
