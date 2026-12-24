@@ -11,7 +11,7 @@ from .fire_air import TWINS, burn, frame
 from .fire_way import BASE_Y, TALL, UNIT
 
 SECONDS = 10
-SAMPLES, SLICES, CAMERA_AWAY = 16, 128, 10
+SAMPLES, SLICES, CAMERA_AWAY = 8, 96, 10
 # How much light gas gives by how fresh it is: 0 is burnt out, 1 has just left the hearth and is still dark.
 Curve = tuple[tuple[float, float], ...]
 SHEET: Curve = ((0, 0), (0.05, 0.1), (0.25, 1), (0.6, 0.8), (0.9, 0.12), (1, 0.03))

@@ -13,8 +13,7 @@ the screen, so each one seems to turn into the next.
 **Pictures:** in their own true colours, with no tint over them. Nothing in them is hidden: Kronos bites his son, and Thor's
 belt has the swastika, then an old good-luck sign, that Winge painted there in 1872.
 
-**Made scenes:** the egg, the serpent, the Moon and its board, the sickle and Jupiter are modelled in Blender and lit by one
-moving light. Thoth and the serpent's three heads are 3D scans of real sculptures. The horse and the flames are drawn by code.
+**Made scenes:** the egg, the serpent, the Moon and its board, the sickle, the twin flames and Jupiter are made in Blender. Thoth and the serpent's three heads are 3D scans of real sculptures. The star horse is drawn by code.
 
 **Sound:** epic through drums, choir and one simple melody, like an old ritual. No church organ, no blaring brass, no
 ticking clock and no slowly rising string pattern, so it does not sound like *Interstellar* or *Inception*.

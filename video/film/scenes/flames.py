@@ -16,24 +16,24 @@ from ..stage import clear, with_alpha
 from .ink import shining
 
 GLOW = 0.3
-# The foot of a fire is dark, unburnt gas: it reaches full light this many pixels above its base.
-FOOT, FOOT_HIGH = 25, 230
+# The foot of a fire is dark, unburnt gas: its light begins this far above its base, in pixels, and is full this much higher.
+FOOT, FOOT_HIGH = 10, 210
 # Smoke is black among the flames and turns grey between these heights.
 SMOKE_LIT = (150, 480)
 # How strongly each part shines, and how much every fine edge is sharpened, over how many pixels.
-SHINES, SHARPER, EDGE = np.array([2.6, 1.1, 0.42], np.float32), 0.7, 1.6
+SHINES, SHARPER, EDGE = np.array([1.6, 0.8, 0.42], np.float32), 0.7, 1.6
 # Colours by heat: how hot, and red, green, blue.
 Heats = tuple[tuple[float, tuple[int, int, int]], ...]
 BRIGHT_FIRE: Heats = (
     (0, (0, 0, 0)), (0.05, (46, 4, 0)), (0.14, (190, 44, 4)), (0.3, (255, 122, 18)), (0.48, (255, 204, 96)),
     (0.7, (255, 244, 206)), (1, (255, 255, 250)))
 DARK_FIRE: Heats = (
-    (0, (0, 0, 0)), (0.2, (16, 0, 0)), (0.45, (110, 6, 2)), (0.7, (222, 26, 6)), (1, (255, 96, 34)))
+    (0, (0, 0, 0)), (0.12, (14, 0, 0)), (0.35, (92, 5, 1)), (0.6, (196, 22, 3)), (0.82, (250, 74, 12)), (1, (255, 150, 60)))
 SMOKE: Heats = ((0, (0, 0, 0)), (1, (150, 150, 156)))
 # Sparks: how many each twin throws, how long one lives, how fast it flies up, and how it swings aside, in pixels.
-SPARKS, LIFE, SPEED, SWING, SCATTER = 16, (0.7, 1.9), (260, 560), 26, 70
+SPARKS, LIFE, SPEED, SWING, SCATTER = 11, (0.7, 1.9), (260, 560), 26, 70
 SLOWING, STREAK, FIRST_HIGH = 0.45, 0.022, 90
-SPARK_COLORS = {BRIGHT: 0xFFFFD9A0, DARK: 0xFFF0401C}
+SPARK_COLORS = {BRIGHT: 0xFFFFA850, DARK: 0xFFE8381A}
 
 
 @cache
@@ -55,7 +55,7 @@ def true_light() -> np.ndarray:
 def heights() -> tuple[np.ndarray, np.ndarray]:
     """By row of the picture: how far the flames shine, and how far the smoke does."""
     high = BASE_Y - np.arange(HEIGHT, dtype=np.float32)
-    foot = np.clip((high + FOOT) / FOOT_HIGH, 0, 1)
+    foot = np.clip((high - FOOT) / FOOT_HIGH, 0, 1)
     lit = np.interp(high, SMOKE_LIT, (0, 1)).astype(np.float32)
     return (foot * foot * (3 - 2 * foot))[:, None, None], lit[:, None]
 
@@ -68,7 +68,7 @@ def burning(t: float) -> np.ndarray:
     light = cv2.LUT(raw.toarray(colorType=skia.kRGBA_8888_ColorType)[..., :3], true_light()) * foot * SHINES
     heat = 1 - cv2.exp(-2.2 * light)
     heat += SHARPER * (heat - cv2.GaussianBlur(heat, (0, 0), EDGE))
-    heat[..., 2] *= lit
+    heat[..., 2] *= lit * (1 - heat[..., 1])
     parts = cv2.split(cv2.convertScaleAbs(np.maximum(heat, 0), alpha=255))
     bright, dark, smoke = (cv2.LUT(cv2.merge([part] * 3), palette(heats))
                            for part, heats in zip(parts, (BRIGHT_FIRE, DARK_FIRE, SMOKE), strict=True))
@@ -90,7 +90,7 @@ def sparks(canvas: skia.Canvas, twin: int, t: float) -> None:
             ends += [aside + swing, BASE_Y - FIRST_HIGH - speed * at * (1 - SLOWING * at / life)]
         canvas.drawLine(*ends, skia.Paint(
             Color=with_alpha(SPARK_COLORS[twin], (1 - age / life) ** 0.7 * min(1, age * 8)), StrokeWidth=1.2 + 1.2 * luck[5],
-            StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True))
+            StrokeCap=skia.Paint.kRound_Cap, AntiAlias=True, BlendMode=skia.BlendMode.kPlus))
 
 
 def twin_flames(canvas: skia.Canvas, t: float, seconds: float) -> None:
