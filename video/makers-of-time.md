@@ -82,7 +82,7 @@ question, the low breath of the beginning and one stroke of a temple bell.
 | 18 | 2:30 | 9 s | SCULPTURE: Brahma, before a drawn sun | a whole day passes behind him | One day of the god Brahma lasts 4,320,000,000 years. |
 | 19 | 2:39 | 10 s | MADE: night, then the egg from the start | it cracks and white light breaks out | He lives a hundred years of such days. Then everything begins again. |
 | 20 | 2:49 | 13 s | MADE: the egg in the dark, whole again | the light sinks to a spark and goes out; the lamp of shot 1 passes and goes out | Who made time? And who made its makers? |
-| 21 | 3:02 | 10 s | END CARD | text only | time.cocode.dk, then picture credits |
+| 21 | 3:02 | 10 s | END CARD: a quiet night sky | the stars wheel slowly | time.cocode.dk (the credits stand in the video description) |
 
 ## Before it is made
 

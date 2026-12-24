@@ -51,7 +51,7 @@ English word, because the Persian name for Thursday has nothing to do with Thor.
 1. **Words by language.** `shots.json` keeps the pictures and times; the words are in `words.en.json` and `words.fa.json`.
    `sh build.sh fa` builds the Persian film.
 2. **Persian letters.** The title is in Nastaliq (Noto Nastaliq Urdu), everything else in Naskh (Markazi Text). Both are under
-   the free Open Font License. The credits page stays in English, because it holds names and licences.
+   the free Open Font License. The credits stay in English, because they hold names and licences.
 3. **Place.** Persian text stands in the same quiet corner as the English, lined up on its right edge, so no picture changes.
 4. **Voice.** One recording for each shot with words, in `voice/fa` or `voice/en`, named by the shot: `02.m4a` to `19.m4a`
    (there is none for shot 3, the title). The build cleans them, brings them to one loudness, places them, and turns the

@@ -1,77 +1,21 @@
-"""Shot 21: the site's address, then who made the pictures and the sounds."""
+"""Shot 21: a calm sky with the site's address at the top. The rest stays empty: YouTube lays the next film over it.
 
-import json
-from functools import cache
+Who made the pictures and the sounds stands in the video's description (film/assemble.py writes it).
+"""
 
 import skia
 
-from ..constants import ASSETS_FILE, CIRCLE_X, CIRCLE_Y, GREY, HEIGHT, WIDTH
-from ..stage import clear, font, ramp, text, with_alpha
+from ..constants import CIRCLE_X
+from ..stage import clear, ramp, text
 from .night import wheeling_stars
 
-STARLIGHT = 0.35
-SKY_PACE = 0.2
-SOFT_GREY = 0xFFB9BDC4
-
-ADDRESS = "time.cocode.dk"
-ADDRESS_SIZE = 128
-ADDRESS_IN, ADDRESS_OUT = 0.3, 2.2
-PAGE_IN, PAGE_OUT = 2.6, 9.1
-FADE = 0.6
-
-HEADINGS = {"picture": "Pictures", "sound": "Sound"}
-HEADING_SIZE, LINE_SIZE = 46, 34
-LINE_STEP, GROUP_GAP = 41, 44
-COLUMN_GAP = 56
-RULE_GAP = 28
-# How much of the type's size stands above the baseline.
-CAPITALS = 0.65
-
-
-@cache
-def credit_lines(kind: str) -> tuple[tuple[str, str], ...]:
-    """Title, and author with licence, of every item of this kind that the film uses."""
-    rows = []
-    for item in json.loads(ASSETS_FILE.read_text(encoding="utf-8")):
-        if item["kind"] == kind:
-            rows.append((item["title"], f"{item['author']}, {item['license']}"))
-    return tuple(rows)
-
-
-@cache
-def columns() -> tuple[float, float, float]:
-    """Where headings, titles and makers begin, so that the three columns together stand in the middle."""
-    rows = [row for kind in HEADINGS for row in credit_lines(kind)]
-    heading = max(font(HEADING_SIZE, italic=True).measureText(name) for name in HEADINGS.values()) + COLUMN_GAP
-    title = max(font(LINE_SIZE).measureText(row[0]) for row in rows) + COLUMN_GAP
-    maker = max(font(LINE_SIZE, italic=True).measureText(row[1]) for row in rows)
-    left = (WIDTH - heading - title - maker) / 2
-    return left, left + heading, left + heading + title
-
-
-def page(canvas: skia.Canvas, alpha: float) -> None:
-    """Every credit on one page: each heading beside its lines, with a fine grey rule between them."""
-    heading_x, title_x, maker_x = columns()
-    lines, capitals = sum(len(credit_lines(kind)) for kind in HEADINGS), LINE_SIZE * CAPITALS
-    y = (HEIGHT + capitals - (lines - 1) * LINE_STEP - (len(HEADINGS) - 1) * GROUP_GAP) / 2
-    for kind, heading in HEADINGS.items():
-        rows = credit_lines(kind)
-        text(canvas, heading, heading_x, y, HEADING_SIZE, alpha, centered=False, italic=True, color=SOFT_GREY)
-        rule = skia.Rect.MakeXYWH(title_x - RULE_GAP, y - capitals, 1.5, (len(rows) - 1) * LINE_STEP + capitals)
-        canvas.drawRect(rule, skia.Paint(Color=with_alpha(GREY, alpha), AntiAlias=True))
-        for title, maker in rows:
-            text(canvas, title, title_x, y, LINE_SIZE, alpha, centered=False)
-            text(canvas, maker, maker_x, y, LINE_SIZE, alpha, centered=False, italic=True, color=SOFT_GREY)
-            y += LINE_STEP
-        y += GROUP_GAP
+STARLIGHT, SKY_PACE = 0.35, 0.2
+ADDRESS, ADDRESS_SIZE, ADDRESS_Y = "time.cocode.dk", 96, 190
+SHOWN_FROM, GONE_FROM, FADE = 0.3, 9.1, 0.6
 
 
 def credits(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """The address, then one calm page of credits, then darkness."""
     clear(canvas)
-    reading, gone = ramp(t, ADDRESS_OUT, FADE), ramp(t, PAGE_OUT, FADE)
-    wheeling_stars(canvas, t * SKY_PACE, STARLIGHT * (1 - gone))
-    text(canvas, ADDRESS, CIRCLE_X, CIRCLE_Y + 40, ADDRESS_SIZE, (1 - reading) * ramp(t, ADDRESS_IN, FADE))
-    shown = ramp(t, PAGE_IN, FADE) * (1 - gone)
-    if shown > 0:
-        page(canvas, shown)
+    shown = 1 - ramp(t, GONE_FROM, FADE)
+    wheeling_stars(canvas, t * SKY_PACE, STARLIGHT * shown)
+    text(canvas, ADDRESS, CIRCLE_X, ADDRESS_Y, ADDRESS_SIZE, shown * ramp(t, SHOWN_FROM, FADE))
