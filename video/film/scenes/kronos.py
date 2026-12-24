@@ -1,12 +1,8 @@
-"""Shot 10: Kronos comes out of the dark, his three stars turn into years, and his iron sickle puts them out."""
+"""Shot 10: Kronos eats his son, as Rubens painted it; his three stars turn into years, and his iron sickle puts them out."""
 
-from functools import cache
-
-import cv2
-import numpy as np
 import skia
 
-from ..constants import MASKS, WIDTH
+from ..constants import WIDTH
 from ..solid.sickle_path import (
     BETWEEN,
     FIRST_SWALLOWED,
@@ -30,16 +26,13 @@ from ..stage import (
 )
 from .years import draw_sparks, draw_year
 
-# What he holds is never in the film: the light mask sinks into the dark under his eyes, and the arm that reaches up
-# beside his face lies in the shadow of his hair.
-PICTURE, LIGHT_MASK, ARM_MASK = "saturn.jpg", "10-saturn.png", "10-arm.png"
-HAIR_SHADOW, ARM_SOFT = (56, 48, 40), 10
-EYES, EYES_AT = (0.735, 0.335), (1190, 700)
+PICTURE = "saturn.jpg"
+BITE, BITE_AT = (0.70, 0.385), (1370, 560)
 STARS = ((0.392, 0.053), (0.462, 0.051), (0.531, 0.053))
-STARS_AT = (960, 215)
-ZOOM_IN, ZOOM_OUT = 1.24, 1.0
-TILT_START, TILT_SECONDS = 1.4, 2.0
-LIGHT_FROM, LIGHT_TO = (1150, 510, 580), (820, 380, 1200)
+STARS_AT = (933, 182)
+ZOOM_IN, ZOOM_OUT = 1.07, 1.08  # the painting always fills the picture, without its white margins
+TILT_START, TILT_SECONDS = 1.8, 1.7
+LIGHT_FROM, LIGHT_TO = (1100, 540, 1500), (900, 480, 1500)
 
 KINDLE, KINDLE_SECONDS = 2.7, 0.8
 FALL, FALL_SECONDS = 3.5, 1.1
@@ -54,26 +47,13 @@ LAST_CUT = FIRST_SWALLOWED + LAST * BETWEEN
 SWELL, SWELL_SECONDS = 0.5, 1.0
 
 
-@cache
-def alone() -> skia.Image:
-    """The painting with only him in it, lit from his hair down to his eyes."""
-    art = picture(PICTURE).toarray(colorType=skia.kRGBA_8888_ColorType)
-    size = art.shape[1], art.shape[0]
-    light, arm = (cv2.resize(cv2.imread(str(MASKS / file), cv2.IMREAD_GRAYSCALE), size)
-                  for file in (LIGHT_MASK, ARM_MASK))
-    soft = cv2.GaussianBlur(arm, (0, 0), ARM_SOFT)[:, :, None] / 255
-    rgb = art[:, :, :3] * (1 - soft) + np.array(HAIR_SHADOW) * soft
-    return skia.Image.fromarray(np.dstack([rgb.astype(np.uint8), light]),
-                                colorType=skia.kRGBA_8888_ColorType).withDefaultMipmaps()
-
-
 def view(t: float) -> tuple[float, float, float, float, float]:
-    """The camera on the painting: from his eyes up along his arm to the three stars."""
+    """The camera on the painting: from his son in his teeth up along his arm to the three stars."""
     art, up = picture(PICTURE), ramp(t, TILT_START, TILT_SECONDS)
-    focus_x, focus_y = (mix(EYES[k], STARS[1][k], up) for k in (0, 1))
+    focus_x, focus_y = (mix(BITE[k], STARS[1][k], up) for k in (0, 1))
     zoom = WIDTH / art.width() * mix(ZOOM_IN, ZOOM_OUT, up) * (1 + 0.012 * min(t, FALL))
-    return (focus_x * art.width(), focus_y * art.height(), zoom, mix(EYES_AT[0], STARS_AT[0], up),
-            mix(EYES_AT[1], STARS_AT[1], up))
+    return (focus_x * art.width(), focus_y * art.height(), zoom, mix(BITE_AT[0], STARS_AT[0], up),
+            mix(BITE_AT[1], STARS_AT[1], up))
 
 
 def god(canvas: skia.Canvas, t: float) -> None:
@@ -84,7 +64,7 @@ def god(canvas: skia.Canvas, t: float) -> None:
     canvas.drawColor(with_alpha(0, shown))
     canvas.save()
     camera(canvas, *view(t))
-    draw_picture(canvas, alone(), shown)
+    draw_picture(canvas, picture(PICTURE), shown)
     canvas.restore()
     up = ramp(t, TILT_START, TILT_SECONDS)
     x, y, radius = (mix(a, b, up) for a, b in zip(LIGHT_FROM, LIGHT_TO, strict=True))
@@ -108,7 +88,7 @@ def place(i: int, t: float) -> tuple[float, float, float, float]:
 
 
 def kronos(canvas: skia.Canvas, t: float, seconds: float) -> None:
-    """The god's eyes, his stars, and the years he eats."""
+    """The god and his son, his stars, and the years he eats."""
     clear(canvas)
     stars(canvas, t, SKY * ramp(t, GOD_GONE, GOD_GONE_SECONDS), seed=10)
     god(canvas, t)

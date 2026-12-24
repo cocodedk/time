@@ -10,7 +10,8 @@ picture shows, music, and one small caption at a time.
 **Picture idea:** the circle. The egg, Aion's ring, Yama's wheel, the Sun Stone and Brahma's sun all sit in the same place on
 the screen, so each one seems to turn into the next.
 
-**Pictures:** in their own true colours, with no tint over them.
+**Pictures:** in their own true colours, with no tint over them. Nothing in them is hidden: Kronos bites his son, and Thor's
+belt has the swastika, then an old good-luck sign, that Winge painted there in 1872.
 
 **Made scenes:** the egg, the serpent, the Moon and its board, the sickle and Jupiter are modelled in Blender and lit by one
 moving light. Thoth and the serpent's three heads are 3D scans of real sculptures. The horse and the flames are drawn by code.
@@ -61,7 +62,7 @@ ticking clock and no slowly rising string pattern, so it does not sound like *In
 | 12 | 1:39 | 9 s | [aztec-calendar-2](../site/img/aztec-calendar-2.webp) | jump from square to square on the beat | In this Aztec book, gods stand beside the signs of the days. |
 | 13 | 1:48 | 8 s | [calendar-comparison-1](../site/img/calendar-comparison-1.webp) | push in to the face | The Sun Stone. Scholars still argue about whose face this is. |
 | 14 | 1:56 | 8 s | MADE: Jupiter, then [Brihaspati](../site/img/jupiter-twelve-year-cycle-and-astrological-year-lords-2.webp) | he rises slowly on the lotus | In India, the planet Jupiter is Brihaspati, teacher of the gods. |
-| 15 | 2:04 | 8 s | [weeks-and-the-names-of-days-and-months-2](../site/img/weeks-and-the-names-of-days-and-months-2.webp) | lightning flashes, the last one the brightest | In the north, Jupiter's day went to Thor. We still call it Thursday. |
+| 15 | 2:04 | 8 s | [weeks-and-the-names-of-days-and-months-2](../site/img/weeks-and-the-names-of-days-and-months-2.webp) | from the hammer back to all of him, as lightning flashes | In the north, Jupiter's day went to Thor. We still call it Thursday. |
 
 ## 5. The old man (2:12 to 2:30)
 
