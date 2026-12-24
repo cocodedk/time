@@ -2,7 +2,7 @@
 
 from pathlib import Path
 
-EXPECTED_TESTS = 30
+EXPECTED_TESTS = 32
 
 
 def pytest_collection_finish(session):

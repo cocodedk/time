@@ -6,3 +6,4 @@ __pycache__/
 .playwright-mcp/
 node_modules/
 .zvec-grep/
+video/build/
