@@ -7,6 +7,7 @@ import cv2
 import numpy as np
 import skia
 
+from .. import persian
 from ..constants import ASSETS, CIRCLE_X, CIRCLE_Y, LINE, WHITE
 from ..shots import load_shots
 from ..solids import solid
@@ -22,6 +23,7 @@ from ..stage import (
     stars,
     text,
 )
+from ..words import WORDS
 from .flames import twin_flames
 from .horse import star_horse
 from .ink import shining, smooth
@@ -31,7 +33,8 @@ __all__ = ["serpent_and_egg", "star_horse", "title", "twin_flames", "who_made_ti
 QUESTION_SIZE, QUESTION_Y = 80, CIRCLE_Y + 85
 SKY_ALPHA = 0.3
 
-TITLE, TITLE_SIZE, TITLE_SPACING = "THE MAKERS OF TIME", 112, (16, 24)
+TITLE, TITLE_SIZE, TITLE_SPACING = WORDS["title"], 112, (16, 24)
+PERSIAN_TITLE_SIZE = 128
 TITLE_Y = CIRCLE_Y + 38
 # The outer edge of the oval zodiac on the page, as fractions of its width and height.
 OVAL = (
@@ -54,7 +57,7 @@ def who_made_time(canvas: skia.Canvas, t: float, seconds: float) -> None:
     clear(canvas)
     stars(canvas, t, 0.35 * ramp(t, 1.5, 3))
     solid(canvas, "egg", t)
-    text(canvas, "Who made time?", CIRCLE_X, QUESTION_Y, QUESTION_SIZE, ramp(t, 1.2, 1.4), italic=True)
+    text(canvas, WORDS["question"], CIRCLE_X, QUESTION_Y, QUESTION_SIZE, ramp(t, 1.2, 1.4), italic=True)
 
 
 def serpent_and_egg(canvas: skia.Canvas, t: float, seconds: float) -> None:
@@ -81,15 +84,21 @@ def phanes() -> skia.Image:
 
 
 def title_words(canvas: skia.Canvas, spacing: float, alpha: float) -> None:
-    """The film's title in wide white capitals."""
+    """The film's title: wide white capitals, or Nastaliq, whose joined letters cannot be spread."""
+    silver = skia.GradientShader.MakeLinear([(0, TITLE_Y - 78), (0, TITLE_Y + 4)], [WHITE, WHITE, LINE], [0, 0.45, 1])
+    shadow = skia.Paint(Color=0xFF000000, Alphaf=alpha, MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 16))
+    bright = skia.Paint(Shader=silver, AntiAlias=True, Alphaf=alpha)
+    if persian.is_persian(TITLE):
+        left = CIRCLE_X - persian.measure(TITLE, PERSIAN_TITLE_SIZE, persian.TITLE_FACE) / 2
+        for paint in (shadow, bright):
+            persian.draw(canvas, TITLE, left, TITLE_Y, PERSIAN_TITLE_SIZE, paint, persian.TITLE_FACE)
+        return
     face = font(TITLE_SIZE, weight=600)
     steps = [face.measureText(letter) + spacing for letter in TITLE]
     left = CIRCLE_X - (sum(steps) - spacing) / 2
     blob = skia.TextBlob.MakeFromPosTextH(TITLE, [left + sum(steps[:i]) for i in range(len(steps))], TITLE_Y, face)
-    silver = skia.GradientShader.MakeLinear([(0, TITLE_Y - 78), (0, TITLE_Y + 4)], [WHITE, WHITE, LINE], [0, 0.45, 1])
-    canvas.drawTextBlob(blob, 0, 0, skia.Paint(Color=0xFF000000, Alphaf=alpha,
-                                               MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 16)))
-    canvas.drawTextBlob(blob, 0, 0, skia.Paint(Shader=silver, AntiAlias=True, Alphaf=alpha))
+    canvas.drawTextBlob(blob, 0, 0, shadow)
+    canvas.drawTextBlob(blob, 0, 0, bright)
 
 
 def title(canvas: skia.Canvas, t: float, seconds: float) -> None:

@@ -1,20 +1,27 @@
 """Every number and path the film shares."""
 
+import os
 from pathlib import Path
 
 VIDEO = Path(__file__).resolve().parent.parent
 BUILD = VIDEO / "build"
+LANGUAGE = os.environ.get("FILM_LANGUAGE", "en")  # en or fa
+OUT = BUILD / LANGUAGE  # what is made for one language
+VOICE = VIDEO / "voice" / LANGUAGE  # recordings 02.* to 19.*; when the folder is there, the film is narrated
 ASSETS = BUILD / "assets"
-CLIPS = BUILD / "clips"
-STILLS = BUILD / "stills"
+CLIPS = OUT / "clips"
+STILLS = OUT / "stills"
 SOLID = BUILD / "solid"
 MASKS = VIDEO / "masks"
 SHOTS_FILE = VIDEO / "shots.json"
+WORDS_FILE = VIDEO / f"words.{LANGUAGE}.json"
 ASSETS_FILE = VIDEO / "assets.json"
 MODELS = VIDEO / "models"  # 3D models that cannot be fetched without a login
-SILENT_FILM = BUILD / "silent.mp4"
+SILENT_FILM = OUT / "silent.mp4"
 SOUNDTRACK = BUILD / "soundtrack.wav"
-FILM = BUILD / "makers-of-time.mp4"
+NARRATED = OUT / "narrated.wav"
+SUBTITLES = OUT / "subtitles.srt"
+FILM = OUT / "makers-of-time.mp4"
 CREDITS = BUILD / "credits.txt"
 
 WIDTH, HEIGHT, FPS = 1920, 1080, 30
@@ -27,8 +34,6 @@ BLACK = 0xFF000000
 LINE = 0xFFE9EAEC
 WHITE = 0xFFFFFFFF
 GREY = 0xFF70757E
-NIGHT_BLUE = 0xFF16203A
-EMBER = 0xFFC2451E
 
 FADE_SECONDS = 0.6
 CAPTION_SIZE = 46

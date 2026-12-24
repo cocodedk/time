@@ -18,6 +18,7 @@ YouTube as subtitles that a viewer can switch on, in both languages. A copy with
 ## Persian text
 
 A draft, using the names from the Persian site. It has to be read by a Persian reader before anything is recorded.
+The film takes its words from `words.fa.json`, so a change is made there and here.
 
 | Shot | On the picture | Spoken, and as a subtitle |
 | --- | --- | --- |
@@ -46,14 +47,12 @@ English word, because the Persian name for Thursday has nothing to do with Thor.
 
 ## How it is built
 
-1. **Words by language.** `shots.json` keeps the pictures and times; the words move to `words.en.json` and `words.fa.json`. The
-   build takes the language as an option.
-2. **Persian letters.** Joined letters, right to left, Persian digits. Tried already: the drawing tool can do it. Title in
-   Nastaliq, everything else in Naskh, both under the free Open Font License.
-3. **Right-hand reading.** Text is set against the right edge of the same quiet corner, so no picture has to change.
-4. **Voice.** One sound file for each shot and language, placed at the shot's own time. The music goes down under the voice
-   and comes back up after it.
-5. **Subtitles.** One subtitle file for each language, written from the same words.
-6. **Only shots with text are drawn again.** The Blender scenes are used as they are.
-
-Order: finish the English picture first, then steps 1 to 3, then the recordings, then 4 and 5.
+1. **Words by language.** `shots.json` keeps the pictures and times; the words are in `words.en.json` and `words.fa.json`.
+   `sh build.sh fa` builds the Persian film.
+2. **Persian letters.** The title is in Nastaliq (Noto Nastaliq Urdu), everything else in Naskh (Markazi Text). Both are under
+   the free Open Font License. The credits page stays in English, because it holds names and licences.
+3. **Place.** Persian text stands in the same quiet corner as the English, lined up on its right edge, so no picture changes.
+4. **Voice.** One recording for each shot with words, in `voice/fa` or `voice/en`, named by the shot: `02.m4a` to `19.m4a`
+   (there is none for shot 3, the title). The build cleans them, brings them to one loudness, places them, and turns the
+   music down under them. With the folder there, only the name of each god stays on the picture.
+5. **Subtitles.** `subtitles.srt` is written for each language from the same words.

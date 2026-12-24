@@ -269,5 +269,27 @@
   "source": "https://github.com/google/fonts/tree/main/ofl/ebgaramond",
   "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/ebgaramond/EBGaramond-Italic%5Bwght%5D.ttf",
   "sha256": "bba2c4499c93c9612b90b9825d32b07da52fce2fe57562a1eb6b833553f93c4e"
+ },
+ {
+  "file": "markazi.ttf",
+  "kind": "font",
+  "title": "Markazi Text",
+  "author": "Borna Izadpanah, Florian Runge and Fiona Ross",
+  "license": "OFL 1.1",
+  "license_url": "https://openfontlicense.org",
+  "source": "https://github.com/google/fonts/tree/main/ofl/markazitext",
+  "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/markazitext/MarkaziText%5Bwght%5D.ttf",
+  "sha256": "424b7331681160ff2a4b209bfc356ea9564d429a7daea43ee4dc28de8ff4f9fe"
+ },
+ {
+  "file": "nastaliq.ttf",
+  "kind": "font",
+  "title": "Noto Nastaliq Urdu",
+  "author": "The Noto Project Authors",
+  "license": "OFL 1.1",
+  "license_url": "https://openfontlicense.org",
+  "source": "https://github.com/google/fonts/tree/main/ofl/notonastaliqurdu",
+  "download": "https://raw.githubusercontent.com/google/fonts/main/ofl/notonastaliqurdu/NotoNastaliqUrdu%5Bwght%5D.ttf",
+  "sha256": "98a4787f34eb6fde57fb9a1121a8f216301196ab0da98ea110cad581be8abbcd"
  }
 ]

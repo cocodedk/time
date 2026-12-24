@@ -6,6 +6,7 @@ from functools import cache
 import numpy as np
 import skia
 
+from . import persian
 from .constants import (
     ASSETS,
     BLACK,
@@ -136,17 +137,24 @@ def font(size: float, italic: bool = False, weight: int = 500) -> skia.Font:
     return made
 
 
+def measure(words: str, size: float, italic: bool = False) -> float:
+    """The width of a line of text."""
+    return persian.measure(words, size) if persian.is_persian(words) else font(size, italic).measureText(words)
+
+
 def text(canvas: skia.Canvas, words: str, x: float, y: float, size: float, alpha: float = 1, centered: bool = True,
          italic: bool = False, color: int = WHITE) -> None:
     """One line of text on a soft shadow. (x, y) is the baseline's middle, or its left end."""
     if alpha <= 0:
         return
-    face = font(size, italic)
-    left = x - face.measureText(words) / 2 if centered else x
-    blob = skia.TextBlob.MakeFromString(words, face)
-    canvas.drawTextBlob(blob, left, y + 2, skia.Paint(
-        Color=with_alpha(SHADOW, alpha * 0.9), MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, size / 6)))
-    canvas.drawTextBlob(blob, left, y, skia.Paint(Color=with_alpha(color, alpha), AntiAlias=True))
+    left = x - measure(words, size, italic) / 2 if centered else x
+    shadow = skia.Paint(Color=with_alpha(SHADOW, alpha * 0.9), AntiAlias=True,
+                        MaskFilter=skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, size / 6))
+    for down, paint in ((2, shadow), (0, skia.Paint(Color=with_alpha(color, alpha), AntiAlias=True))):
+        if persian.is_persian(words):
+            persian.draw(canvas, words, left, y + down, size, paint)
+        else:
+            canvas.drawTextBlob(skia.TextBlob.MakeFromString(words, font(size, italic)), left, y + down, paint)
 
 
 def caption(canvas: skia.Canvas, words: str, t: float, until: float) -> None:
@@ -157,6 +165,8 @@ def caption(canvas: skia.Canvas, words: str, t: float, until: float) -> None:
     shader = skia.GradientShader.MakeLinear([(0, HEIGHT - 330), (0, HEIGHT)], [0, with_alpha(0, 0.8 * shown)])
     canvas.drawRect(skia.Rect(0, HEIGHT - 330, WIDTH, HEIGHT), skia.Paint(Shader=shader))
     lines, step = words.split("\n"), CAPTION_SIZE * 1.25
+    widest = max(measure(line, CAPTION_SIZE) for line in lines)
     for i, line in enumerate(lines):
         y = HEIGHT - CAPTION_BOTTOM - (len(lines) - 1 - i) * step
-        text(canvas, line, CAPTION_X, y, CAPTION_SIZE, shown, centered=False, color=0xFFFFFFFF)
+        indent = widest - measure(line, CAPTION_SIZE) if persian.is_persian(line) else 0  # read from the right
+        text(canvas, line, CAPTION_X + indent, y, CAPTION_SIZE, shown, centered=False)

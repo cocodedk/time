@@ -1,0 +1,23 @@
+{
+ "question": "Who made time?",
+ "title": "THE MAKERS OF TIME",
+ "shots": {
+  "2": {"name": "Chronos", "text": "In one Greek story, Time was a winged serpent.\nHe made the egg the world came from."},
+  "4": {"name": "Kala", "text": "An ancient Indian hymn calls Time the first of the gods:\na horse with a thousand eyes."},
+  "5": {"name": "Zurvan", "text": "In an Iranian myth, Time had twin sons,\nOhrmazd and Ahriman. One good, one evil."},
+  "6": {"name": "Aion", "text": "Aion, god of endless time,\nstands inside the ring of the zodiac."},
+  "7": {"name": "The lion-headed god", "text": "A lion's head, wings and a snake. His name is lost,\nbut most scholars tie him to time."},
+  "8": {"name": "The Moon", "text": "A Greek writer tells how Egypt's year\nonce had only 360 days."},
+  "9": {"name": "Thoth", "text": "The god Thoth played against the Moon,\nwon some of her light, and made five more days."},
+  "10": {"name": "Kronos", "text": "Kronos swallowed his children. To the Romans,\nthat was time eating its own years."},
+  "11": {"name": "Yama", "text": "In Buddhist art, Yama grips\nthe wheel of life and does not let go."},
+  "12": {"name": "Gods of the days", "text": "In this Aztec book, gods stand\nbeside the signs of the days."},
+  "13": {"name": "The Sun Stone", "text": "The Sun Stone. Scholars still argue\nabout whose face this is."},
+  "14": {"name": "Brihaspati", "text": "In India, the planet Jupiter\nis Brihaspati, teacher of the gods."},
+  "15": {"name": "Thor", "text": "In the north, Jupiter's day went to Thor.\nWe still call it Thursday."},
+  "16": {"name": "Time", "text": "In this tapestry,\nTime drives his chariot over Fame."},
+  "17": {"name": "Father Time", "text": "Father Time is not an ancient god.\nHe grew out of Kronos and his sickle."},
+  "18": {"name": "Brahma", "text": "One day of the god Brahma\nlasts 4,320,000,000 years."},
+  "19": {"name": "", "text": "He lives a hundred years of such days.\nThen everything begins again."}
+ }
+}

@@ -13,7 +13,7 @@ Website: https://time.cocode.dk
 - `vault-fa/`: the Persian notes, same file names. Fable (Claude) translated them from English and a separate Sonnet
   agent checked each one against the English.
 - `video/`: a three-minute film about the gods of time, made by code and Blender. `makers-of-time.md` is its script, and
-  `sh video/build.sh` builds it.
+  `sh video/build.sh` builds it, and `sh video/build.sh fa` the Persian one.
 - `sitegen/`: the Python generator that turns both vaults into the website. `images.json` lists the pictures.
 - `site/`: files copied into the website as they are (styles, scripts, fonts, pictures, favicon, `og.png`).
 - `scripts/fetch_images.py`: downloads the pictures in `images.json` and saves them as WebP in `site/img/`.
