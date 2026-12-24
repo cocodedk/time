@@ -12,9 +12,7 @@ from .constants import (
     CAPTION_BOTTOM,
     CAPTION_FADE,
     CAPTION_IN,
-    CAPTION_OUT,
     CAPTION_SIZE,
-    CAPTION_WIDTH,
     CAPTION_X,
     GOLD,
     HEIGHT,
@@ -151,26 +149,14 @@ def text(canvas: skia.Canvas, words: str, x: float, y: float, size: float, alpha
     canvas.drawTextBlob(blob, left, y, skia.Paint(Color=with_alpha(color, alpha), AntiAlias=True))
 
 
-@cache
-def wrap(words: str, size: float, width: float) -> tuple[str, ...]:
-    face, lines = font(size), [""]
-    for word in words.split():
-        longer = f"{lines[-1]} {word}".strip()
-        if face.measureText(longer) > width:
-            lines.append(word)
-        else:
-            lines[-1] = longer
-    return tuple(lines)
-
-
-def caption(canvas: skia.Canvas, words: str, t: float, seconds: float) -> None:
-    """The small caption at the lower left, with a soft dark patch behind it."""
-    shown = ramp(t, CAPTION_IN, CAPTION_FADE) * (1 - ramp(t, seconds - CAPTION_OUT - CAPTION_FADE, CAPTION_FADE))
+def caption(canvas: skia.Canvas, words: str, t: float, until: float) -> None:
+    """The small caption at the lower left, gone by `until`, with a soft dark patch behind it."""
+    shown = ramp(t, CAPTION_IN, CAPTION_FADE) * (1 - ramp(t, until - CAPTION_FADE, CAPTION_FADE))
     if not words or shown <= 0:
         return
     shader = skia.GradientShader.MakeLinear([(0, HEIGHT - 330), (0, HEIGHT)], [0, with_alpha(0, 0.8 * shown)])
     canvas.drawRect(skia.Rect(0, HEIGHT - 330, WIDTH, HEIGHT), skia.Paint(Shader=shader))
-    lines, step = wrap(words, CAPTION_SIZE, CAPTION_WIDTH), CAPTION_SIZE * 1.25
+    lines, step = words.split("\n"), CAPTION_SIZE * 1.25
     for i, line in enumerate(lines):
         y = HEIGHT - CAPTION_BOTTOM - (len(lines) - 1 - i) * step
         text(canvas, line, CAPTION_X, y, CAPTION_SIZE, shown, centered=False, color=0xFFFFFFFF)

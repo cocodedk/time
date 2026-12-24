@@ -16,7 +16,16 @@ import cv2
 import numpy as np
 import skia
 
-from .constants import CLIPS, FADE_SECONDS, FPS, HEIGHT, SILENT_FILM, STILLS, WIDTH
+from .constants import (
+    CAPTION_OUT,
+    CLIPS,
+    FADE_SECONDS,
+    FPS,
+    HEIGHT,
+    SILENT_FILM,
+    STILLS,
+    WIDTH,
+)
 from .shots import Shot, load_shots
 from .stage import caption, clamp
 
@@ -28,14 +37,16 @@ WORKERS = max(1, (os.cpu_count() or 2) * 3 // 4)
 
 
 def draw_frame(surface: skia.Surface, shot: Shot, t: float) -> None:
-    """One frame: the scene, its caption, and a fade from and to black at the shot's ends."""
+    """One frame: the scene, its caption, and a fade from and to black where the shot asks for one."""
     module, name = shot.scene.split(".")
     canvas = surface.getCanvas()
     canvas.save()
     getattr(importlib.import_module(f"film.scenes.{module}"), name)(canvas, t, shot.seconds)
     canvas.restore()
-    caption(canvas, shot.caption, t, shot.seconds)
-    dark = 1 - clamp(min(t, shot.seconds - t) / FADE_SECONDS)
+    caption(canvas, shot.caption, t, shot.caption_until or shot.seconds - CAPTION_OUT)
+    since = t if shot.fade_in else FADE_SECONDS
+    left = shot.seconds - t if shot.fade_out else FADE_SECONDS
+    dark = 1 - clamp(min(since, left) / FADE_SECONDS)
     if dark > 0:
         canvas.drawPaint(skia.Paint(Color4f=skia.Color4f(0, 0, 0, dark)))
 

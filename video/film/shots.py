@@ -13,6 +13,9 @@ class Shot:
     seconds: float
     scene: str
     caption: str
+    fade_in: bool = True
+    fade_out: bool = True
+    caption_until: float | None = None
 
 
 def load_shots() -> list[Shot]:

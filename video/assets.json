@@ -220,17 +220,6 @@
   "sha256": "315009fda5154a093570b9f49c1d98202ab5ba4906078713380d130710ada442"
  },
  {
-  "file": "ancient-rite.mp3",
-  "kind": "sound",
-  "title": "Ancient Rite",
-  "author": "Kevin MacLeod (incompetech.com)",
-  "license": "CC BY 4.0",
-  "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "source": "https://incompetech.com/music/royalty-free/",
-  "download": "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Ancient%20Rite.mp3",
-  "sha256": "3a0f9d6fc09c4d0605bfd07577600245fdd6c91394dc4037b5112c94a6d93756"
- },
- {
   "file": "garamond.ttf",
   "kind": "font",
   "title": "EB Garamond",

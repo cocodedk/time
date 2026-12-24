@@ -6,7 +6,7 @@ import subprocess
 from .constants import ASSETS_FILE, CREDITS, FILM, FILM_SECONDS, SILENT_FILM, SOUNDTRACK
 
 HEADINGS = {"picture": "Pictures", "sound": "Sound", "font": "Lettering"}
-CHANGES = "cropped, animated or mixed for this film"
+CHANGES = "cropped, animated, cut, retuned or rearranged for this film"
 
 
 def credits_text(assets: list[dict[str, str]]) -> str:
