@@ -5,7 +5,7 @@ import math
 import bpy
 import numpy as np
 
-from film.solid.serpent_path import STEP, Tube
+from film.solid.serpent_path import Tube
 from film.solid.serpent_skin import ALONG, AROUND
 
 SIDES = 104
@@ -52,7 +52,8 @@ class TubeMesh:
         side /= np.linalg.norm(side, axis=1, keepdims=True)
         up = np.cross(side, ahead)
         # A scale is as long as it is wide, so the pattern shrinks with the body.
-        along = np.cumsum(STEP / np.maximum(thick, 0.05)) * AROUND / math.tau / ALONG
+        gone = np.linalg.norm(np.diff(line, axis=0, prepend=line[:1]), axis=1)
+        along = np.cumsum(gone / np.maximum(thick, 0.05)) * AROUND / math.tau / ALONG
         along += slid - (along[count - 1] if from_end else 0)
         around = np.broadcast_to(self.angle / math.tau, (self.rings, SIDES + 1))
         u = np.broadcast_to(along[:, None], around.shape)
